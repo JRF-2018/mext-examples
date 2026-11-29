@@ -108,3 +108,5 @@ aside ul { list-style: none; padding: 0; }
 aside li { margin: 6px 0; }
 .cathead { border-left: 6px solid var(--cat); padding-left: 12px; }
 .chooser main { text-align: center; padding-top: 80px; }
+.post h1 a.permalink { color: inherit; text-decoration: none; }
+.star-box { min-height: 0; margin: -4px 0 8px; }
