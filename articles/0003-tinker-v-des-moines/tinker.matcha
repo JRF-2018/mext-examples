@@ -1,0 +1,89 @@
+// Source: tinker.md "Tinker v. Des Moines Independent Community School District, 393 U.S. 503 (1969), Opinion of the Court"
+// Matcha analysis: transcribed by AI (Claude Opus 5.5). Matcha-D (as / !> / >> not / :: priority) is an unofficial extension.
+// Scope: the Opinion of the Court (paragraphs 7-28). Concurrences, dissents and footnotes are outside the source file.
+
+:: I. The armbands as protected expression (para. 7, 12-13)
+// Source: para. 7 "the wearing of an armband for the purpose of expressing certain views is the type of symbolic act that is within the Free Speech Clause of the First Amendment"
+#protected expression^First Amendment <= the petitioners' wearing of black armbands: (
+    // Source: para. 2 "publicize their objections to the hostilities in Vietnam and their support for a truce by wearing black armbands"
+    "symbolic act within the Free Speech Clause" <= the petitioners wore black armbands to publicize their objections to the hostilities in Vietnam and their support for a truce@wearing an armband for the purpose of expressing certain views is the type of symbolic act that is within the Free Speech Clause
+    // Source: para. 7 "It was closely akin to 'pure speech'", para. 13 "a silent, passive expression of opinion, unaccompanied by any disorder or disturbance on the part of petitioners"
+    "closely akin to pure speech" <= the petitioners' expression was silent and passive and unaccompanied by any disorder or disturbance on their part@a silent and passive expression divorced from disruptive conduct is closely akin to pure speech
+) >> the petitioners' wearing of armbands is entitled to comprehensive protection under the First Amendment as protected
+
+// Source: para. 8 "First Amendment rights, applied in light of the special characteristics of the school environment, are available to teachers and students. It can hardly be argued that either students or teachers shed their constitutional rights to freedom of speech or expression at the schoolhouse gate."
+#rights at school^First Amendment <= students in public schools: (
+    // Source: para. 8 "This has been the unmistakable holding of this Court for almost 50 years", para. 9-10 (Barnette)
+    "do not shed their constitutional rights at the schoolhouse gate" <= this Court has held for almost 50 years in cases such as Meyer v. Nebraska and West Virginia State Board of Education v. Barnette that the Constitution protects students against school authorities@these precedents establish that students keep their freedom of expression in school
+) >> First Amendment rights, applied in light of the special characteristics of the school environment, are available to students as schoolrights
+
+// Source: para. 11 "On the other hand, the Court has repeatedly emphasized the need for affirming the comprehensive authority of the States and of school officials, consistent with fundamental constitutional safeguards, to prescribe and control conduct in the schools."
+#authority of school officials <= school officials: (
+    "comprehensive authority to prescribe and control conduct in the schools" <= the Court has repeatedly emphasized the need for affirming the comprehensive authority of school officials consistent with fundamental constitutional safeguards
+) >> school officials have comprehensive authority, consistent with fundamental constitutional safeguards, to prescribe and control conduct in the schools as authority
+
+:: II. The standard and its application (para. 15-17)
+// Source: para. 15 "The District Court concluded that the action of the school authorities was reasonable because it was based upon their fear of a disturbance from the wearing of the armbands. But, in our system, undifferentiated fear or apprehension of disturbance is not enough to overcome the right to freedom of expression."
+!#the District Court's reasoning <= the armband ban: (
+    // Source: para. 15; para. 5 "reasonable in order to prevent disturbance of school discipline"
+    !"reasonable in order to prevent disturbance of school discipline" <= the school authorities' action was based upon their fear of a disturbance from the wearing of the armbands@undifferentiated fear or apprehension of disturbance is not enough to overcome the right to freedom of expression
+) >> the armband ban cannot be upheld as reasonable on the ground of fear of a disturbance as fear !> $notsustained
+
+// Source: para. 16 "Certainly where there is no finding and no showing that engaging in the forbidden conduct would 'materially and substantially interfere with the requirements of appropriate discipline in the operation of the school,' the prohibition cannot be sustained."
+#no showing of interference <= the armband ban: (
+    "no finding and no showing of material and substantial interference" <= (
+        // Source: para. 17 "the District Court made no such finding"
+        the District Court made no finding that wearing the armbands would materially and substantially interfere with appropriate discipline
+        // Source: para. 17 "our independent examination of the record fails to yield evidence that the school authorities had reason to anticipate that the wearing of the armbands would substantially interfere with the work of the school or impinge upon the rights of other students"
+        the record fails to yield evidence that the school authorities had reason to anticipate that the armbands would substantially interfere with the work of the school or impinge upon the rights of other students
+        // Source: para. 17 "Even an official memorandum prepared after the suspension that listed the reasons for the ban on wearing the armbands made no reference to the anticipation of such disruption."
+        an official memorandum prepared after the suspension that listed the reasons for the ban made no reference to the anticipation of such disruption
+    )@there was neither a finding nor evidence that the armbands would materially and substantially interfere with appropriate discipline
+) >> there was no finding and no showing that wearing the armbands would materially and substantially interfere with appropriate discipline in the operation of the school as noshowing
+
+// Source: para. 16 "it must be able to show that its action was caused by something more than a mere desire to avoid the discomfort and unpleasantness that always accompany an unpopular viewpoint", para. 18 "the action of the school authorities appears to have been based upon an urgent wish to avoid the controversy"
+!#justification beyond avoiding an unpopular viewpoint <= the armband ban: (
+    !"caused by something more than a mere desire to avoid the discomfort and unpleasantness that always accompany an unpopular viewpoint" <= (
+        // Source: para. 18 "the meeting at which the school principals decided to issue the contested regulation was called in response to a student's statement to the journalism teacher in one of the schools that he wanted to write an article on Vietnam and have it published in the school paper"
+        the meeting at which the principals decided to issue the regulation was called in response to a student's statement that he wanted to write an article on Vietnam for the school paper
+        an official memorandum prepared after the suspension that listed the reasons for the ban made no reference to the anticipation of such disruption
+    )@the action of the school authorities appears to have been based upon an urgent wish to avoid the controversy which might result from the expression
+) >> the school officials have not shown that the ban was caused by more than a desire to avoid the discomfort of an unpopular viewpoint as motive
+
+// Source: para. 16 "In order for the State in the person of school officials to justify prohibition of a particular expression of opinion, it must be able to show ...", "Certainly where there is no finding and no showing ... the prohibition cannot be sustained."
+#the prohibition cannot be sustained^Burnside v. Byars <= the armband ban: (
+    ($noshowing | $motive)
+) >> the prohibition of the armbands cannot be sustained as notsustained
+
+:: Exception for disruptive conduct (para. 25)
+// Source: para. 25 "But conduct by the student, in class or out of it, which ... materially disrupts classwork or involves substantial disorder or invasion of the rights of others is, of course, not immunized by the constitutional guarantee of freedom of speech."
+!#disruptive conduct <= the petitioners' wearing of black armbands: (
+    !"materially disrupts classwork or involves substantial disorder or invasion of the rights of others" <= (
+        // Source: para. 14 "There is no indication that the work of the schools or any class was disrupted."
+        there is no indication that the work of the schools or any class was disrupted
+        // Source: para. 14 "Outside the classrooms, a few students made hostile remarks to the children wearing armbands, but there were no threats or acts of violence on school premises."
+        outside the classrooms a few students made hostile remarks to the children wearing armbands but there were no threats or acts of violence on school premises
+    )@hostile remarks without threats or violence do not amount to substantial disorder or invasion of the rights of others
+) >> the petitioners' conduct does not fall outside the protection of the First Amendment as disruption !> $protected
+
+:: Singling out one opinion (para. 19)
+// Source: para. 19 "Clearly, the prohibition of expression of one particular opinion, at least without evidence that it is necessary to avoid material and substantial interference with schoolwork or discipline, is not constitutionally permissible."
+#one particular opinion^First Amendment <= the armband ban: (
+    "prohibition of expression of one particular opinion" <= (
+        // Source: para. 19 "students in some of the schools wore buttons relating to national political campaigns, and some even wore the Iron Cross, traditionally a symbol of Nazism. The order prohibiting the wearing of armbands did not extend to these."
+        the order did not extend to buttons relating to national political campaigns or to the Iron Cross that some students wore
+        // Source: para. 19 "a particular symbol—black armbands worn to exhibit opposition to this Nation's involvement in Vietnam—was singled out for prohibition"
+        black armbands worn to exhibit opposition to the Nation's involvement in Vietnam were singled out for prohibition
+    )@the ban prohibited the expression of one particular opinion
+    $noshowing
+) >> the prohibition of the expression of one particular opinion by the armband ban is not constitutionally permissible as viewpoint
+
+:: Conclusion (para. 28)
+// Source: para. 28 "As we have discussed, the record does not demonstrate any facts which might reasonably have led school authorities to forecast substantial disruption of or material interference with school activities, and no disturbances or disorders on the school premises in fact occurred. ... In the circumstances, our Constitution does not permit officials of the State to deny their form of expression."
+#the Constitution does not permit the denial^First Amendment <= the petitioners' form of expression: (
+    $protected
+    $schoolrights
+    $notsustained
+    // Source: para. 28 "no disturbances or disorders on the school premises in fact occurred", "They caused discussion outside of the classrooms, but no interference with work and no disorder."
+    "no disturbances or disorders on the school premises in fact occurred" <= the petitioners caused discussion outside of the classrooms but no interference with work and no disorder
+) >> the Constitution does not permit officials of the State to deny the petitioners' form of expression as final

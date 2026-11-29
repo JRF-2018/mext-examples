@@ -109,4 +109,8 @@ aside li { margin: 6px 0; }
 .cathead { border-left: 6px solid var(--cat); padding-left: 12px; }
 .chooser main { text-align: center; padding-top: 80px; }
 .post h1 a.permalink { color: inherit; text-decoration: none; }
-.star-box { min-height: 0; margin: -4px 0 8px; }
+
+/* Matcha & レポート: 縦に並べる。Matcha は高さを限った枠でスクロールし（読みたい人が読む）、レポートはその下に全文 */
+.overview .col-matcha { max-height: 55vh; overflow: auto; margin-bottom: 16px; }
+.overview .col-matcha pre.code { font-size: .78rem; }
+.overview .col-report { border-top: 1px solid var(--line); padding-top: 8px; }

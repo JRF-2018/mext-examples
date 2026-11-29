@@ -1,0 +1,263 @@
+@mext 1
+theory: tinker.alt-fear.matcha
+source: tinker.alt-fear.matcha sha256=6a96ea3f5289f082
+; MEXT: Matcha EXTension notation. See docs/mext.md of mext (references/mext.md in the skill).
+
+[ai]
+; judgments by the AI (or a person). Write the reason after ; on each line.
+;   quote texts with "…" (if a text contains ", quote it with '…' or write \")
+;   same "representative" "same meaning"
+;   neg  "A" "B"                 … B is the negation of A
+;   failure "text" / effect "text" … read a conclusion as a consequence of failure / an effect
+;   review "fact@evaluation" ok|doubtful|reject
+;   concern name "premise" "premise" … premises sharing one point of contention
+;   distinct "premise" "premise" …   … premises independent of each other
+;   connective "claim label or requirement" explicit|reading … whether AND/OR is explicit in the source
+;   fact-kind "fact" description|assumption|verified|author-claim … kind of a fact in W
+;   supplied "premise" …             … premise supplied by the transcriber (not in the source)
+; same / neg / failure / effect: none. No two atoms express the same proposition in different words, and no conclusions negate each other (the authority of school officials is deliberately not set against the final conclusion; tinker.matcha.md §3).
+review "@wearing an armband for the purpose of expressing certain views is the type of symbolic act that is within the Free Speech Clause" ok  ; The District Court itself recognized this (para. 7), and it follows the cited precedents on symbolic expression (Stromberg, Barnette). Not contested in the opinion
+review "@a silent and passive expression divorced from disruptive conduct is closely akin to pure speech" ok  ; The facts (silent, passive, no disorder on the petitioners' part; para. 13) support the characterization. Para. 12 also distinguishes dress-code and disruptive-action cases
+review "@these precedents establish that students keep their freedom of expression in school" ok  ; Barnette is directly on point (students in public school cannot be compelled to salute the flag). Meyer and Bartels concern the Due Process Clause and the liberty to teach and learn, not speech as such, so "almost 50 years" of holdings is broader than the speech precedents alone. The conclusion is still well supported by Barnette and the later cases cited
+review "@undifferentiated fear or apprehension of disturbance is not enough to overcome the right to freedom of expression" doubtful  ; Choice of norm: this is the point on which the Court reverses the District Court, which had found the ban reasonable to prevent disturbance. The Court supports it with a statement of constitutional values (para. 15: "our Constitution says we must take this risk") rather than with a narrower rule. It is the decisive normative choice of the opinion and was contested (the District Court; Justice Black's dissent, which is outside the source file)
+review "@there was neither a finding nor evidence that the armbands would materially and substantially interfere with appropriate discipline" doubtful  ; Reading of the record: the Court relies on its "independent examination of the record" (para. 17). The facts it cites (no finding below, a memorandum that does not mention disruption) support the absence of evidence of anticipated disruption. However, para. 14 records hostile remarks outside the classrooms, and whether those gave "reason to anticipate" interference is a judgment about the record that the dissent disputes (outside the source file)
+review "@the action of the school authorities appears to have been based upon an urgent wish to avoid the controversy which might result from the expression" doubtful  ; Empirical inference: the motive is inferred from the timing of the meeting (called after a student wanted to write about Vietnam) and from the memorandum's silence about disruption. The Court itself says only that the action "appears" to have been so based. The inference is plausible but circumstantial
+review "@hostile remarks without threats or violence do not amount to substantial disorder or invasion of the rights of others" ok  ; Supported by para. 14 (no class disrupted, no threats or acts of violence) and para. 28 (discussion but no disorder)
+review "@the ban prohibited the expression of one particular opinion" ok  ; The record shows other political symbols (campaign buttons, the Iron Cross) were not banned (para. 19), so the ban did single out one symbol and the opinion it expressed
+connective L8 reading  ; transcription decision (tinker.matcha.md §3): both requirements stated, joining not explicit
+connective L40 reading  ; transcription decision (tinker.matcha.md §3)
+connective L52 reading  ; transcription decision (tinker.matcha.md §3)
+connective L61 reading  ; transcription decision (tinker.matcha.md §3): para. 16 states two conditions; either failure suffices in the Court's reasoning, but "either" is not written
+connective L67 reading  ; transcription decision (tinker.matcha.md §3)
+connective L77 explicit  ; transcription decision (tinker.matcha.md §3): "the prohibition of expression of one particular opinion, at least without evidence that it is necessary ..." states both elements
+connective L78 reading  ; transcription decision (tinker.matcha.md §3)
+connective L89 reading  ; transcription decision (tinker.matcha.md §3)
+fact-kind "the petitioners' wearing of black armbands" description  ; subject
+fact-kind "the petitioners wore black armbands to publicize their objections to the hostilities in Vietnam and their support for a truce" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "the petitioners' expression was silent and passive and unaccompanied by any disorder or disturbance on their part" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "students in public schools" description  ; subject
+fact-kind "this Court has held for almost 50 years in cases such as Meyer v. Nebraska and West Virginia State Board of Education v. Barnette that the Constitution protects students against school authorities" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "school officials" description  ; subject
+fact-kind "the Court has repeatedly emphasized the need for affirming the comprehensive authority of school officials consistent with fundamental constitutional safeguards" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "the armband ban" description  ; subject
+fact-kind "the school authorities' action was based upon their fear of a disturbance from the wearing of the armbands" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "the District Court made no finding that wearing the armbands would materially and substantially interfere with appropriate discipline" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "the record fails to yield evidence that the school authorities had reason to anticipate that the armbands would substantially interfere with the work of the school or impinge upon the rights of other students" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "an official memorandum prepared after the suspension that listed the reasons for the ban made no reference to the anticipation of such disruption" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "the meeting at which the principals decided to issue the regulation was called in response to a student's statement that he wanted to write an article on Vietnam for the school paper" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "there is no indication that the work of the schools or any class was disrupted" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "outside the classrooms a few students made hostile remarks to the children wearing armbands but there were no threats or acts of violence on school premises" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "the order did not extend to buttons relating to national political campaigns or to the Iron Cross that some students wore" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "black armbands worn to exhibit opposition to the Nation's involvement in Vietnam were singled out for prohibition" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+fact-kind "the petitioners' form of expression" description  ; subject
+fact-kind "the petitioners caused discussion outside of the classrooms but no interference with work and no disorder" description  ; transcription decision (tinker.matcha.md §3): stated by the Court as a fact of the record or of its case law
+; supplied: none (tinker.matcha.md §4)
+review "@a ban based on fear of a disturbance is reasonable in order to prevent disturbance of school discipline" doubtful  ; alternative only: the District Court's evaluation (para. 5, 15), which the Court rejects
+
+[extra]
+;   fact "text" / rule "a" & "b" -> "c" / default name: "a" : "b" / "b" / priority name1 > name2
+
+[claimed]
+;   E1*: "text", -"text"   … an Extension to verify (* also claims it is preferred)
+
+; ===== generated by mext below this line (do not edit) =====
+[atoms]
+k1     claim  "#protected expression^First Amendment [protected]"  ; L8
+f1     fact   "the petitioners' wearing of black armbands"  ; L8,L66
+r1     req    'protected／"symbolic act within the Free Speech Clause"'  ; L10
+f2     fact   "the petitioners wore black armbands to publicize their objections to the hostilities in Vietnam and their support for a truce"  ; L10
+v1     eval   "the petitioners wore black armbands to publicize their objections to the hostilities in Vietnam and their support for a truce@wearing an armband for the purpose of expressing certain views is the type of symbolic act that is within the Free Speech Clause"  ; L10
+r2     req    'protected／"closely akin to pure speech"'  ; L12
+f3     fact   "the petitioners' expression was silent and passive and unaccompanied by any disorder or disturbance on their part"  ; L12
+v2     eval   "the petitioners' expression was silent and passive and unaccompanied by any disorder or disturbance on their part@a silent and passive expression divorced from disruptive conduct is closely akin to pure speech"  ; L12
+x1     aux    "（L8 AND/2 #1）"  ; L8
+c1     concl  "the petitioners' wearing of armbands is entitled to comprehensive protection under the First Amendment〔the petitioners' wearing of black armbands〕"  ; L13
+k2     claim  "#rights at school^First Amendment [schoolrights]"  ; L16
+f4     fact   "students in public schools"  ; L16
+r3     req    'schoolrights／"do not shed their constitutional rights at the schoolhouse gate"'  ; L18
+f5     fact   "this Court has held for almost 50 years in cases such as Meyer v. Nebraska and West Virginia State Board of Education v. Barnette that the Constitution protects students against school authorities"  ; L18
+v3     eval   "this Court has held for almost 50 years in cases such as Meyer v. Nebraska and West Virginia State Board of Education v. Barnette that the Constitution protects students against school authorities@these precedents establish that students keep their freedom of expression in school"  ; L18
+c2     concl  "First Amendment rights, applied in light of the special characteristics of the school environment, are available to students〔students in public schools〕"  ; L19
+k3     claim  "#authority of school officials [authority]"  ; L22
+f6     fact   "school officials"  ; L22
+r4     req    'authority／"comprehensive authority to prescribe and control conduct in the schools"'  ; L23
+f7     fact   "the Court has repeatedly emphasized the need for affirming the comprehensive authority of school officials consistent with fundamental constitutional safeguards"  ; L23
+c3     concl  "school officials have comprehensive authority, consistent with fundamental constitutional safeguards, to prescribe and control conduct in the schools〔school officials〕"  ; L24
+k4     claim  "#the District Court's reasoning [fear]"  ; L28
+f8     fact   "the armband ban"  ; L28,L34,L39,L51,L60,L77
+r5     req    'fear／"reasonable in order to prevent disturbance of school discipline"'  ; L30
+f9     fact   "the school authorities' action was based upon their fear of a disturbance from the wearing of the armbands"  ; L30,L35
+v4     eval   "the school authorities' action was based upon their fear of a disturbance from the wearing of the armbands@a ban based on fear of a disturbance is reasonable in order to prevent disturbance of school discipline"  ; L30
+c4     concl  "the prohibition of the armbands cannot be sustained〔the armband ban〕"  ; L31,L62
+k5     claim  "#fear is not enough^First Amendment [fearrebut]"  ; L34
+r6     req    'fearrebut／"undifferentiated fear is not enough"'  ; L35
+v5     eval   "the school authorities' action was based upon their fear of a disturbance from the wearing of the armbands@undifferentiated fear or apprehension of disturbance is not enough to overcome the right to freedom of expression"  ; L35
+c5     concl  "the fear of a disturbance does not justify the armband ban〔the armband ban〕"  ; L36
+k6     claim  "#no showing of interference [noshowing]"  ; L39
+r7     req    'noshowing／"no finding and no showing of material and substantial interference"'  ; L40
+f10    fact   "the District Court made no finding that wearing the armbands would materially and substantially interfere with appropriate discipline"  ; L42
+f11    fact   "the record fails to yield evidence that the school authorities had reason to anticipate that the armbands would substantially interfere with the work of the school or impinge upon the rights of other students"  ; L44
+f12    fact   "an official memorandum prepared after the suspension that listed the reasons for the ban made no reference to the anticipation of such disruption"  ; L46,L55
+x2     aux    "（L40 AND/3 #1）"  ; L40
+v6     eval   "（the District Court made no finding that wearing the armbands would materially and substantially interfere with appropriate discipline & the record fails to yield evidence that the school authorities had reason to anticipate that the armbands would substantially interfere with the work of the school or impinge upon the rights of other students & an official memorandum prepared after the suspension that listed the reasons for the ban made no reference to the anticipation of such disruption）@there was neither a finding nor evidence that the armbands would materially and substantially interfere with appropriate discipline"  ; L40
+c6     concl  "there was no finding and no showing that wearing the armbands would materially and substantially interfere with appropriate discipline in the operation of the school〔the armband ban〕"  ; L48
+k7     claim  "#justification beyond avoiding an unpopular viewpoint [motive]"  ; L51
+r8     req    'motive／"caused by something more than a mere desire to avoid the discomfort and unpleasantness that always accompany an unpopular viewpoint"'  ; L52
+f13    fact   "the meeting at which the principals decided to issue the regulation was called in response to a student's statement that he wanted to write an article on Vietnam for the school paper"  ; L54
+x3     aux    "（L52 AND/2 #1）"  ; L52
+v7     eval   "（the meeting at which the principals decided to issue the regulation was called in response to a student's statement that he wanted to write an article on Vietnam for the school paper & an official memorandum prepared after the suspension that listed the reasons for the ban made no reference to the anticipation of such disruption）@the action of the school authorities appears to have been based upon an urgent wish to avoid the controversy which might result from the expression"  ; L52
+c7     concl  "the school officials have not shown that the ban was caused by more than a desire to avoid the discomfort of an unpopular viewpoint〔the armband ban〕"  ; L57
+k8     claim  "#the prohibition cannot be sustained^Burnside v. Byars [notsustained]"  ; L60
+r9     req    "notsustained／$noshowing"  ; L61
+r10    req    "notsustained／$motive"  ; L61
+x4     aux    "（L61 OR/2 #1）"  ; L61
+k9     claim  "#disruptive conduct [disruption]"  ; L66
+r11    req    'disruption／"materially disrupts classwork or involves substantial disorder or invasion of the rights of others"'  ; L67
+f14    fact   "there is no indication that the work of the schools or any class was disrupted"  ; L69
+f15    fact   "outside the classrooms a few students made hostile remarks to the children wearing armbands but there were no threats or acts of violence on school premises"  ; L71
+x5     aux    "（L67 AND/2 #1）"  ; L67
+v8     eval   "（there is no indication that the work of the schools or any class was disrupted & outside the classrooms a few students made hostile remarks to the children wearing armbands but there were no threats or acts of violence on school premises）@hostile remarks without threats or violence do not amount to substantial disorder or invasion of the rights of others"  ; L67
+c8     concl  "the petitioners' conduct does not fall outside the protection of the First Amendment〔the petitioners' wearing of black armbands〕"  ; L73
+k10    claim  "#one particular opinion^First Amendment [viewpoint]"  ; L77
+r12    req    'viewpoint／"prohibition of expression of one particular opinion"'  ; L78
+f16    fact   "the order did not extend to buttons relating to national political campaigns or to the Iron Cross that some students wore"  ; L80
+f17    fact   "black armbands worn to exhibit opposition to the Nation's involvement in Vietnam were singled out for prohibition"  ; L82
+x6     aux    "（L78 AND/2 #1）"  ; L78
+v9     eval   "（the order did not extend to buttons relating to national political campaigns or to the Iron Cross that some students wore & black armbands worn to exhibit opposition to the Nation's involvement in Vietnam were singled out for prohibition）@the ban prohibited the expression of one particular opinion"  ; L78
+r13    req    "viewpoint／$noshowing"  ; L84
+x7     aux    "（L77 AND/2 #1）"  ; L77
+c9     concl  "the prohibition of the expression of one particular opinion by the armband ban is not constitutionally permissible〔the armband ban〕"  ; L85
+k11    claim  "#the Constitution does not permit the denial^First Amendment [final]"  ; L89
+f18    fact   "the petitioners' form of expression"  ; L89
+r14    req    "final／$protected"  ; L90
+r15    req    "final／$schoolrights"  ; L91
+r16    req    "final／$notsustained"  ; L92
+r17    req    'final／"no disturbances or disorders on the school premises in fact occurred"'  ; L94
+f19    fact   "the petitioners caused discussion outside of the classrooms but no interference with work and no disorder"  ; L94
+x8     aux    "（L89 AND/4 #1）"  ; L89
+c10    concl  "the Constitution does not permit officials of the State to deny the petitioners' form of expression〔the petitioners' form of expression〕"  ; L95
+ab1    ab     "ab(fear)"
+ab2    ab     "ab(protected)"
+
+[W]
+f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19
+
+[rules]
+r1: v1 -> r1  ; L10 "symbolic act within the Free Speech Clause"
+r2: -v1 -> -r1  ; L10 "symbolic act within the Free Speech Clause" (negation of a necessary condition)
+r3: v2 -> r2  ; L12 "closely akin to pure speech"
+r4: -v2 -> -r2  ; L12 "closely akin to pure speech" (negation of a necessary condition)
+r5: r1 & r2 -> x1  ; AND
+r6: -r1 -> -x1  ; AND (negation of a necessary condition)
+r7: -r2 -> -x1  ; AND (negation of a necessary condition)
+r8: -x1 -> -k1  ; L8 claim protected fails by the negation of its requirement
+r9: v3 -> r3  ; L18 "do not shed their constitutional rights at the schoolhouse gate"
+r10: -v3 -> -r3  ; L18 "do not shed their constitutional rights at the schoolhouse gate" (negation of a necessary condition)
+r11: -r3 -> -k2  ; L16 claim schoolrights fails by the negation of its requirement
+r12: f7 -> r4  ; L23 "comprehensive authority to prescribe and control conduct in the schools"
+r13: -f7 -> -r4  ; L23 "comprehensive authority to prescribe and control conduct in the schools" (negation of a necessary condition)
+r14: -r4 -> -k3  ; L22 claim authority fails by the negation of its requirement
+r15: v4 -> r5  ; L30 "reasonable in order to prevent disturbance of school discipline"
+r16: -v4 -> -r5  ; L30 "reasonable in order to prevent disturbance of school discipline" (negation of a necessary condition)
+r17: -r5 -> -k4  ; L28 claim fear fails by the negation of its requirement
+r18: v5 -> r6  ; L35 "undifferentiated fear is not enough"
+r19: -v5 -> -r6  ; L35 "undifferentiated fear is not enough" (negation of a necessary condition)
+r20: -r6 -> -k5  ; L34 claim fearrebut fails by the negation of its requirement
+r21: f10 & f11 & f12 -> x2  ; AND
+r22: -f10 -> -x2  ; AND (negation of a necessary condition)
+r23: -f11 -> -x2  ; AND (negation of a necessary condition)
+r24: -f12 -> -x2  ; AND (negation of a necessary condition)
+r25: v6 -> r7  ; L40 "no finding and no showing of material and substantial interference"
+r26: -v6 -> -r7  ; L40 "no finding and no showing of material and substantial interference" (negation of a necessary condition)
+r27: -r7 -> -k6  ; L39 claim noshowing fails by the negation of its requirement
+r28: f13 & f12 -> x3  ; AND
+r29: -f13 -> -x3  ; AND (negation of a necessary condition)
+r30: -f12 -> -x3  ; AND (negation of a necessary condition)
+r31: v7 -> -r8  ; L52 "caused by something more than a mere desire to avoid the discomfort and unpleasantness that always accompany an unpopular viewpoint" (ground for failure)
+r32: -r8 -> -k7  ; L51 claim motive fails by the negation of its requirement
+r33: r9 -> x4  ; OR
+r34: r10 -> x4  ; OR
+r35: -r9 & -r10 -> -x4  ; OR (negation of all alternatives)
+r36: -x4 -> -k8  ; L60 claim notsustained fails by the negation of its requirement
+r37: f14 & f15 -> x5  ; AND
+r38: -f14 -> -x5  ; AND (negation of a necessary condition)
+r39: -f15 -> -x5  ; AND (negation of a necessary condition)
+r40: v8 -> -r11  ; L67 "materially disrupts classwork or involves substantial disorder or invasion of the rights of others" (ground for failure)
+r41: -r11 -> -k9  ; L66 claim disruption fails by the negation of its requirement
+r42: f16 & f17 -> x6  ; AND
+r43: -f16 -> -x6  ; AND (negation of a necessary condition)
+r44: -f17 -> -x6  ; AND (negation of a necessary condition)
+r45: v9 -> r12  ; L78 "prohibition of expression of one particular opinion"
+r46: -v9 -> -r12  ; L78 "prohibition of expression of one particular opinion" (negation of a necessary condition)
+r47: r12 & r13 -> x7  ; AND
+r48: -r12 -> -x7  ; AND (negation of a necessary condition)
+r49: -r13 -> -x7  ; AND (negation of a necessary condition)
+r50: -x7 -> -k10  ; L77 claim viewpoint fails by the negation of its requirement
+r51: f19 -> r17  ; L94 "no disturbances or disorders on the school premises in fact occurred"
+r52: -f19 -> -r17  ; L94 "no disturbances or disorders on the school premises in fact occurred" (negation of a necessary condition)
+r53: r14 & r15 & r16 & r17 -> x8  ; AND
+r54: -r14 -> -x8  ; AND (negation of a necessary condition)
+r55: -r15 -> -x8  ; AND (negation of a necessary condition)
+r56: -r16 -> -x8  ; AND (negation of a necessary condition)
+r57: -r17 -> -x8  ; AND (negation of a necessary condition)
+r58: -x8 -> -k11  ; L89 claim final fails by the negation of its requirement
+r59: k6 -> r9  ; L61 reference to $noshowing
+r60: -k6 -> -r9  ; L61 reference to $noshowing (negation of a necessary condition)
+r61: c7 -> r10  ; L61 reference to $motive
+r62: -c7 -> -r10  ; L61 reference to $motive (negation of a necessary condition)
+r63: k6 -> r13  ; L84 reference to $noshowing
+r64: -k6 -> -r13  ; L84 reference to $noshowing (negation of a necessary condition)
+r65: k1 -> r14  ; L90 reference to $protected
+r66: -k1 -> -r14  ; L90 reference to $protected (negation of a necessary condition)
+r67: k2 -> r15  ; L91 reference to $schoolrights
+r68: -k2 -> -r15  ; L91 reference to $schoolrights (negation of a necessary condition)
+r69: k8 -> r16  ; L92 reference to $notsustained
+r70: -k8 -> -r16  ; L92 reference to $notsustained (negation of a necessary condition)
+
+[defaults]
+e1: f2 : v1, r1 / v1  ; eval L10 evaluation @wearing an armband for the purpose of expressing certain views is the type of symbolic act that is within the Free Speech Clause
+e2: f3 : v2, r2 / v2  ; eval L12 evaluation @a silent and passive expression divorced from disruptive conduct is closely akin to pure speech
+protected: f1, x1 : k1, c1, -ab2 / k1, c1  ; claim L8 claim ^First Amendment
+e3: f5 : v3, r3 / v3  ; eval L18 evaluation @these precedents establish that students keep their freedom of expression in school
+schoolrights: f4, r3 : k2, c2 / k2, c2  ; claim L16 claim ^First Amendment
+authority: f6, r4 : k3, c3 / k3, c3  ; claim L22 claim
+e4: f9 : v4, r5 / v4  ; eval L30 evaluation @a ban based on fear of a disturbance is reasonable in order to prevent disturbance of school discipline (AI: doubtful)
+fear: f8, r5 : k4, -c4, -ab1 / k4, -c4  ; claim L28 claim
+e5: f9 : v5, r6 / v5  ; eval L35 evaluation @undifferentiated fear or apprehension of disturbance is not enough to overcome the right to freedom of expression (AI: doubtful)
+fearrebut: f8, r6 : k5, c5 / k5, c5, ab1  ; claim L34 claim ^First Amendment
+e6: x2 : v6, r7 / v6  ; eval L40 evaluation @there was neither a finding nor evidence that the armbands would materially and substantially interfere with appropriate discipline (AI: doubtful)
+noshowing: f8, r7 : k6, c6 / k6, c6  ; claim L39 claim
+e7: x3 : v7, -r8 / v7  ; eval L52 evaluation @the action of the school authorities appears to have been based upon an urgent wish to avoid the controversy which might result from the expression (AI: doubtful)
+motive: f8, r8 : k7 / k7  ; claim L51 claim
+motive.不成立: ⊤ : -k7, c7 / c7  ; failure L57 conclusion from the failure of claim motive
+notsustained: f8, x4 : k8, c4 / k8, c4  ; claim L60 claim ^Burnside v. Byars
+e8: x5 : v8, -r11 / v8  ; eval L67 evaluation @hostile remarks without threats or violence do not amount to substantial disorder or invasion of the rights of others
+disruption: f1, r11 : k9 / k9, ab2  ; claim L66 claim
+disruption.不成立: ⊤ : -k9, c8 / c8  ; failure L73 conclusion from the failure of claim disruption
+e9: x6 : v9, r12 / v9  ; eval L78 evaluation @the ban prohibited the expression of one particular opinion
+viewpoint: f8, x7 : k10, c9 / k10, c9  ; claim L77 claim ^First Amendment
+final: f18, x8 : k11, c10 / k11, c10  ; claim L89 claim ^First Amendment
+
+[priority]
+disruption > disruption.不成立
+disruption > protected
+fearrebut > fear
+motive > motive.不成立
+
+[extensions]
+; possibly conflicting defaults: fear, motive, notsustained, disruption
+E1 preferred:
+  generating: e1, e2, protected, e3, schoolrights, authority, e4, e5, fearrebut, e6, noshowing, e7, motive.不成立, notsustained, e8, disruption.不成立, e9, viewpoint, final
+  literals: k1, f1, r1, f2, v1, r2, f3, v2, x1, c1, k2, f4, r3, f5, v3, c2, k3, f6, r4, f7, c3, f8, r5, f9, v4, c4, k5, r6, v5, c5, k6, r7, f10, f11, f12, x2, v6, c6, -k7, -r8, f13, x3, v7, c7, k8, r9, r10, x4, -k9, -r11, f14, f15, x5, v8, c8, k10, r12, f16, f17, x6, v9, r13, x7, c9, k11, f18, r14, r15, r16, r17, f19, x8, c10, ab1
+
+[marks]
+! r8     L52 "caused by something more than a mere desire to avoid the discomfort and unpleasantness that always accompany an unpopular viewpoint"  ; E1:match
+! k7     L51 #justification beyond avoiding an unpopular viewpoint  ; E1:match
+! r11    L67 "materially disrupts classwork or involves substantial disorder or invasion of the rights of others"  ; E1:match
+! k9     L66 #disruptive conduct  ; E1:match
+
+[summary]
+extensions: 1 (preferred: 1)
+skeptical: k1, c1, k2, c2, k3, c3, c4, k5, c5, k6, c6, -k7, c7, k8, -k9, c8, k10, c9, k11, c10
+credulous: k1, c1, k2, c2, k3, c3, c4, k5, c5, k6, c6, -k7, c7, k8, -k9, c8, k10, c9, k11, c10
+; scope of verification: 9 evaluations (unreviewed 0, ok 5, doubtful 4, reject 0; doubtful and unreviewed evaluations do not stop inference). 14 facts in W (excluding the targets of claims; description 14; the kinds are AI judgments; assumptions and author claims are candidates in the sensitivity analysis). Of 6 final conclusions, 4 hold, the negations of 1 hold, and 5 have no opposing proposition (negation) in the theory (these did not defeat any counter-argument; no counter-argument was written).
