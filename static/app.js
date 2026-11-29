@@ -8,6 +8,15 @@
     if (a) { try { localStorage.setItem('mext-lang', a.getAttribute('data-setlang')); } catch (e) {} }
   });
 
+  // コピーのボタン（フィードの URL など）
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-copy]');
+    if (!b || !navigator.clipboard) return;
+    navigator.clipboard.writeText(document.getElementById(b.getAttribute('data-copy')).textContent).then(function () {
+      var t = b.textContent; b.textContent = '✓'; setTimeout(function () { b.textContent = t; }, 1200);
+    });
+  });
+
   var H = window.MextHighlight;
   var CODE_LANGS = { matcha: 'matcha', mext: 'mext', lean: 'lean', lean4: 'lean' };
 

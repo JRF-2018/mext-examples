@@ -114,3 +114,5 @@ aside li { margin: 6px 0; }
 .overview .col-matcha { max-height: 55vh; overflow: auto; margin-bottom: 16px; }
 .overview .col-matcha pre.code { font-size: .78rem; }
 .overview .col-report { border-top: 1px solid var(--line); padding-top: 8px; }
+.feedurl code { font-size: 1rem; padding: 4px 8px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px; overflow-wrap: anywhere; }
+.feedurl button { font: inherit; font-size: .85rem; margin-left: 8px; cursor: pointer; }
