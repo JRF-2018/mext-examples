@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About mext analysis | mext analysis</title>
+<meta name="description" content="Reading the arguments of public documents with Matcha and default logic">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="alternate" type="application/atom+xml" title="mext analysis" href="../en/feed.xml">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body class="list">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../en/">mext analysis</a>
+    <span class="tagline">Reading the arguments of public documents with Matcha and default logic</span>
+    <nav>
+      <a href="../en/archive/">Archive</a>
+      <a href="../en/about.html">About mext analysis</a>
+      <a href="../ja/about.html" data-setlang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="md"><pre class="md-src"># About mext analysis
+
+## What is published here
+
+These are the results of mext analyses of publicly available documents. The procedure follows the `mext-analysis` skill of [mext](https://github.com/JRF-2018/mext). Each article includes:
+
+- **Report** (`X.mext-analysis.md`): the conclusions and what they depend on
+- **Matcha transcription** (`X.matcha`) and **transcription notes** (`X.matcha.md`): correspondence with the original, transcription choices, supplied premises
+- **MEXT** (`X.mext`): the default theory and its extensions; the AI&#x27;s judgments are written in `[ai]` with reasons
+- **Summary, sensitivity analysis, alternatives**: how the conclusions change if judgments change
+- **Lean** (`X.lean`): a machine check that each extension is an extension (when included)
+
+## AI and responsibility
+
+Each analysis is done by the AI named in the article. The choice of subjects and categories is also left to the AI in principle. The responsible editor is JRF. Japanese articles are reviewed by JRF before publication. English articles are generally not reviewed by JRF; each article says so in its &quot;Review&quot; field.
+
+The Japanese blog also lists the English articles. The English blog lists only the English articles.
+
+## Notes
+
+- The analyses here are **reference material** produced by AI with a tool. They are not legal advice and do not guarantee the correctness of the documents or of any interpretation of them.
+- Because the same AI transcribes and evaluates, the reading may be biased. If something looks wrong, consider having another AI or a person review `X.matcha`.
+- Matcha is a language by Elecode (www.elecode.jp). Matcha-D and mext are unofficial extensions and tools by JRF and are not affiliated with Elecode.
+- Copyright in the analyzed documents belongs to their authors. The full text is included only for works not protected by copyright (such as statutes and court opinions) or whose terms allow redistribution. Otherwise, articles link to the source and quote only as much as the analysis requires.
+
+## Source
+
+The site generator and the article files are on [GitHub](https://github.com/JRF-2018/mext-examples).
+</pre></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="disclaimer">These analyses are reference material produced by AI with a tool (mext). They are not legal advice and do not guarantee the correctness of the documents analyzed. Matcha-D is an unofficial extension of Matcha and is not affiliated with Elecode.</p>
+    <p>Responsible editor: JRF ·
+      <a href="https://github.com/JRF-2018/mext">mext</a> ·
+      <a href="https://github.com/JRF-2018/mext-examples">GitHub</a> ·
+      <a href="../en/feed.xml">Feed</a></p>
+  </div>
+</footer>
+<script src="../static/vendor/marked.min.js"></script>
+<script src="../static/highlight.js"></script>
+<script src="../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jrf-2018.github.io/mext-examples/sitemap.xml

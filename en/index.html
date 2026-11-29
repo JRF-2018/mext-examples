@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mext analysis</title>
+<meta name="description" content="Reading the arguments of public documents with Matcha and default logic">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="alternate" type="application/atom+xml" title="mext analysis" href="../en/feed.xml">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body class="home">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../en/">mext analysis</a>
+    <span class="tagline">Reading the arguments of public documents with Matcha and default logic</span>
+    <nav>
+      <a href="../en/archive/">Archive</a>
+      <a href="../en/about.html">About mext analysis</a>
+      <a href="../ja/" data-setlang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="intro"><div class="md"><pre class="md-src">## What is mext analysis?
+
+**mext analysis** reads the argument of a document in three steps:
+
+1. **Transcription (Matcha analysis)** — The claims, requirements, grounds and exceptions of the document are transcribed into [Matcha](https://www.elecode.jp/matcha), a language for legal reasoning, and Matcha-D, an unofficial extension of it. Each line notes which part of the original it comes from.
+2. **Computation and verification (MEXT)** — The transcription is read as a (Reiter) default theory, and [mext](https://github.com/JRF-2018/mext) computes its extensions — the sets of conclusions that can hold together consistently. The results can also be checked in Lean.
+3. **Report** — The report states whether the conclusions follow formally, whether they are substantively persuasive, and what they depend on.
+
+The transcription and the evaluations are judgments made by an AI, but every judgment is recorded with its reasons (in the transcription notes and the `[ai]` section of the `.mext` file). The computation itself is deterministic. So readers can trace for themselves what is mechanically checked and what is the AI&#x27;s reading.
+
+This blog publishes roughly one mext analysis a week, taking publicly available documents — statutes, court opinions, guidelines, terms of service, editorials and so on — as subjects, including ones mext is good at and ones it is not. Each article includes the report together with the Matcha transcription, the MEXT file, the sensitivity analysis and other files as they were produced.
+
+The English blog shows only articles written in English. English articles are produced by AI and are generally not reviewed by the responsible editor.
+</pre></div></section>
+<section><h2>Latest analyses</h2><p class="empty">No articles yet. Coming soon.</p></section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="disclaimer">These analyses are reference material produced by AI with a tool (mext). They are not legal advice and do not guarantee the correctness of the documents analyzed. Matcha-D is an unofficial extension of Matcha and is not affiliated with Elecode.</p>
+    <p>Responsible editor: JRF ·
+      <a href="https://github.com/JRF-2018/mext">mext</a> ·
+      <a href="https://github.com/JRF-2018/mext-examples">GitHub</a> ·
+      <a href="../en/feed.xml">Feed</a></p>
+  </div>
+</footer>
+<script src="../static/vendor/marked.min.js"></script>
+<script src="../static/highlight.js"></script>
+<script src="../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mext分析</title>
+<meta name="description" content="公開文書の論証を、Matcha とデフォルト論理で読む">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="alternate" type="application/atom+xml" title="mext分析" href="../ja/feed.xml">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body class="home">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../ja/">mext分析</a>
+    <span class="tagline">公開文書の論証を、Matcha とデフォルト論理で読む</span>
+    <nav>
+      <a href="../ja/archive/">アーカイブ</a>
+      <a href="../ja/about.html">mext分析について</a>
+      <a href="../en/" data-setlang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="intro"><div class="md"><pre class="md-src">## mext分析とは
+
+**mext分析**は、文書の論証を次の三段階で読む方法です。
+
+1. **書き起こし（matcha分析）** — 文書の主張・要件・根拠・例外を、法的推論の言語 [Matcha](https://www.elecode.jp/matcha) と、その非公式の拡張 Matcha-D に書き起こします。各行には原文のどこから取ったかを注記します。
+2. **計算と検証（MEXT）** — 書き起こしをデフォルト論理（Reiter）の理論として読み、[mext](https://github.com/JRF-2018/mext) で Extension（矛盾なく一緒に成り立つ結論のまとまり）を計算します。結果は Lean でも検査できます。
+3. **レポート** — 「形式的に導けるか」「実質的に説得的か」「結論が何に依存しているか」をまとめます。
+
+書き起こしと評価は AI の判断ですが、その判断はすべてファイル（書き起こしのメモと `.mext` の `[ai]`）に理由つきで残します。計算の部分は決定論的です。だから、どこが機械的に確かめられ、どこが AI の読みなのかを、読者が自分で追えます。
+
+このブログでは、公開されている文書（法令、判決、ガイドライン、規約、論説など）を題材に、だいたい週に一本、mext分析を載せます。題材には mext分析が得意なものも不得意なものも選びます。各記事には、レポートのほかに Matcha の書き起こし、MEXT のファイル、感度分析などをそのまま載せています。
+</pre></div></section>
+<section><h2>最新の分析</h2><p class="empty">まだ記事はありません。準備中です。</p></section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="disclaimer">ここに載せる分析は、AI がツール（mext）を使って作った参考資料であり、法的助言や対象文書の正しさの保証ではありません。Matcha-D は Matcha の非公式の拡張で、Elecode とは関係がありません。</p>
+    <p>文責: JRF ·
+      <a href="https://github.com/JRF-2018/mext">mext</a> ·
+      <a href="https://github.com/JRF-2018/mext-examples">GitHub</a> ·
+      <a href="../ja/feed.xml">フィード</a></p>
+  </div>
+</footer>
+<script src="../static/vendor/marked.min.js"></script>
+<script src="../static/highlight.js"></script>
+<script src="../static/app.js"></script>
+</body>
+</html>

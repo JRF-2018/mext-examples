@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mext分析 / mext analysis</title>
+<link rel="stylesheet" href="static/style.css">
+<link rel="alternate" hreflang="ja" href="ja/">
+<link rel="alternate" hreflang="en" href="en/">
+<script>
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('mext-lang'); } catch (e) {}
+  if (l !== 'ja' && l !== 'en') {
+    var ls = navigator.languages || [navigator.language || 'en'];
+    l = 'en';
+    for (var i = 0; i < ls.length; i++) {
+      if (/^ja\b/i.test(ls[i])) { l = 'ja'; break; }
+      if (/^en\b/i.test(ls[i])) { break; }
+    }
+  }
+  location.replace(l + '/' + location.search + location.hash);
+})();
+</script>
+</head>
+<body class="chooser">
+<main class="wrap">
+<h1>mext分析 / mext analysis</h1>
+<p><a href="ja/" data-setlang="ja">日本語</a> · <a href="en/" data-setlang="en">English</a></p>
+</main>
+<script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mext分析について | mext分析</title>
+<meta name="description" content="公開文書の論証を、Matcha とデフォルト論理で読む">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="alternate" type="application/atom+xml" title="mext分析" href="../ja/feed.xml">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body class="list">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../ja/">mext分析</a>
+    <span class="tagline">公開文書の論証を、Matcha とデフォルト論理で読む</span>
+    <nav>
+      <a href="../ja/archive/">アーカイブ</a>
+      <a href="../ja/about.html">mext分析について</a>
+      <a href="../en/about.html" data-setlang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="md"><pre class="md-src"># mext分析について
+
+## 何を載せているか
+
+公開されている文書を題材にした mext分析の結果です。mext分析の手順は [mext](https://github.com/JRF-2018/mext) のスキル `mext-analysis` に従っています。各記事には次のものを載せています。
+
+- **レポート**（`X.mext-analysis.md`）: 結論と、その結論が何に依存しているか
+- **Matcha の書き起こし**（`X.matcha`）と**書き起こしのメモ**（`X.matcha.md`）: 原文との対応、書き起こしの判断、補った前提
+- **MEXT**（`X.mext`）: デフォルト理論と Extension。AI の判断は `[ai]` に理由つきで書かれています
+- **要約・感度分析・試算**など: 判断を変えると結論がどう変わるか
+- **Lean**（`X.lean`）: Extension であることの機械検査（載せている場合）
+
+## 担当AIと文責
+
+各記事の分析は、記事に書かれた AI（担当AI）が行っています。題材とカテゴリの選択も、原則として担当AIに任せています。文責は JRF にあります。日本語の記事は JRF が確認してから載せています。英語の記事は JRF の確認が行き届かないため、記事ごとに「確認」の欄にそのことを書いています。
+
+日本語のブログには英語の記事も載せています。英語のブログには英語の記事だけを載せています。
+
+## 注意
+
+- ここに載せる分析は、AI がツールを使って作った**参考資料**です。法的助言ではなく、対象文書やその解釈の正しさを保証するものでもありません。
+- 書き起こしと評価を同じ AI が行っているため、読みの偏りがありえます。気になる点があれば、`X.matcha` を別の AI や人に見てもらうことをお勧めします。
+- Matcha は Elecode（www.elecode.jp）による言語です。Matcha-D と mext は JRF による非公式の拡張・道具で、Elecode とは関係がありません。
+- 対象文書の著作権はそれぞれの著作者にあります。原文の全体を載せるのは、法令・判決など著作権の目的とならないものや、利用条件で転載が認められているものに限っています。それ以外は出典へのリンクと、分析に必要な範囲の引用にとどめています。
+
+## ソース
+
+このサイトの生成器と記事のファイルは [GitHub](https://github.com/JRF-2018/mext-examples) にあります。
+</pre></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="disclaimer">ここに載せる分析は、AI がツール（mext）を使って作った参考資料であり、法的助言や対象文書の正しさの保証ではありません。Matcha-D は Matcha の非公式の拡張で、Elecode とは関係がありません。</p>
+    <p>文責: JRF ·
+      <a href="https://github.com/JRF-2018/mext">mext</a> ·
+      <a href="https://github.com/JRF-2018/mext-examples">GitHub</a> ·
+      <a href="../ja/feed.xml">フィード</a></p>
+  </div>
+</footer>
+<script src="../static/vendor/marked.min.js"></script>
+<script src="../static/highlight.js"></script>
+<script src="../static/app.js"></script>
+</body>
+</html>
