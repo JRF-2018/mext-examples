@@ -2,7 +2,11 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
 <title>mext分析</title><subtitle>公開文書の論証を、Matcha とデフォルト論理で読む</subtitle>
 <link href="https://mext-analysis.com/ja/"/><link rel="self" href="https://mext-analysis.com/ja/feed.xml"/><id>https://mext-analysis.com/ja/</id>
-<updated>2026-11-30T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<updated>2026-12-01T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<entry><title>OpenAI Usage Policies: which rules come with a reason, and which stand on their own</title><link href="https://mext-analysis.com/articles/0005-openai-usage-policies/"/><id>https://mext-analysis.com/articles/0005-openai-usage-policies/</id>
+<updated>2026-12-01T00:00:00+09:00</updated><summary>The training restriction states a reason about safeguards but never connects it to the class of models it restricts, and the model-access intermediary rule states no reason at all. A trial calculation shows what the second rule would need to borrow the first one&#x27;s reason.</summary><category term="規約・契約"/></entry>
+<entry><title>受刑者選挙権訴訟の大法廷判決（令和8年11月18日）は何に依存しているか</title><link href="https://mext-analysis.com/articles/0004-jukeisha-senkyoken/"/><id>https://mext-analysis.com/articles/0004-jukeisha-senkyoken/</id>
+<updated>2026-12-01T00:00:00+09:00</updated><summary>実刑受刑者の選挙権・審査権の制限を「直ちには」違憲といえないとし、国家賠償請求を棄却した大法廷判決（主文は全員一致）。多数意見の憲法判断は、制度の継続と議論の不在から国民の意識を推し量る評価に依存しているが、違憲とする6人は別の経路で国賠棄却の結論に加わっている。</summary><category term="法令・判例"/></entry>
 <entry><title>Tinker v. Des Moines: one normative choice and a burden of proof</title><link href="https://mext-analysis.com/articles/0003-tinker-v-des-moines/"/><id>https://mext-analysis.com/articles/0003-tinker-v-des-moines/</id>
 <updated>2026-11-30T00:00:00+09:00</updated><summary>The landmark student-speech opinion rests on one contested normative choice: that undifferentiated fear of disturbance is not enough. Because it puts the burden of justification on the State, the conclusion survives doubts about the Court&#x27;s own reading of the record.</summary><category term="法令・判例"/></entry>
 <entry><title>副業・兼業ガイドラインの「原則、認める方向」は何に支えられているか</title><link href="https://mext-analysis.com/articles/0002-fukugyo-guideline/"/><id>https://mext-analysis.com/articles/0002-fukugyo-guideline/</id>

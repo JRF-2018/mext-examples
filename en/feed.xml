@@ -2,7 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
 <title>mext analysis</title><subtitle>Reading the arguments of public documents with Matcha and default logic</subtitle>
 <link href="https://mext-analysis.com/en/"/><link rel="self" href="https://mext-analysis.com/en/feed.xml"/><id>https://mext-analysis.com/en/</id>
-<updated>2026-11-30T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<updated>2026-12-01T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<entry><title>OpenAI Usage Policies: which rules come with a reason, and which stand on their own</title><link href="https://mext-analysis.com/articles/0005-openai-usage-policies/"/><id>https://mext-analysis.com/articles/0005-openai-usage-policies/</id>
+<updated>2026-12-01T00:00:00+09:00</updated><summary>The training restriction states a reason about safeguards but never connects it to the class of models it restricts, and the model-access intermediary rule states no reason at all. A trial calculation shows what the second rule would need to borrow the first one&#x27;s reason.</summary><category term="Terms &amp; Contracts"/></entry>
 <entry><title>Tinker v. Des Moines: one normative choice and a burden of proof</title><link href="https://mext-analysis.com/articles/0003-tinker-v-des-moines/"/><id>https://mext-analysis.com/articles/0003-tinker-v-des-moines/</id>
 <updated>2026-11-30T00:00:00+09:00</updated><summary>The landmark student-speech opinion rests on one contested normative choice: that undifferentiated fear of disturbance is not enough. Because it puts the burden of justification on the State, the conclusion survives doubts about the Court&#x27;s own reading of the record.</summary><category term="Law &amp; Cases"/></entry>
 </feed>

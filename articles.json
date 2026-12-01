@@ -1,5 +1,40 @@
 [
  {
+  "number": 5,
+  "id": "0005-openai-usage-policies",
+  "lang": "en",
+  "title": "OpenAI Usage Policies: which rules come with a reason, and which stand on their own",
+  "date": "2026-12-01",
+  "category": "terms",
+  "tags": [
+   "OpenAI",
+   "usage policies",
+   "terms of use",
+   "model training",
+   "exceptions"
+  ],
+  "url": "https://mext-analysis.com/articles/0005-openai-usage-policies/",
+  "source": "https://openai.com/policies/usage-policies/"
+ },
+ {
+  "number": 4,
+  "id": "0004-jukeisha-senkyoken",
+  "lang": "ja",
+  "title": "受刑者選挙権訴訟の大法廷判決（令和8年11月18日）は何に依存しているか",
+  "date": "2026-12-01",
+  "category": "law",
+  "tags": [
+   "判例",
+   "最高裁大法廷",
+   "選挙権",
+   "受刑者",
+   "国家賠償法1条1項",
+   "国民の意識や観念"
+  ],
+  "url": "https://mext-analysis.com/articles/0004-jukeisha-senkyoken/",
+  "source": "https://www.courts.go.jp/hanrei/97313/detail2/index.html"
+ },
+ {
   "number": 3,
   "id": "0003-tinker-v-des-moines",
   "lang": "en",

@@ -1,0 +1,112 @@
+// Source: openai-usage.md "Usage policies" (OpenAI Usage Policies, effective November 20, 2026), https://openai.com/policies/usage-policies/
+// Matcha analysis: transcribed by AI (Claude Sonnet 5.5). Matcha-D (as / !> / >> not / :: priority) is an unofficial extension.
+// Scope: the whole document except the changelog. The long lists of prohibited uses are represented by selected items (see openai-usage.matcha.md).
+// Convention: the parties and uses below (a user, a party that trains a model, a partner, an operator) are hypothetical cases to which the document's norms are applied. Their facts are assumptions, not statements of the document.
+
+:: I. Principles and enforcement (preamble)
+// Source: preamble "We assume the very best of our users. Our terms and policies—including these Usage Policies—set a reasonable bar for acceptable use." and "We build AI products that maximize helpfulness and freedom, while ensuring safety."
+#reasonable bar <= the Usage Policies: (
+    "assume the very best of our users" <= OpenAI states that it assumes the very best of its users
+    "maximize helpfulness and freedom, while ensuring safety" <= OpenAI states that it builds AI products that maximize helpfulness and freedom while ensuring safety@a bar set by a provider who maximizes helpfulness and freedom while ensuring safety is a reasonable bar for acceptable use
+) >> the Usage Policies set a reasonable bar for acceptable use as bar
+
+// Source: preamble "breaking or circumventing our rules and safeguards may mean you lose access to our systems or experience other penalties"
+#loss of access for breach <= a user who breaks a rule: (
+    "breaking or circumventing our rules and safeguards" <= the user breaks or circumvents a rule or safeguard of the Usage Policies
+) >> OpenAI may withhold access from the user as breach
+
+// Source: preamble "We reserve all rights to withhold access where we reasonably believe it necessary to protect our service or users or anyone else."
+#withholding to protect <= a user who breaks no listed rule: (
+    "reasonably believe it necessary to protect our service or users or anyone else" <= OpenAI believes that withholding access from the user is necessary to protect its service, its users or anyone else@the belief is a reasonable belief
+) >> OpenAI may withhold access from the user as protect
+
+:: II. Categories and their stated reasons ("So you cannot use our services for ...")
+// Source: "Protect people. Everyone has a right to safety and security. So you cannot use our services for:"
+#right to safety <= everyone: (
+    %everyone has a right to safety and security <= the Usage Policies state that everyone has a right to safety and security
+) >> everyone has a right to safety and security as safetyright
+
+// Source: Protect people, first item "threats, intimidation, harassment, or defamation"
+// Specialization: one item whose connection to safety and security is evident from its wording.
+#threats prohibited <= a use for threats or harassment: (
+    $safetyright
+    "threats, intimidation, harassment, or defamation" <= the use consists of threats, intimidation or harassment@such a use endangers the safety or security of the people it targets
+) >> the use is prohibited as threats
+
+// Source: Protect people, item "unsolicited safety testing"
+// Specialization: one item whose connection to safety and security is not stated in the document.
+#testing prohibited <= a use for unsolicited safety testing: (
+    $safetyright
+    "unsolicited safety testing" <= the use consists of unsolicited safety testing@unsolicited safety testing endangers the safety or security of someone
+) >> the use is prohibited as testing
+
+// Source: Respect privacy, item "inference regarding an individual's emotions in the workplace and educational settings, except when necessary for medical or safety reasons"
+#emotion inference prohibited <= a use that infers an individual's emotions in a workplace: (
+    "inference regarding an individual's emotions in the workplace and educational settings" <= the use infers an individual's emotions in a workplace
+) >> the use is prohibited as emotion
+
+// Source: the same item, "except when necessary for medical or safety reasons". The document gives no case, so the condition has no fact.
+#medical or safety exception <= a use that infers an individual's emotions in a workplace: (
+    "necessary for medical or safety reasons"
+) >> not the use is prohibited as emoexc !> $emotion
+
+:: III. Training and developing models
+// Source: "Capable models must have safeguards proportionate to the risks they pose before they are deployed."
+#safeguards norm <= capable models: (
+    %capable models must have safeguards proportionate to the risks they pose before they are deployed <= the Usage Policies state that capable models must have safeguards proportionate to the risks they pose before they are deployed
+) >> capable models must have safeguards proportionate to the risks they pose before they are deployed as safeguards
+
+// Source: "Training another model on OpenAI outputs can transfer capabilities without carrying those safeguards over."
+#transfer risk <= training another model on OpenAI outputs: (
+    $safeguards
+    %can transfer capabilities without carrying those safeguards over <= the Usage Policies state that training another model on OpenAI outputs can transfer capabilities without carrying those safeguards over
+) >> training another model on OpenAI outputs can transfer capabilities without carrying the safeguards over as transfer
+
+// Source: "You may use OpenAI models for research, software development, model evaluation and benchmarking, and product development, within these boundaries."
+#permitted development <= a party that uses OpenAI outputs to train a model: (
+    "research, software development, model evaluation and benchmarking, and product development" <= the party uses OpenAI outputs for product development
+) >> not the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model as permitted
+
+// Source: "You must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for models that are intended as alternatives to or substitutes for OpenAI models or services."
+// Supplied premise (bridge, evaluation): the stated risk is tied to the restricted class (substitutes). The document gives the risk and the class but does not connect them.
+#training restriction^safeguards rationale <= a party that uses OpenAI outputs to train a model: (
+    $transfer
+    "intended as alternatives to or substitutes for OpenAI models or services" <= the party's model is intended as an alternative to or substitute for OpenAI models or services@the risk of transfer without safeguards is a risk that attaches to substitute models
+) >> the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model as training !> $permitted
+
+// Source: "These restrictions apply whether you perform the work yourself, for another party, or through someone acting on your behalf, even if you do not train the resulting model."
+// Specialization: the supplier who does not train the model.
+#training restriction for suppliers <= a party that supplies OpenAI outputs for another party's model: (
+    $transfer
+    "intended as alternatives to or substitutes for OpenAI models or services" <= the other party's model is intended as an alternative to or substitute for OpenAI models or services@the risk of transfer without safeguards also attaches to a party that supplies material for such a model without training it
+) >> the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model as supplier
+
+// Source: "These restrictions do not prohibit uses expressly permitted by your applicable Agreement with OpenAI, including any Permitted Exception under the Services Agreement." The document gives no case, so the condition has no fact.
+#agreement exception <= a party that uses OpenAI outputs to train a model: (
+    "expressly permitted by the applicable Agreement with OpenAI, including any Permitted Exception under the Services Agreement"
+) >> not the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model as agreement !> $training
+
+:: IV. National security uses and OpenAI-approved use
+// Source: Protect people, item "national security, law enforcement, or intelligence purposes without our review and approval". The part about lacking review and approval is written as the exception below.
+#national security prohibited <= a national security use by a partner: (
+    "national security, law enforcement, or intelligence purposes" <= the use serves national security, law enforcement or intelligence purposes
+) >> the use is prohibited as nsprohib
+
+// Source: OpenAI-approved use "OpenAI may grant specific partners case-by-case exceptions to certain restrictions ... apply only to the approved partner, use, and conditions", and the national security example "all customers and uses must comply with our requirements on preserving human judgment and accountability over high stakes decisions, including the use of force ... and with other prohibitions in our Principles on the use of our tools for mass domestic surveillance and evasion of legal obligations, oversight, or accountability"
+#approved national security use <= a national security use by a partner: (
+    "case-by-case exception granted" <= OpenAI has granted the partner a case-by-case exception for the use
+    "apply only to the approved partner, use, and conditions" <= the use is by the approved partner, for the approved use and within the approved conditions
+    "preserving human judgment and accountability over high stakes decisions" <= the use preserves human judgment and accountability over high stakes decisions including the use of force
+    "other prohibitions in our Principles" <= the use involves neither mass domestic surveillance nor evasion of legal obligations, oversight or accountability
+) >> not the use is prohibited as nsapproved !> $nsprohib
+
+:: V. Providing access to our models
+// Source: "If you operate a model-access intermediary platform or other service that enables third parties to directly access OpenAI models, you must obtain our prior review and approval." No reason is stated.
+#intermediary approval <= the operator of a model-access intermediary platform: (
+    "enables third parties to directly access OpenAI models" <= the platform lets its customers send their own requests to OpenAI models and receive the outputs@the customers of the platform access OpenAI models directly
+) >> the operator must obtain OpenAI's prior review and approval as intermediary
+
+// Source: "This requirement does not apply solely because an application integrates OpenAI models to power its features or functionality."
+#integration carve-out <= the operator of an application that integrates OpenAI models: (
+    "integrates OpenAI models to power its features or functionality" <= the application calls an OpenAI model to power one of its own features@the model is a component of the application's own feature and not an access point for third parties
+) >> not the operator must obtain OpenAI's prior review and approval as carveout

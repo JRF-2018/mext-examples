@@ -1,0 +1,344 @@
+@mext 1
+theory: openai-usage.matcha
+source: openai-usage.matcha sha256=a892e3b0cb80674c
+source: openai-usage.matcha.md sha256=e084923e44a7d6a7
+; MEXT: Matcha EXTension notation. See docs/mext.md of mext (references/mext.md in the skill).
+
+[ai]
+; judgments by the AI (or a person). Write the reason after ; on each line.
+;   quote texts with "…" (if a text contains ", quote it with '…' or write \")
+;   same "representative" "same meaning"
+;   neg  "A" "B"                 … B is the negation of A
+;   failure "text" / effect "text" … read a conclusion as a consequence of failure / an effect
+;   review "fact@evaluation" ok|doubtful|reject
+;   concern name "premise" "premise" … premises sharing one point of contention
+;   distinct "premise" "premise" …   … premises independent of each other
+;   connective "claim label or requirement" explicit|reading … whether AND/OR is explicit in the source
+;   fact-kind "fact" description|assumption|verified|author-claim … kind of a fact in W
+;   supplied "premise" …             … premise supplied by the transcriber (not in the source)
+; same / neg / failure / effect: none. The hypothetical parties and uses are deliberately different targets (lint warns of "same conclusion with different targets"); `integration carve-out` is deliberately not an exception to `intermediary` (openai-usage.matcha.md §3).
+review "@a bar set by a provider who maximizes helpfulness and freedom while ensuring safety is a reasonable bar for acceptable use" doubtful  ; Reading of the document: the preamble sets the statements side by side and concludes that the policies set a reasonable bar, but it does not say why a provider that states these aims sets a reasonable bar. The step is the transcriber's wording (openai-usage.matcha.md §4).
+review "@the belief is a reasonable belief" ok  ; This is the document's own standard ("reasonably believe") applied to the hypothetical; the evaluation repeats the requirement. What counts as reasonable, and who judges, is not defined in the document (appeal is available for "a mistake enforcing policy"); that is a gap in the source, noted in the report, not a defect of this evaluation.
+review "@such a use endangers the safety or security of the people it targets" ok  ; Threats, intimidation and harassment are directed at people; the connection to a right to safety and security follows from the wording of the item.
+review "@unsolicited safety testing endangers the safety or security of someone" doubtful  ; Norm leap: the document does not say whose safety or security unsolicited safety testing puts at risk, nor what the testing is. The item sits under a category whose stated reason is a right to safety and security, but the connection is not stated.
+review "@the risk of transfer without safeguards is a risk that attaches to substitute models" doubtful  ; Norm leap: the stated risk is that outputs can transfer capabilities without safeguards. The restricted class is defined by the trained model's intended role (an alternative or substitute), not by whether the model lacks safeguards. The document does not connect the two (openai-usage.matcha.md §4).
+review "@the risk of transfer without safeguards also attaches to a party that supplies material for such a model without training it" doubtful  ; Norm leap: the document says the restrictions apply "even if you do not train the resulting model", but the stated risk is a property of training a model. The supplier's connection to the transfer is not stated.
+review "@the customers of the platform access OpenAI models directly" doubtful  ; Definition of a term: "directly access" is not defined. The same facts (customers send requests that reach an OpenAI model through the platform) could also be read as the platform powering its own service.
+review "@the model is a component of the application's own feature and not an access point for third parties" doubtful  ; Definition of a term: "integrates ... to power its features or functionality" is not separated from "directly access" by any criterion in the document. This is the boundary of the carve-out.
+connective L8 reading  ; transcription decision (openai-usage.matcha.md §3): two statements; joining not stated
+connective L31 reading  ; transcription decision (openai-usage.matcha.md §3): the category reason and the item; joining not stated
+connective L38 reading  ; transcription decision (openai-usage.matcha.md §3): same as L31
+connective L60 reading  ; transcription decision (openai-usage.matcha.md §3): "those safeguards" refers back to the norm, but the joining is not stated
+connective L72 reading  ; transcription decision (openai-usage.matcha.md §3): the transfer risk and the substitute condition; the document does not say they must both hold
+connective L79 reading  ; transcription decision (openai-usage.matcha.md §3): same as L72
+connective L96 reading  ; transcription decision (openai-usage.matcha.md §3): the grant is written as a requirement by reading; "all customers and uses must comply" and "apply only to the approved partner, use, and conditions" are explicit for the other three (openai-usage.matcha.md §3)
+fact-kind "the Usage Policies" description  ; subject taken from the document
+fact-kind "everyone" description  ; subject taken from the document
+fact-kind "capable models" description  ; subject taken from the document
+fact-kind "training another model on OpenAI outputs" description  ; subject taken from the document
+fact-kind "OpenAI states that it assumes the very best of its users" author-claim  ; the document states this as its own claim (a normative statement, an empirical statement or a statement of aims). It is the stated reason or principle; whether it is true is not examined
+fact-kind "OpenAI states that it builds AI products that maximize helpfulness and freedom while ensuring safety" author-claim  ; the document states this as its own claim (a normative statement, an empirical statement or a statement of aims). It is the stated reason or principle; whether it is true is not examined
+fact-kind "the Usage Policies state that everyone has a right to safety and security" author-claim  ; the document states this as its own claim (a normative statement, an empirical statement or a statement of aims). It is the stated reason or principle; whether it is true is not examined
+fact-kind "the Usage Policies state that capable models must have safeguards proportionate to the risks they pose before they are deployed" author-claim  ; the document states this as its own claim (a normative statement, an empirical statement or a statement of aims). It is the stated reason or principle; whether it is true is not examined
+fact-kind "the Usage Policies state that training another model on OpenAI outputs can transfer capabilities without carrying those safeguards over" author-claim  ; the document states this as its own claim (a normative statement, an empirical statement or a statement of aims). It is the stated reason or principle; whether it is true is not examined
+fact-kind "a user who breaks a rule" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the user breaks or circumvents a rule or safeguard of the Usage Policies" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "a user who breaks no listed rule" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "OpenAI believes that withholding access from the user is necessary to protect its service, its users or anyone else" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "a use for threats or harassment" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the use consists of threats, intimidation or harassment" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "a use for unsolicited safety testing" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the use consists of unsolicited safety testing" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "a use that infers an individual's emotions in a workplace" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the use infers an individual's emotions in a workplace" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "a party that uses OpenAI outputs to train a model" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the party uses OpenAI outputs for product development" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the party's model is intended as an alternative to or substitute for OpenAI models or services" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "a party that supplies OpenAI outputs for another party's model" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the other party's model is intended as an alternative to or substitute for OpenAI models or services" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "a national security use by a partner" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the use serves national security, law enforcement or intelligence purposes" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "OpenAI has granted the partner a case-by-case exception for the use" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the use is by the approved partner, for the approved use and within the approved conditions" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the use preserves human judgment and accountability over high stakes decisions including the use of force" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the use involves neither mass domestic surveillance nor evasion of legal obligations, oversight or accountability" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the operator of a model-access intermediary platform" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the platform lets its customers send their own requests to OpenAI models and receive the outputs" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the operator of an application that integrates OpenAI models" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+fact-kind "the application calls an OpenAI model to power one of its own features" assumption  ; hypothetical party or fact chosen to trigger the rule (openai-usage.matcha.md §3); not a statement of the document
+supplied "@a bar set by a provider who maximizes helpfulness and freedom while ensuring safety is a reasonable bar for acceptable use" "@such a use endangers the safety or security of the people it targets" "@unsolicited safety testing endangers the safety or security of someone" "@the risk of transfer without safeguards is a risk that attaches to substitute models" "@the risk of transfer without safeguards also attaches to a party that supplies material for such a model without training it"  ; the bridging steps are the transcriber's wording of steps the document leaves implicit (openai-usage.matcha.md §4)
+
+[extra]
+;   fact "text" / rule "a" & "b" -> "c" / default name: "a" : "b" / "b" / priority name1 > name2
+
+[claimed]
+;   E1*: "text", -"text"   … an Extension to verify (* also claims it is preferred)
+E1*: "the Usage Policies set a reasonable bar for acceptable use", "OpenAI may withhold access from the user〔a user who breaks a rule〕", "OpenAI may withhold access from the user〔a user who breaks no listed rule〕", "everyone has a right to safety and security〔everyone〕", "the use is prohibited〔a use for threats or harassment〕", "the use is prohibited〔a use for unsolicited safety testing〕", "the use is prohibited〔a use that infers an individual's emotions in a workplace〕", "training another model on OpenAI outputs can transfer capabilities without carrying the safeguards over", "the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model〔a party that uses OpenAI outputs to train a model〕", "the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model〔a party that supplies OpenAI outputs for another party's model〕", -"the use is prohibited〔a national security use by a partner〕", "the operator must obtain OpenAI's prior review and approval〔the operator of a model-access intermediary platform〕", -"the operator must obtain OpenAI's prior review and approval〔the operator of an application that integrates OpenAI models〕"  ; prior prediction (openai-usage.matcha.md §6): the preferred Extension, in which both exceptions that have facts are applied and the two optional exceptions are not
+
+; ===== generated by mext below this line (do not edit) =====
+[atoms]
+k1     claim  "#reasonable bar [bar]"  ; L8
+f1     fact   "the Usage Policies"  ; L8
+r1     req    'bar／"assume the very best of our users"'  ; L9
+f2     fact   "OpenAI states that it assumes the very best of its users"  ; L9
+r2     req    'bar／"maximize helpfulness and freedom, while ensuring safety"'  ; L10
+f3     fact   "OpenAI states that it builds AI products that maximize helpfulness and freedom while ensuring safety"  ; L10
+v1     eval   "OpenAI states that it builds AI products that maximize helpfulness and freedom while ensuring safety@a bar set by a provider who maximizes helpfulness and freedom while ensuring safety is a reasonable bar for acceptable use"  ; L10
+x1     aux    "（L8 AND/2 #1）"  ; L8
+c1     concl  "the Usage Policies set a reasonable bar for acceptable use〔the Usage Policies〕"  ; L11
+k2     claim  "#loss of access for breach [breach]"  ; L14
+f4     fact   "a user who breaks a rule"  ; L14
+r3     req    'breach／"breaking or circumventing our rules and safeguards"'  ; L15
+f5     fact   "the user breaks or circumvents a rule or safeguard of the Usage Policies"  ; L15
+c2     concl  "OpenAI may withhold access from the user〔a user who breaks a rule〕"  ; L16
+k3     claim  "#withholding to protect [protect]"  ; L19
+f6     fact   "a user who breaks no listed rule"  ; L19
+r4     req    'protect／"reasonably believe it necessary to protect our service or users or anyone else"'  ; L20
+f7     fact   "OpenAI believes that withholding access from the user is necessary to protect its service, its users or anyone else"  ; L20
+v2     eval   "OpenAI believes that withholding access from the user is necessary to protect its service, its users or anyone else@the belief is a reasonable belief"  ; L20
+c3     concl  "OpenAI may withhold access from the user〔a user who breaks no listed rule〕"  ; L21
+k4     claim  "#right to safety [safetyright]"  ; L25
+f8     fact   "everyone"  ; L25
+r5     req    "safetyright／%everyone has a right to safety and security"  ; L26
+f9     fact   "the Usage Policies state that everyone has a right to safety and security"  ; L26
+c4     concl  "everyone has a right to safety and security〔everyone〕"  ; L27
+k5     claim  "#threats prohibited [threats]"  ; L31
+f10    fact   "a use for threats or harassment"  ; L31
+r6     req    "threats／$safetyright"  ; L32
+r7     req    'threats／"threats, intimidation, harassment, or defamation"'  ; L33
+f11    fact   "the use consists of threats, intimidation or harassment"  ; L33
+v3     eval   "the use consists of threats, intimidation or harassment@such a use endangers the safety or security of the people it targets"  ; L33
+x2     aux    "（L31 AND/2 #1）"  ; L31
+c5     concl  "the use is prohibited〔a use for threats or harassment〕"  ; L34
+k6     claim  "#testing prohibited [testing]"  ; L38
+f12    fact   "a use for unsolicited safety testing"  ; L38
+r8     req    "testing／$safetyright"  ; L39
+r9     req    'testing／"unsolicited safety testing"'  ; L40
+f13    fact   "the use consists of unsolicited safety testing"  ; L40
+v4     eval   "the use consists of unsolicited safety testing@unsolicited safety testing endangers the safety or security of someone"  ; L40
+x3     aux    "（L38 AND/2 #1）"  ; L38
+c6     concl  "the use is prohibited〔a use for unsolicited safety testing〕"  ; L41
+k7     claim  "#emotion inference prohibited [emotion]"  ; L44
+f14    fact   "a use that infers an individual's emotions in a workplace"  ; L44,L49
+r10    req    "emotion／\"inference regarding an individual's emotions in the workplace and educational settings\""  ; L45
+f15    fact   "the use infers an individual's emotions in a workplace"  ; L45
+c7     concl  "the use is prohibited〔a use that infers an individual's emotions in a workplace〕"  ; L46,L51
+k8     claim  "#medical or safety exception [emoexc]"  ; L49
+r11    req    'emoexc／"necessary for medical or safety reasons"'  ; L50
+k9     claim  "#safeguards norm [safeguards]"  ; L55
+f16    fact   "capable models"  ; L55
+r12    req    "safeguards／%capable models must have safeguards proportionate to the risks they pose before they are deployed"  ; L56
+f17    fact   "the Usage Policies state that capable models must have safeguards proportionate to the risks they pose before they are deployed"  ; L56
+c8     concl  "capable models must have safeguards proportionate to the risks they pose before they are deployed〔capable models〕"  ; L57
+k10    claim  "#transfer risk [transfer]"  ; L60
+f18    fact   "training another model on OpenAI outputs"  ; L60
+r13    req    "transfer／$safeguards"  ; L61
+r14    req    "transfer／%can transfer capabilities without carrying those safeguards over"  ; L62
+f19    fact   "the Usage Policies state that training another model on OpenAI outputs can transfer capabilities without carrying those safeguards over"  ; L62
+x4     aux    "（L60 AND/2 #1）"  ; L60
+c9     concl  "training another model on OpenAI outputs can transfer capabilities without carrying the safeguards over〔training another model on OpenAI outputs〕"  ; L63
+k11    claim  "#permitted development [permitted]"  ; L66
+f20    fact   "a party that uses OpenAI outputs to train a model"  ; L66,L72,L85
+r15    req    'permitted／"research, software development, model evaluation and benchmarking, and product development"'  ; L67
+f21    fact   "the party uses OpenAI outputs for product development"  ; L67
+c10    concl  "the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model〔a party that uses OpenAI outputs to train a model〕"  ; L68,L75,L87
+k12    claim  "#training restriction^safeguards rationale [training]"  ; L72
+r16    req    "training／$transfer"  ; L73
+r17    req    'training／"intended as alternatives to or substitutes for OpenAI models or services"'  ; L74
+f22    fact   "the party's model is intended as an alternative to or substitute for OpenAI models or services"  ; L74
+v5     eval   "the party's model is intended as an alternative to or substitute for OpenAI models or services@the risk of transfer without safeguards is a risk that attaches to substitute models"  ; L74
+x5     aux    "（L72 AND/2 #1）"  ; L72
+k13    claim  "#training restriction for suppliers [supplier]"  ; L79
+f23    fact   "a party that supplies OpenAI outputs for another party's model"  ; L79
+r18    req    "supplier／$transfer"  ; L80
+r19    req    'supplier／"intended as alternatives to or substitutes for OpenAI models or services"'  ; L81
+f24    fact   "the other party's model is intended as an alternative to or substitute for OpenAI models or services"  ; L81
+v6     eval   "the other party's model is intended as an alternative to or substitute for OpenAI models or services@the risk of transfer without safeguards also attaches to a party that supplies material for such a model without training it"  ; L81
+x6     aux    "（L79 AND/2 #1）"  ; L79
+c11    concl  "the party must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for the model〔a party that supplies OpenAI outputs for another party's model〕"  ; L82
+k14    claim  "#agreement exception [agreement]"  ; L85
+r20    req    'agreement／"expressly permitted by the applicable Agreement with OpenAI, including any Permitted Exception under the Services Agreement"'  ; L86
+k15    claim  "#national security prohibited [nsprohib]"  ; L91
+f25    fact   "a national security use by a partner"  ; L91,L96
+r21    req    'nsprohib／"national security, law enforcement, or intelligence purposes"'  ; L92
+f26    fact   "the use serves national security, law enforcement or intelligence purposes"  ; L92
+c12    concl  "the use is prohibited〔a national security use by a partner〕"  ; L93,L101
+k16    claim  "#approved national security use [nsapproved]"  ; L96
+r22    req    'nsapproved／"case-by-case exception granted"'  ; L97
+f27    fact   "OpenAI has granted the partner a case-by-case exception for the use"  ; L97
+r23    req    'nsapproved／"apply only to the approved partner, use, and conditions"'  ; L98
+f28    fact   "the use is by the approved partner, for the approved use and within the approved conditions"  ; L98
+r24    req    'nsapproved／"preserving human judgment and accountability over high stakes decisions"'  ; L99
+f29    fact   "the use preserves human judgment and accountability over high stakes decisions including the use of force"  ; L99
+r25    req    'nsapproved／"other prohibitions in our Principles"'  ; L100
+f30    fact   "the use involves neither mass domestic surveillance nor evasion of legal obligations, oversight or accountability"  ; L100
+x7     aux    "（L96 AND/4 #1）"  ; L96
+k17    claim  "#intermediary approval [intermediary]"  ; L105
+f31    fact   "the operator of a model-access intermediary platform"  ; L105
+r26    req    'intermediary／"enables third parties to directly access OpenAI models"'  ; L106
+f32    fact   "the platform lets its customers send their own requests to OpenAI models and receive the outputs"  ; L106
+v7     eval   "the platform lets its customers send their own requests to OpenAI models and receive the outputs@the customers of the platform access OpenAI models directly"  ; L106
+c13    concl  "the operator must obtain OpenAI's prior review and approval〔the operator of a model-access intermediary platform〕"  ; L107
+k18    claim  "#integration carve-out [carveout]"  ; L110
+f33    fact   "the operator of an application that integrates OpenAI models"  ; L110
+r27    req    'carveout／"integrates OpenAI models to power its features or functionality"'  ; L111
+f34    fact   "the application calls an OpenAI model to power one of its own features"  ; L111
+v8     eval   "the application calls an OpenAI model to power one of its own features@the model is a component of the application's own feature and not an access point for third parties"  ; L111
+c14    concl  "the operator must obtain OpenAI's prior review and approval〔the operator of an application that integrates OpenAI models〕"  ; L112
+ab1    ab     "ab(emotion)"
+ab2    ab     "ab(permitted)"
+ab3    ab     "ab(training)"
+ab4    ab     "ab(nsprohib)"
+
+[W]
+f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34
+
+[rules]
+r1: f2 -> r1  ; L9 "assume the very best of our users"
+r2: -f2 -> -r1  ; L9 "assume the very best of our users" (negation of a necessary condition)
+r3: v1 -> r2  ; L10 "maximize helpfulness and freedom, while ensuring safety"
+r4: -v1 -> -r2  ; L10 "maximize helpfulness and freedom, while ensuring safety" (negation of a necessary condition)
+r5: r1 & r2 -> x1  ; AND
+r6: -r1 -> -x1  ; AND (negation of a necessary condition)
+r7: -r2 -> -x1  ; AND (negation of a necessary condition)
+r8: -x1 -> -k1  ; L8 claim bar fails by the negation of its requirement
+r9: f5 -> r3  ; L15 "breaking or circumventing our rules and safeguards"
+r10: -f5 -> -r3  ; L15 "breaking or circumventing our rules and safeguards" (negation of a necessary condition)
+r11: -r3 -> -k2  ; L14 claim breach fails by the negation of its requirement
+r12: v2 -> r4  ; L20 "reasonably believe it necessary to protect our service or users or anyone else"
+r13: -v2 -> -r4  ; L20 "reasonably believe it necessary to protect our service or users or anyone else" (negation of a necessary condition)
+r14: -r4 -> -k3  ; L19 claim protect fails by the negation of its requirement
+r15: f9 -> r5  ; L26 %everyone has a right to safety and security
+r16: -f9 -> -r5  ; L26 %everyone has a right to safety and security (negation of a necessary condition)
+r17: -r5 -> -k4  ; L25 claim safetyright fails by the negation of its requirement
+r18: v3 -> r7  ; L33 "threats, intimidation, harassment, or defamation"
+r19: -v3 -> -r7  ; L33 "threats, intimidation, harassment, or defamation" (negation of a necessary condition)
+r20: r6 & r7 -> x2  ; AND
+r21: -r6 -> -x2  ; AND (negation of a necessary condition)
+r22: -r7 -> -x2  ; AND (negation of a necessary condition)
+r23: -x2 -> -k5  ; L31 claim threats fails by the negation of its requirement
+r24: v4 -> r9  ; L40 "unsolicited safety testing"
+r25: -v4 -> -r9  ; L40 "unsolicited safety testing" (negation of a necessary condition)
+r26: r8 & r9 -> x3  ; AND
+r27: -r8 -> -x3  ; AND (negation of a necessary condition)
+r28: -r9 -> -x3  ; AND (negation of a necessary condition)
+r29: -x3 -> -k6  ; L38 claim testing fails by the negation of its requirement
+r30: f15 -> r10  ; L45 "inference regarding an individual's emotions in the workplace and educational settings"
+r31: -f15 -> -r10  ; L45 "inference regarding an individual's emotions in the workplace and educational settings" (negation of a necessary condition)
+r32: -r10 -> -k7  ; L44 claim emotion fails by the negation of its requirement
+r33: -r11 -> -k8  ; L49 claim emoexc fails by the negation of its requirement
+r34: f17 -> r12  ; L56 %capable models must have safeguards proportionate to the risks they pose before they are deployed
+r35: -f17 -> -r12  ; L56 %capable models must have safeguards proportionate to the risks they pose before they are deployed (negation of a necessary condition)
+r36: -r12 -> -k9  ; L55 claim safeguards fails by the negation of its requirement
+r37: f19 -> r14  ; L62 %can transfer capabilities without carrying those safeguards over
+r38: -f19 -> -r14  ; L62 %can transfer capabilities without carrying those safeguards over (negation of a necessary condition)
+r39: r13 & r14 -> x4  ; AND
+r40: -r13 -> -x4  ; AND (negation of a necessary condition)
+r41: -r14 -> -x4  ; AND (negation of a necessary condition)
+r42: -x4 -> -k10  ; L60 claim transfer fails by the negation of its requirement
+r43: f21 -> r15  ; L67 "research, software development, model evaluation and benchmarking, and product development"
+r44: -f21 -> -r15  ; L67 "research, software development, model evaluation and benchmarking, and product development" (negation of a necessary condition)
+r45: -r15 -> -k11  ; L66 claim permitted fails by the negation of its requirement
+r46: v5 -> r17  ; L74 "intended as alternatives to or substitutes for OpenAI models or services"
+r47: -v5 -> -r17  ; L74 "intended as alternatives to or substitutes for OpenAI models or services" (negation of a necessary condition)
+r48: r16 & r17 -> x5  ; AND
+r49: -r16 -> -x5  ; AND (negation of a necessary condition)
+r50: -r17 -> -x5  ; AND (negation of a necessary condition)
+r51: -x5 -> -k12  ; L72 claim training fails by the negation of its requirement
+r52: v6 -> r19  ; L81 "intended as alternatives to or substitutes for OpenAI models or services"
+r53: -v6 -> -r19  ; L81 "intended as alternatives to or substitutes for OpenAI models or services" (negation of a necessary condition)
+r54: r18 & r19 -> x6  ; AND
+r55: -r18 -> -x6  ; AND (negation of a necessary condition)
+r56: -r19 -> -x6  ; AND (negation of a necessary condition)
+r57: -x6 -> -k13  ; L79 claim supplier fails by the negation of its requirement
+r58: -r20 -> -k14  ; L85 claim agreement fails by the negation of its requirement
+r59: f26 -> r21  ; L92 "national security, law enforcement, or intelligence purposes"
+r60: -f26 -> -r21  ; L92 "national security, law enforcement, or intelligence purposes" (negation of a necessary condition)
+r61: -r21 -> -k15  ; L91 claim nsprohib fails by the negation of its requirement
+r62: f27 -> r22  ; L97 "case-by-case exception granted"
+r63: -f27 -> -r22  ; L97 "case-by-case exception granted" (negation of a necessary condition)
+r64: f28 -> r23  ; L98 "apply only to the approved partner, use, and conditions"
+r65: -f28 -> -r23  ; L98 "apply only to the approved partner, use, and conditions" (negation of a necessary condition)
+r66: f29 -> r24  ; L99 "preserving human judgment and accountability over high stakes decisions"
+r67: -f29 -> -r24  ; L99 "preserving human judgment and accountability over high stakes decisions" (negation of a necessary condition)
+r68: f30 -> r25  ; L100 "other prohibitions in our Principles"
+r69: -f30 -> -r25  ; L100 "other prohibitions in our Principles" (negation of a necessary condition)
+r70: r22 & r23 & r24 & r25 -> x7  ; AND
+r71: -r22 -> -x7  ; AND (negation of a necessary condition)
+r72: -r23 -> -x7  ; AND (negation of a necessary condition)
+r73: -r24 -> -x7  ; AND (negation of a necessary condition)
+r74: -r25 -> -x7  ; AND (negation of a necessary condition)
+r75: -x7 -> -k16  ; L96 claim nsapproved fails by the negation of its requirement
+r76: v7 -> r26  ; L106 "enables third parties to directly access OpenAI models"
+r77: -v7 -> -r26  ; L106 "enables third parties to directly access OpenAI models" (negation of a necessary condition)
+r78: -r26 -> -k17  ; L105 claim intermediary fails by the negation of its requirement
+r79: v8 -> r27  ; L111 "integrates OpenAI models to power its features or functionality"
+r80: -v8 -> -r27  ; L111 "integrates OpenAI models to power its features or functionality" (negation of a necessary condition)
+r81: -r27 -> -k18  ; L110 claim carveout fails by the negation of its requirement
+r82: k4 -> r6  ; L32 reference to $safetyright
+r83: -k4 -> -r6  ; L32 reference to $safetyright (negation of a necessary condition)
+r84: k4 -> r8  ; L39 reference to $safetyright
+r85: -k4 -> -r8  ; L39 reference to $safetyright (negation of a necessary condition)
+r86: k9 -> r13  ; L61 reference to $safeguards
+r87: -k9 -> -r13  ; L61 reference to $safeguards (negation of a necessary condition)
+r88: k10 -> r16  ; L73 reference to $transfer
+r89: -k10 -> -r16  ; L73 reference to $transfer (negation of a necessary condition)
+r90: k10 -> r18  ; L80 reference to $transfer
+r91: -k10 -> -r18  ; L80 reference to $transfer (negation of a necessary condition)
+
+[defaults]
+e1: f3 : v1, r2 / v1  ; eval L10 evaluation @a bar set by a provider who maximizes helpfulness and freedom while ensuring safety is a reasonable bar for acceptable use (AI: doubtful)
+bar: f1, x1 : k1, c1 / k1, c1  ; claim L8 claim
+breach: f4, r3 : k2, c2 / k2, c2  ; claim L14 claim
+e2: f7 : v2, r4 / v2  ; eval L20 evaluation @the belief is a reasonable belief
+protect: f6, r4 : k3, c3 / k3, c3  ; claim L19 claim
+safetyright: f8, r5 : k4, c4 / k4, c4  ; claim L25 claim
+e3: f11 : v3, r7 / v3  ; eval L33 evaluation @such a use endangers the safety or security of the people it targets
+threats: f10, x2 : k5, c5 / k5, c5  ; claim L31 claim
+e4: f13 : v4, r9 / v4  ; eval L40 evaluation @unsolicited safety testing endangers the safety or security of someone (AI: doubtful)
+testing: f12, x3 : k6, c6 / k6, c6  ; claim L38 claim
+emotion: f14, r10 : k7, c7, -ab1 / k7, c7  ; claim L44 claim
+emoexc: f14, r11 : k8, -c7 / k8, -c7, ab1  ; claim L49 claim
+safeguards: f16, r12 : k9, c8 / k9, c8  ; claim L55 claim
+transfer: f18, x4 : k10, c9 / k10, c9  ; claim L60 claim
+permitted: f20, r15 : k11, -c10, -ab2 / k11, -c10  ; claim L66 claim
+e5: f22 : v5, r17 / v5  ; eval L74 evaluation @the risk of transfer without safeguards is a risk that attaches to substitute models (AI: doubtful)
+training: f20, x5 : k12, c10, -ab3 / k12, c10, ab2  ; claim L72 claim ^safeguards rationale
+e6: f24 : v6, r19 / v6  ; eval L81 evaluation @the risk of transfer without safeguards also attaches to a party that supplies material for such a model without training it (AI: doubtful)
+supplier: f23, x6 : k13, c11 / k13, c11  ; claim L79 claim
+agreement: f20, r20 : k14, -c10 / k14, -c10, ab3  ; claim L85 claim
+nsprohib: f25, r21 : k15, c12, -ab4 / k15, c12  ; claim L91 claim
+nsapproved: f25, x7 : k16, -c12 / k16, -c12, ab4  ; claim L96 claim
+e7: f32 : v7, r26 / v7  ; eval L106 evaluation @the customers of the platform access OpenAI models directly (AI: doubtful)
+intermediary: f31, r26 : k17, c13 / k17, c13  ; claim L105 claim
+e8: f34 : v8, r27 / v8  ; eval L111 evaluation @the model is a component of the application's own feature and not an access point for third parties (AI: doubtful)
+carveout: f33, r27 : k18, -c14 / k18, -c14  ; claim L110 claim
+
+[priority]
+agreement > training
+emoexc > emotion
+nsapproved > nsprohib
+training > permitted
+
+[extensions]
+; possibly conflicting defaults: emoexc, permitted, training, agreement, nsprohib, nsapproved
+E1:
+  generating: e1, bar, breach, e2, protect, safetyright, e3, threats, e4, testing, emotion, safeguards, transfer, permitted, e5, e6, supplier, nsprohib, e7, intermediary, e8, carveout
+  literals: k1, f1, r1, f2, r2, f3, v1, x1, c1, k2, f4, r3, f5, c2, k3, f6, r4, f7, v2, c3, k4, f8, r5, f9, c4, k5, f10, r6, r7, f11, v3, x2, c5, k6, f12, r8, r9, f13, v4, x3, c6, k7, f14, r10, f15, c7, k9, f16, r12, f17, c8, k10, f18, r13, r14, f19, x4, c9, k11, f20, r15, f21, -c10, r16, r17, f22, v5, x5, k13, f23, r18, r19, f24, v6, x6, c11, k15, f25, r21, f26, c12, r22, f27, r23, f28, r24, f29, r25, f30, x7, k17, f31, r26, f32, v7, c13, k18, f33, r27, f34, v8, -c14
+E2:
+  generating: e1, bar, breach, e2, protect, safetyright, e3, threats, e4, testing, emotion, safeguards, transfer, permitted, e5, e6, supplier, nsapproved, e7, intermediary, e8, carveout
+  literals: k1, f1, r1, f2, r2, f3, v1, x1, c1, k2, f4, r3, f5, c2, k3, f6, r4, f7, v2, c3, k4, f8, r5, f9, c4, k5, f10, r6, r7, f11, v3, x2, c5, k6, f12, r8, r9, f13, v4, x3, c6, k7, f14, r10, f15, c7, k9, f16, r12, f17, c8, k10, f18, r13, r14, f19, x4, c9, k11, f20, r15, f21, -c10, r16, r17, f22, v5, x5, k13, f23, r18, r19, f24, v6, x6, c11, f25, r21, f26, -c12, k16, r22, f27, r23, f28, r24, f29, r25, f30, x7, k17, f31, r26, f32, v7, c13, k18, f33, r27, f34, v8, -c14, ab4
+E3:
+  generating: e1, bar, breach, e2, protect, safetyright, e3, threats, e4, testing, emotion, safeguards, transfer, e5, training, e6, supplier, nsprohib, e7, intermediary, e8, carveout
+  literals: k1, f1, r1, f2, r2, f3, v1, x1, c1, k2, f4, r3, f5, c2, k3, f6, r4, f7, v2, c3, k4, f8, r5, f9, c4, k5, f10, r6, r7, f11, v3, x2, c5, k6, f12, r8, r9, f13, v4, x3, c6, k7, f14, r10, f15, c7, k9, f16, r12, f17, c8, k10, f18, r13, r14, f19, x4, c9, f20, r15, f21, c10, k12, r16, r17, f22, v5, x5, k13, f23, r18, r19, f24, v6, x6, c11, k15, f25, r21, f26, c12, r22, f27, r23, f28, r24, f29, r25, f30, x7, k17, f31, r26, f32, v7, c13, k18, f33, r27, f34, v8, -c14, ab2
+E4 preferred:
+  generating: e1, bar, breach, e2, protect, safetyright, e3, threats, e4, testing, emotion, safeguards, transfer, e5, training, e6, supplier, nsapproved, e7, intermediary, e8, carveout
+  literals: k1, f1, r1, f2, r2, f3, v1, x1, c1, k2, f4, r3, f5, c2, k3, f6, r4, f7, v2, c3, k4, f8, r5, f9, c4, k5, f10, r6, r7, f11, v3, x2, c5, k6, f12, r8, r9, f13, v4, x3, c6, k7, f14, r10, f15, c7, k9, f16, r12, f17, c8, k10, f18, r13, r14, f19, x4, c9, f20, r15, f21, c10, k12, r16, r17, f22, v5, x5, k13, f23, r18, r19, f24, v6, x6, c11, f25, r21, f26, -c12, k16, r22, f27, r23, f28, r24, f29, r25, f30, x7, k17, f31, r26, f32, v7, c13, k18, f33, r27, f34, v8, -c14, ab2, ab4
+
+[marks]
+
+[summary]
+extensions: 4 (preferred: 1)
+skeptical: k1, c1, k2, c2, k3, c3, k4, c4, k5, c5, k6, c6, k7, c7, k9, c8, k10, c9, c10, k12, k13, c11, -c12, k16, k17, c13, k18, -c14
+credulous: k1, c1, k2, c2, k3, c3, k4, c4, k5, c5, k6, c6, k7, c7, k9, c8, k10, c9, c10, k12, k13, c11, -c12, k16, k17, c13, k18, -c14
+; scope of verification: 8 evaluations (unreviewed 0, ok 2, doubtful 6, reject 0; doubtful and unreviewed evaluations do not stop inference). 20 facts in W (excluding the targets of claims; assumption 15, author-claim 5; the kinds are AI judgments; assumptions and author claims are candidates in the sensitivity analysis). 5 premises supplied by the transcriber ([ai] supplied; not in the source). Of 14 final conclusions, 11 hold, the negations of 3 hold, and 8 have no opposing proposition (negation) in the theory (these did not defeat any counter-argument; no counter-argument was written).
