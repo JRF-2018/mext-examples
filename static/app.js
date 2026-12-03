@@ -95,14 +95,16 @@
       save: '保存', revert: '元に戻す', saved: '保存しました（ブラウザの中だけ）', reverted: '元に戻しました',
       loadPy: 'Python（Pyodide）を読み込んでいます…', loadMext: 'mext を読み込んでいます…', loadFiles: '記事のファイルを読み込んでいます…',
       running: '実行中…', rc: '終了コード', raw: 'そのまま表示', md: 'Markdown として表示', failed: '読み込みに失敗しました: ',
-      verNote: '（この記事は mext {a} で作りました。ここで動くのは {v} です）', files: '使えるファイル: ' },
+      verNote: '（この記事は mext {a} で作りました。ここで動くのは {v} です）', files: '使えるファイル: ',
+      back: '前の出力に戻る', fwd: '次の出力に進む', hist: '実行の履歴' },
     en: { title: 'Run mext', run: 'Run', play: 'Run this line in "Run mext" below',
       intro: 'You can run mext commands on this article\'s files (.mext, .matcha, …) right in your browser. It is the published mext {v} (Python) itself, running in <a href="https://pyodide.org/">Pyodide</a> (Python in the browser). The first run downloads Pyodide (about 11 MB), so it takes a moment. The ▶ buttons on commands in the article also run them here.',
       edit: 'Edit a file and try', editHelp: 'For example, change an <code>[ai]</code> evaluation in the .mext (ok / doubtful / reject, …), save, and re-run summary or sensitivity to see how the conclusions change. Edits live only in this browser and are lost on reload.',
       save: 'Save', revert: 'Revert', saved: 'Saved (in this browser only)', reverted: 'Reverted',
       loadPy: 'Loading Python (Pyodide)…', loadMext: 'Loading mext…', loadFiles: 'Loading the article\'s files…',
       running: 'Running…', rc: 'exit code', raw: 'Show raw', md: 'Show as Markdown', failed: 'Failed to load: ',
-      verNote: ' (this article was made with mext {a}; this runs {v})', files: 'Files: ' }
+      verNote: ' (this article was made with mext {a}; this runs {v})', files: 'Files: ',
+      back: 'Back to the previous output', fwd: 'Forward to the next output', hist: 'Run history' }
   }[RUN_LANG === 'en' ? 'en' : 'ja'];
 
   function playButton(cmd) {
@@ -163,7 +165,9 @@
       '<form class="run-form"><input type="text" class="run-cmd" spellcheck="false" autocomplete="off" aria-label="command">' +
       '<button type="submit">' + RT.run + '</button></form>' +
       '<p class="run-status" aria-live="polite"></p>' +
-      '<div class="run-out" hidden><div class="run-outbar"><span class="run-rc"></span> <button type="button" class="run-toggle"></button></div><div class="run-body"></div></div>' +
+      '<div class="run-out" hidden><div class="run-hist"><button type="button" class="run-back" title="' + RT.back + '">←</button>' +
+      '<button type="button" class="run-fwd" title="' + RT.fwd + '">→</button> <select class="run-histsel" aria-label="' + RT.hist + '"></select></div>' +
+      '<div class="run-outbar"><span class="run-rc"></span> <button type="button" class="run-toggle"></button></div><div class="run-body"></div></div>' +
       '<details class="run-edit"><summary>' + RT.edit + '</summary><p>' + RT.editHelp + '</p>' +
       '<p><select class="run-file"></select> <button type="button" class="run-save">' + RT.save + '</button> <button type="button" class="run-revert">' + RT.revert + '</button> <span class="run-editmsg"></span></p>' +
       '<textarea class="run-text" spellcheck="false" rows="18"></textarea></details>';
@@ -217,6 +221,40 @@
     }
 
     var lastOut = '', asMd = true;
+    // 実行の履歴: 導出をたどって次々に実行したあと、前の出力に戻れるように（出力と読んでいた位置を覚える）
+    var hist = [], hpos = -1;
+    var back = q('.run-back'), fwd = q('.run-fwd'), hsel = q('.run-histsel');
+    function saveScroll() { if (hpos >= 0) hist[hpos].scroll = body.scrollTop; }
+    function showEntry(i) {
+      var h = hist[i];
+      hpos = i;
+      status.textContent = '$ ' + h.cmd;
+      rcEl.textContent = RT.rc + ': ' + h.rc;
+      rcEl.className = 'run-rc' + (h.rc ? ' bad' : '');
+      lastOut = h.out;
+      outBox.hidden = false;
+      show();
+      body.scrollTop = h.scroll || 0;
+      back.disabled = i <= 0;
+      fwd.disabled = i >= hist.length - 1;
+      hsel.innerHTML = '';
+      hist.forEach(function (e, j) {
+        var o = document.createElement('option');
+        o.value = j;
+        o.textContent = (j + 1) + '. ' + e.cmd.replace(/^(python3? -m mext|tools\/mext) /, 'mext ');
+        hsel.appendChild(o);
+      });
+      hsel.value = i;
+    }
+    function go(i) {
+      if (busy || i < 0 || i >= hist.length || i === hpos) return;
+      saveScroll();
+      showEntry(i);
+      input.value = hist[i].cmd;
+    }
+    back.addEventListener('click', function () { go(hpos - 1); });
+    fwd.addEventListener('click', function () { go(hpos + 1); });
+    hsel.addEventListener('change', function () { go(+hsel.value); });
     function show() {
       body.innerHTML = '';
       var looksMd = /^#|\n#{1,3} |\n\|/.test(lastOut);
@@ -238,12 +276,12 @@
         status.textContent = RT.running;
         return rpc({ op: 'run', cmd: cmd });
       }).then(function (d) {
-        status.textContent = '$ ' + cmd;
-        rcEl.textContent = RT.rc + ': ' + d.rc;
-        rcEl.className = 'run-rc' + (d.rc ? ' bad' : '');
-        lastOut = (d.out || '') + (d.err ? (d.out ? '\n' : '') + d.err : '');
-        outBox.hidden = false;
-        show();
+        saveScroll();
+        // 戻った位置から別のコマンドを実行したら、その先の履歴は捨てる（ブラウザの「戻る」と同じ）
+        hist = hist.slice(0, hpos + 1);
+        hist.push({ cmd: cmd, rc: d.rc, out: (d.out || '') + (d.err ? (d.out ? '\n' : '') + d.err : ''), scroll: 0 });
+        if (hist.length > 50) hist.shift();
+        showEntry(hist.length - 1);
       }).catch(function (e) {
         status.textContent = RT.failed + e.message;
       }).then(function () { busy = false; sec.classList.remove('busy'); });
