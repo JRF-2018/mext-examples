@@ -55,16 +55,21 @@
   }
 
   function renderMarkdown(el) {
-    if (!window.marked) return;
-    var src = el.textContent;
+    var div = mdToDiv(el.textContent);
+    if (div) el.replaceWith(div);
+  }
+
+  function mdToDiv(src) {
+    if (!window.marked) return null;
     var div = document.createElement('div');
     div.className = 'md-body';
     try {
       div.innerHTML = window.marked.parse(src);
     } catch (e) {
       if (window.console) console.error(e);
-      return;
+      return null;
     }
+    decorateCommands(div);
     div.querySelectorAll('pre > code').forEach(function (code) {
       var m = /language-([\w-]+)/.exec(code.className || '');
       var kind = m && CODE_LANGS[m[1].toLowerCase()];
@@ -76,7 +81,59 @@
       t.parentNode.insertBefore(w, t);
       w.appendChild(t);
     });
-    el.replaceWith(div);
+    return div;
+  }
+
+  // ---- mext を動かす（Pyodide）: Markdown の中の mext のコマンドに ▶ を付ける
+  var CMD_RE = /^\s*(?:python3? -m mext|tools\/mext|mext) (?:[a-z-]+)\b/;
+  var runnerEl = document.getElementById('run');
+  var RUN_LANG = runnerEl ? runnerEl.getAttribute('data-lang') : 'ja';
+  var RT = {
+    ja: { title: 'mext を動かす', run: '実行', play: 'この行を下の「mext を動かす」で実行する',
+      intro: 'この記事に載っているファイル（.mext・.matcha など）に、mext のコマンドをブラウザの中で実行できます。動かすのは公開版の mext {v}（Python）そのもので、<a href="https://pyodide.org/">Pyodide</a>（ブラウザの中の Python）を使います。はじめて実行するときに、Pyodide（約 11MB）を読み込むので、少し時間がかかります。記事の中のコマンドの ▶ でも実行できます。',
+      edit: 'ファイルを書き換えて試す', editHelp: 'たとえば .mext の <code>[ai]</code> の評価（ok / doubtful / reject など）を書き換えて保存し、summary や sensitivity を実行し直すと、結論がどう変わるかを試せます。書き換えはこのブラウザの中だけのもので、再読み込みすると元に戻ります。',
+      save: '保存', revert: '元に戻す', saved: '保存しました（ブラウザの中だけ）', reverted: '元に戻しました',
+      loadPy: 'Python（Pyodide）を読み込んでいます…', loadMext: 'mext を読み込んでいます…', loadFiles: '記事のファイルを読み込んでいます…',
+      running: '実行中…', rc: '終了コード', raw: 'そのまま表示', md: 'Markdown として表示', failed: '読み込みに失敗しました: ',
+      verNote: '（この記事は mext {a} で作りました。ここで動くのは {v} です）', files: '使えるファイル: ' },
+    en: { title: 'Run mext', run: 'Run', play: 'Run this line in "Run mext" below',
+      intro: 'You can run mext commands on this article\'s files (.mext, .matcha, …) right in your browser. It is the published mext {v} (Python) itself, running in <a href="https://pyodide.org/">Pyodide</a> (Python in the browser). The first run downloads Pyodide (about 11 MB), so it takes a moment. The ▶ buttons on commands in the article also run them here.',
+      edit: 'Edit a file and try', editHelp: 'For example, change an <code>[ai]</code> evaluation in the .mext (ok / doubtful / reject, …), save, and re-run summary or sensitivity to see how the conclusions change. Edits live only in this browser and are lost on reload.',
+      save: 'Save', revert: 'Revert', saved: 'Saved (in this browser only)', reverted: 'Reverted',
+      loadPy: 'Loading Python (Pyodide)…', loadMext: 'Loading mext…', loadFiles: 'Loading the article\'s files…',
+      running: 'Running…', rc: 'exit code', raw: 'Show raw', md: 'Show as Markdown', failed: 'Failed to load: ',
+      verNote: ' (this article was made with mext {a}; this runs {v})', files: 'Files: ' }
+  }[RUN_LANG === 'en' ? 'en' : 'ja'];
+
+  function playButton(cmd) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'play';
+    b.textContent = '▶';
+    b.title = RT.play;
+    b.setAttribute('aria-label', RT.play);
+    b.addEventListener('click', function () { if (window.MextRun) window.MextRun(cmd); });
+    return b;
+  }
+
+  function decorateCommands(div) {
+    if (!runnerEl) return;
+    div.querySelectorAll('pre > code').forEach(function (code) {
+      var lines = code.textContent.replace(/\n$/, '').split('\n');
+      if (!lines.some(function (l) { return CMD_RE.test(l); })) return;
+      code.textContent = '';
+      lines.forEach(function (l, i) {
+        if (CMD_RE.test(l)) code.appendChild(playButton(l.trim()));
+        code.appendChild(document.createTextNode(l + (i < lines.length - 1 ? '\n' : '')));
+      });
+      code.parentNode.classList.add('has-play');
+    });
+    div.querySelectorAll('code').forEach(function (code) {
+      if (code.parentNode.tagName === 'PRE') return;
+      var l = code.textContent;
+      // ファイル名とサブコマンドのそろった、そのまま実行できるものだけ
+      if (CMD_RE.test(l) && /\.(mext|matcha)\b/.test(l)) code.after(playButton(l.trim()));
+    });
   }
 
   function escapeHtml(s) {
@@ -89,6 +146,133 @@
     if (pre.classList.contains('hl')) return;
     pre.replaceWith(codeBlock(pre.getAttribute('data-kind'), pre.textContent));
   });
+
+  // ---- 「mext を動かす」の欄
+  if (runnerEl) buildRunner(runnerEl);
+
+  function buildRunner(sec) {
+    var files = JSON.parse(sec.getAttribute('data-files'));
+    var mainMext = sec.getAttribute('data-main');
+    var stat = sec.getAttribute('data-static');
+    var artVer = sec.getAttribute('data-mext-version');
+    var presets = ['summary', 'solve', 'verify', 'report', 'sensitivity', 'connectives'];
+    sec.innerHTML =
+      '<h2>' + RT.title + '</h2>' +
+      '<p class="run-intro"></p>' +
+      '<div class="run-presets"></div>' +
+      '<form class="run-form"><input type="text" class="run-cmd" spellcheck="false" autocomplete="off" aria-label="command">' +
+      '<button type="submit">' + RT.run + '</button></form>' +
+      '<p class="run-status" aria-live="polite"></p>' +
+      '<div class="run-out" hidden><div class="run-outbar"><span class="run-rc"></span> <button type="button" class="run-toggle"></button></div><div class="run-body"></div></div>' +
+      '<details class="run-edit"><summary>' + RT.edit + '</summary><p>' + RT.editHelp + '</p>' +
+      '<p><select class="run-file"></select> <button type="button" class="run-save">' + RT.save + '</button> <button type="button" class="run-revert">' + RT.revert + '</button> <span class="run-editmsg"></span></p>' +
+      '<textarea class="run-text" spellcheck="false" rows="18"></textarea></details>';
+    var q = function (s) { return sec.querySelector(s); };
+    var intro = q('.run-intro'), input = q('.run-cmd'), status = q('.run-status');
+    var outBox = q('.run-out'), body = q('.run-body'), rcEl = q('.run-rc'), toggle = q('.run-toggle');
+    var sel = q('.run-file'), ta = q('.run-text'), editMsg = q('.run-editmsg');
+    function setIntro(v) {
+      intro.innerHTML = RT.intro.replace('{v}', v || '') +
+        (artVer && v && artVer !== v ? RT.verNote.replace('{a}', artVer).replace('{v}', v) : '');
+    }
+    setIntro(artVer);
+    fetch(stat + 'mext-py/manifest.json').then(function (r) { return r.json(); })
+      .then(function (m) { setIntro(m.version); }).catch(function () {});
+    input.value = 'mext summary ' + mainMext;
+    presets.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = p;
+      b.addEventListener('click', function () { input.value = 'mext ' + p + ' ' + mainMext; runCmd(input.value); });
+      q('.run-presets').appendChild(b);
+    });
+    files.filter(function (n) { return /\.(mext|matcha)$/.test(n); }).forEach(function (n) {
+      var o = document.createElement('option'); o.textContent = n; sel.appendChild(o);
+    });
+
+    // ワーカーとのやりとり
+    var worker = null, seq = 0, pending = {}, ready = null;
+    function rpc(msg, onProgress) {
+      return new Promise(function (res, rej) {
+        msg.id = ++seq;
+        pending[msg.id] = { res: res, rej: rej, prog: onProgress };
+        worker.postMessage(msg);
+      });
+    }
+    function ensure() {
+      if (ready) return ready;
+      worker = new Worker(stat + 'mext-worker.js');
+      worker.onmessage = function (ev) {
+        var d = ev.data, p = pending[d.id];
+        if (!p) return;
+        if (d.progress) { if (p.prog) p.prog(d.progress); return; }
+        delete pending[d.id];
+        if (d.error) p.rej(new Error(d.error)); else p.res(d);
+      };
+      var base = new URL('./', location.href).href;
+      ready = rpc({ op: 'init', files: files, lang: RUN_LANG, pyBase: new URL(stat + 'mext-py/', location.href).href, base: base },
+        function (stage) { status.textContent = { python: RT.loadPy, mext: RT.loadMext, files: RT.loadFiles }[stage] || ''; })
+        .catch(function (e) { ready = null; worker.terminate(); throw e; });
+      return ready;
+    }
+
+    var lastOut = '', asMd = true;
+    function show() {
+      body.innerHTML = '';
+      var looksMd = /^#|\n#{1,3} |\n\|/.test(lastOut);
+      var div = asMd && looksMd ? mdToDiv(lastOut) : null;
+      if (div) body.appendChild(div);
+      else { var pre = document.createElement('pre'); pre.className = 'code run-raw'; pre.textContent = lastOut; body.appendChild(pre); }
+      toggle.hidden = !looksMd;
+      toggle.textContent = asMd ? RT.raw : RT.md;
+    }
+    toggle.addEventListener('click', function () { asMd = !asMd; show(); });
+
+    var busy = false;
+    function runCmd(cmd) {
+      if (busy) return;
+      busy = true;
+      sec.classList.add('busy');
+      status.textContent = RT.running;
+      ensure().then(function () {
+        status.textContent = RT.running;
+        return rpc({ op: 'run', cmd: cmd });
+      }).then(function (d) {
+        status.textContent = '$ ' + cmd;
+        rcEl.textContent = RT.rc + ': ' + d.rc;
+        rcEl.className = 'run-rc' + (d.rc ? ' bad' : '');
+        lastOut = (d.out || '') + (d.err ? (d.out ? '\n' : '') + d.err : '');
+        outBox.hidden = false;
+        show();
+      }).catch(function (e) {
+        status.textContent = RT.failed + e.message;
+      }).then(function () { busy = false; sec.classList.remove('busy'); });
+    }
+    q('.run-form').addEventListener('submit', function (ev) { ev.preventDefault(); runCmd(input.value); });
+    window.MextRun = function (cmd) {
+      input.value = cmd;
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      runCmd(cmd);
+    };
+
+    // ファイルの書き換え
+    function loadSel() {
+      editMsg.textContent = '';
+      ensure().then(function () { return rpc({ op: 'read', name: sel.value }); })
+        .then(function (d) { ta.value = d.text; })
+        .catch(function (e) { editMsg.textContent = RT.failed + e.message; });
+    }
+    q('.run-edit').addEventListener('toggle', function () { if (this.open && !ta.value) loadSel(); });
+    sel.addEventListener('change', loadSel);
+    q('.run-save').addEventListener('click', function () {
+      ensure().then(function () { return rpc({ op: 'write', name: sel.value, text: ta.value }); })
+        .then(function () { editMsg.textContent = RT.saved; });
+    });
+    q('.run-revert').addEventListener('click', function () {
+      ensure().then(function () { return rpc({ op: 'reset', name: sel.value, url: new URL(encodeURIComponent(sel.value), location.href).href }); })
+        .then(loadSel).then(function () { editMsg.textContent = RT.reverted; });
+    });
+  }
 
   // ファイルのタブ
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role=tab]'));
