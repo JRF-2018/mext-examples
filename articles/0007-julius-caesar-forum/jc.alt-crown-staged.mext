@@ -1,0 +1,410 @@
+@mext 1
+theory: jc.alt-crown-staged.matcha
+source: jc.alt-crown-staged.matcha sha256=d9afd98a86cc4ec9
+; MEXT: Matcha EXTension notation. See docs/mext.md of mext (references/mext.md in the skill).
+
+[ai]
+; judgments by the AI (or a person). Write the reason after ; on each line.
+;   quote texts with "…" (if a text contains ", quote it with '…' or write \")
+;   same "representative" "same meaning"
+;   neg  "A" "B"                 … B is the negation of A
+;   failure "text" / effect "text" … read a conclusion as a consequence of failure / an effect
+;   review "fact@evaluation" ok|doubtful|reject
+;   concern name "premise" "premise" … premises sharing one point of contention
+;   distinct "premise" "premise" …   … premises independent of each other
+;   connective "claim label or requirement" explicit|reading … whether AND/OR is explicit in the source
+;   fact-kind "fact" description|assumption|verified|author-claim … kind of a fact in W
+;   supplied "premise" …             … premise supplied by the transcriber (not in the source)
+; same: none. The same proposition is written with the same wording throughout (the declared and the performed conclusions differ only by `not`).
+neg "the killing of Caesar was justified〔Brutus's killing of Caesar〕" "the conspirators are traitors and murderers〔the conspirators〕"  ; transcription decision (jc.matcha.md §3): the crowd's verdict "traitors, villains, murderers" (L163, L165, L210) and Brutus's justification (L23-26, L47-48) are offered in the scene as exclusive. The crowd does not say "unjustified", so this is the transcriber's reading, not a statement of the scene.
+review "@Antony's repeated honourable concedes Brutus's honour" doubtful  ; Reading of the text: the same phrase is a concession at L91 and is set against deeds at L96, L103 and L108; by L163 the crowd repeats it as a sneer ("traitors: honourable men!"). Whether it concedes or mocks is a reading of the performance. The transcription takes the concession reading because Antony never says that Brutus lied (L109).
+review "@an honourable man's saying that Caesar was ambitious is good reason to believe that he was" doubtful  ; Norm leap: Brutus asks for this step himself (L15-17), so it is his, not the transcriber's. But honour certifies that a man reports what he believes, not that the belief is true; "ambitious" is a judgement about Caesar's intent, and Brutus gives no act of Caesar's to check it against. Antony's three deeds are aimed at exactly this gap.
+review "@Caesar's ambition would have made the Romans slaves" doubtful  ; Empirical forecast: the question presupposes that Caesar's living meant slavery, but no act or plan of Caesar's is cited. The question is also framed so that the only answer offered is the one Brutus wants.
+review "@Brutus offends only one who would be a bondman, would not be a Roman or would not love his country (L31-36), so the citizens' answer means that he has offended none of them" doubtful  ; Definition of a term: "offended" is defined by Brutus himself (L31-36) as being offended only by the base, so the unanimous answer is guaranteed by the framing (anyone who answered would be admitting baseness). The answer shows that no one will say so, not that no one is offended.
+review "@the ambition Brutus charges is tyranny" doubtful  ; Definition of a term: Brutus said "ambitious" (L28); "tyrant" (L76) is the citizens' word. No act of tyranny is cited in the scene.
+review "@a grievous fault is answered by the death it earned" ok  ; Antony's own words (L88-89, "grievously hath Caesar answer'd it"). The scene shows Antony conceding the step from ambition to death; he disputes only the condition.
+review "@a man who fills the public coffers with ransoms is not acting for himself" doubtful  ; Empirical inference about motive: filling the public coffers is consistent with ambition (an ambitious general may enrich the state to win the people). Antony states the deed but not that it excludes ambition; he asks the citizens to supply that step (L99). The conclusion is kept at the strength of the question ("did not seem ambitious").
+review "@ambition should be made of sterner stuff than weeping for the poor (L101)" doubtful  ; Norm leap: "ambition should be made of sterner stuff" is a general claim about character that Antony states without support. Weeping can be shown for effect as well as felt.
+review "@a man who refuses a crown does not seem ambitious" ok  ; At face value, as it appeared to the citizens ("You all did see", L104): a man who refuses a crown does not seem ambitious. The wording is "seem", which is all the evaluation claims. Whether the refusal was sincere is not this evaluation's question (it is the question of the Fourth Citizen's step, below).
+review "@Antony's declared purpose describes what the speech does" reject  ; One judgement for both declared purposes (not praising, L83; not disproving, L109, the evaluation wording is identical). It is contradicted by the speech itself: after L83 Antony calls Caesar "faithful and just" (L94), says the citizens loved him "not without cause" (L111) and ends "Here was a Caesar!" (L261); after L109 he has already set three deeds against the charge, each closed with "Yet Brutus says he was ambitious" (L102, L107). What survives is the literal point: Antony never asserts "Caesar was not ambitious" (see the claims `ransoms`, `wept`, `crown`).
+review "@evidence that Caesar did not seem ambitious, set against the charge, disputes it" ok  ; Evidence offered as bearing on the charge, with the charge repeated after each item (L102, L107): that is what disputing a charge is. The transcription does not claim that the evidence disproves the charge.
+review "@speaking of a man's merits to those who loved him is praising him" ok  ; The quoted lines are praise in ordinary use of the word.
+review "@a man who would not take the crown is certainly not ambitious" doubtful  ; Empirical inference about motive: refusing a crown in public is consistent with wanting it (a refusal may be a show, and "thrice" invites the question why the offer was repeated). "Certainly" is the Fourth Citizen's word (L123 "'tis certain"); Antony only asked "was this ambition?" (L106). Outside the scene, Casca's report in 1.2 that Caesar was loath to refuse the crown is the obvious reason to doubt it. A trial calculation tests this (jc.alt-crown-staged).
+review "@killing a man for an ambition he did not have is a great wrong to him" ok  ; Brutus's own ground for the killing is the ambition (L28-29, L31). If the ground is false, the killing was done for nothing. The Second Citizen (L119) states no reason; this one is the transcriber's, but it follows the form of Antony's own conditional (L88-89).
+review "@whoever stabs a man who has been wronged in this way is a traitor and a murderer" doubtful  ; Norm leap: "wronged by a false charge of ambition" is the ground of the killing, and Brutus's mistake (if it was one) is, by Antony's own description, an honourable man's (L91, L134, L161-162, L220-222). The crowd moves from "wronged" to "traitors, villains, murderers" (L163, L165) without saying anything about intent or whom the treason was against.
+review "@the stab of the friend Caesar loved most was ingratitude, and it shows the conspirators to be traitors" doubtful  ; Norm leap and scope: the ingratitude concerns Brutus alone (L190-195), but the conclusion is about all the conspirators (Cassius's and Casca's daggers are in the same mantle, L183-184). Brutus grants Caesar's love in his own speech (L26) and answers it with tears (L29), so the love is not the point in dispute; the point in dispute is ambition (L28-31).
+review "@those who are traitors and murderers must not live (L214)" doubtful  ; Norm leap: the crowd's rule "Let not a traitor live" (L214) goes from a verdict to execution by the crowd, with no process; Brutus had said that the question of Caesar's death "is enrolled in the Capitol" (L39-40).
+review "@a bequest to every citizen shows that Caesar loved them" ok  ; A posthumous bequest to every citizen is evidence of goodwill toward them (Antony says so, L151). It leaves little room for display. It is not evidence about ambition, and the evaluation does not claim that.
+review "@Caesar's love for the citizens calls for avenging his death on his killers" doubtful  ; Norm leap (the weakest step in the scene): the premises are the citizens' gratitude and the fact of the killing. Nothing connects them to the killing's being wrongful. Brutus granted Caesar's love and set it beside the ambition (L26-31), so the bequest does not touch his ground. L252 gives only the exclamation "Most noble Caesar! We'll revenge his death."
+connective L8 reading  ; transcription decision (jc.matcha.md §3): Brutus asks to be believed for his honour (L15-17) but does not say that both the honour and the saying are needed.
+connective L10 reading  ; transcription decision (jc.matcha.md §3): the saying and the request are joined by reading.
+connective L17 reading  ; transcription decision (jc.matcha.md §3): ambition and the slavery step are joined by reading.
+connective L23 reading  ; transcription decision (jc.matcha.md §3): the justification and the citizens' answer are joined by reading.
+connective L63 reading  ; transcription decision (jc.matcha.md §3): each item ends with its own "Yet Brutus says he was ambitious" (L102, L107), so any one is read as enough.
+connective L73 reading  ; transcription decision (jc.matcha.md §3): the three lines of merit are joined by reading.
+connective L87 reading  ; transcription decision (jc.matcha.md §3): the Fourth Citizen's inference and the killing are joined by reading.
+connective L94 reading  ; transcription decision (jc.matcha.md §3): the wrong and the stabbing are joined by reading.
+connective L101 reading  ; transcription decision (jc.matcha.md §3): the mantle and the love are joined by reading.
+connective L109 reading  ; transcription decision (jc.matcha.md §3): the crowd cries traitors at L163-165 and again at L210; either is read as enough for the vengeance cry.
+connective L115 reading  ; transcription decision (jc.matcha.md §3): the three facts of the will are joined by reading.
+connective L123 reading  ; transcription decision (jc.matcha.md §3): the love and the killing are joined by reading.
+fact-kind "Caesar" description  ; subject of a claim, taken from the scene
+fact-kind "Brutus" description  ; subject of a claim, taken from the scene
+fact-kind "Brutus's killing of Caesar" description  ; subject of a claim, taken from the scene
+fact-kind "Antony's speech" description  ; subject of a claim, taken from the scene
+fact-kind "the conspirators" description  ; subject of a claim, taken from the scene
+fact-kind "the citizens" description  ; subject of a claim, taken from the scene
+fact-kind "Antony calls Brutus an honourable man (L91, L96, L103, L108)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Brutus says that he slew Caesar because Caesar was ambitious (L28-29)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Brutus asks the citizens to believe him for his honour (L15-17)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Brutus asks whether the citizens would rather have Caesar living and all die slaves than Caesar dead and all live free men (L24-26)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "all the citizens answer None, Brutus, none (L37)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Caesar brought many captives home to Rome and their ransoms filled the general coffers (L97-98)" description  ; a deed that Antony states as fact (L97-98, L100); not verified outside the scene, and no citizen disputes it
+fact-kind "Caesar wept when the poor cried (L100)" description  ; a deed that Antony states as fact (L97-98, L100); not verified outside the scene, and no citizen disputes it
+fact-kind "Antony says that the citizens all saw him offer Caesar a kingly crown three times at the Lupercal and Caesar refuse it three times (L104-106)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony says I speak not to disprove what Brutus spoke (L109)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony says I come to bury Caesar, not to praise him (L83)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony says that Caesar was his friend, faithful and just to him (L94)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony says that the citizens did love Caesar once, not without cause (L111)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony says here was a Caesar and asks when such another comes (L261)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony says that the daggers of the honourable men have stabbed Caesar (L161-162)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony shows the rents in Caesar's mantle made by the daggers of Cassius, Casca and Brutus (L183-185)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony says that Brutus was Caesar's angel and that Caesar loved him dearly (L190-191)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony shows a parchment under Caesar's seal and says it is his will (L138-139, L249)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony reads in the will that Caesar gives every Roman citizen seventy-five drachmas (L250-251)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+fact-kind "Antony reads in the will that Caesar leaves the citizens his walks, private arbours and new-planted orchards on this side Tiber, as common pleasures (L256-260)" description  ; what the speaker says or shows in the scene; not verified outside it, and not disputed inside it
+supplied "@Caesar's three refusals fit a man who wanted the crown and wished to seem not to" "@Antony's repeated honourable concedes Brutus's honour" "@Caesar's ambition would have made the Romans slaves" "@the ambition Brutus charges is tyranny" "@a man who fills the public coffers with ransoms is not acting for himself" "@a man who refuses a crown does not seem ambitious" "@evidence that Caesar did not seem ambitious, set against the charge, disputes it" "@killing a man for an ambition he did not have is a great wrong to him" "@whoever stabs a man who has been wronged in this way is a traitor and a murderer" "@the stab of the friend Caesar loved most was ingratitude, and it shows the conspirators to be traitors" "@a bequest to every citizen shows that Caesar loved them" "@Caesar's love for the citizens calls for avenging his death on his killers"  ; the bridging steps that the speakers leave implicit and the transcriber words (jc.matcha.md §4)
+review "@Caesar's three refusals fit a man who wanted the crown and wished to seem not to" doubtful  ; Trial premise (Empirical inference about motive): this is the question the trial asks, not a finding. Outside the scene, Casca's report (1.2) that Caesar was loath to refuse the crown is its natural support; it is not transcribed.
+fact-kind "a man who wants a crown may refuse it in order to seem unambitious" assumption  ; trial premise, not in the scene
+concern treason "@whoever stabs a man who has been wronged in this way is a traitor and a murderer" "@the stab of the friend Caesar loved most was ingratitude, and it shows the conspirators to be traitors"  ; both routes to the traitors verdict go from an act against Caesar's person (a killing for a false charge; an ingratitude) to treason, and Brutus's answer to both is the same: the act was done for Rome (L23-26). One point of contention, not two.
+concern vengeance "@those who are traitors and murderers must not live (L214)" "@Caesar's love for the citizens calls for avenging his death on his killers"  ; both routes to the crowd's vengeance go from a feeling or a verdict to action by the crowd itself, with no process; Brutus had said the question of Caesar's death "is enrolled in the Capitol" (L39-40). One point of contention, not two.
+
+[extra]
+;   fact "text" / rule "a" & "b" -> "c" / default name: "a" : "b" / "b" / priority name1 > name2
+
+[claimed]
+;   E1*: "text", -"text"   … an Extension to verify (* also claims it is preferred)
+E1: "the ransoms did not seem ambitious in Caesar", "Caesar's weeping for the poor did not fit ambition", "the refusal of the crown did not seem ambitious in Caesar", "Caesar loved the citizens", "the citizens should avenge Caesar on his killers", "Caesar was ambitious"  ; prior prediction for the trial (jc.matcha.md §6 and the note below): with the Fourth Citizen's step blocked, ambition holds in every Extension, and the three deeds, the will and the revenge from gratitude still hold
+E2: "Caesar was ambitious", "the killing of Caesar was justified", -"the conspirators are traitors and murderers"  ; prior prediction for the trial: the branch in which the justification stands
+E3: "Caesar was ambitious", -"the killing of Caesar was justified", "the conspirators are traitors and murderers"  ; prior prediction for the trial: the branch in which the ingratitude route defeats the justification although ambition stands
+E4: -"Caesar was ambitious", !"Caesar has had great wrong"  ; prior prediction for the trial: no Extension contains "not ambitious" or "great wrong" (the only route to them was the Fourth Citizen's step)
+
+; ===== generated by mext below this line (do not edit) =====
+[atoms]
+k1     claim  "#ambition on Brutus's word^the word of an honourable man [ambition]"  ; L8
+f1     fact   "Caesar"  ; L8,L30,L36,L41,L46,L51,L82,L87,L114,L131
+r1     req    "ambition／%Brutus is an honourable man"  ; L9
+f2     fact   "Antony calls Brutus an honourable man (L91, L96, L103, L108)"  ; L9
+v1     eval   "Antony calls Brutus an honourable man (L91, L96, L103, L108)@Antony's repeated honourable concedes Brutus's honour"  ; L9
+r2     req    "ambition／%Brutus says that Caesar was ambitious"  ; L10
+f3     fact   "Brutus says that he slew Caesar because Caesar was ambitious (L28-29)"  ; L11,L89
+f4     fact   "Brutus asks the citizens to believe him for his honour (L15-17)"  ; L12
+x1     aux    "（L10 AND/2 #1）"  ; L10
+v2     eval   "（Brutus says that he slew Caesar because Caesar was ambitious (L28-29) & Brutus asks the citizens to believe him for his honour (L15-17)）@an honourable man's saying that Caesar was ambitious is good reason to believe that he was"  ; L10
+x2     aux    "（L8 AND/2 #1）"  ; L8
+c1     concl  "Caesar was ambitious〔Caesar〕"  ; L14,L84
+k2     claim  "#the killing for Rome^love of Rome [justified]"  ; L17
+f5     fact   "Brutus's killing of Caesar"  ; L17
+r3     req    "justified／$ambition"  ; L18
+r4     req    "justified／%Caesar living would have meant slavery for all the Romans"  ; L19
+f6     fact   "Brutus asks whether the citizens would rather have Caesar living and all die slaves than Caesar dead and all live free men (L24-26)"  ; L19
+v3     eval   "Brutus asks whether the citizens would rather have Caesar living and all die slaves than Caesar dead and all live free men (L24-26)@Caesar's ambition would have made the Romans slaves"  ; L19
+x3     aux    "（L17 AND/2 #1）"  ; L17
+c2     concl  "the killing of Caesar was justified〔Brutus's killing of Caesar〕"  ; L20,L97,L105
+k3     claim  "#no offence to the citizens [nooffence]"  ; L23
+f7     fact   "Brutus"  ; L23
+r5     req    "nooffence／$justified"  ; L24
+r6     req    "nooffence／%none of the citizens would be a bondman, is no Roman, or lacks love for his country"  ; L25
+f8     fact   "all the citizens answer None, Brutus, none (L37)"  ; L25
+v4     eval   "all the citizens answer None, Brutus, none (L37)@Brutus offends only one who would be a bondman, would not be a Roman or would not love his country (L31-36), so the citizens' answer means that he has offended none of them"  ; L25
+x4     aux    "（L23 AND/2 #1）"  ; L23
+c3     concl  "Brutus has offended none of the citizens〔Brutus〕"  ; L26
+k4     claim  "#the citizens' verdict on Caesar [tyrant]"  ; L30
+r7     req    "tyrant／%Caesar's ambition was the ambition of a tyrant"  ; L31
+r8     req    "$ambition"  ; L31,L37
+v5     eval   "（ambition）@the ambition Brutus charges is tyranny"  ; L31
+c4     concl  "Caesar was a tyrant〔Caesar〕"  ; L32
+k5     claim  "#Antony's concession [concession]"  ; L36
+r9     req    "concession／%Caesar's ambition would be a grievous fault"  ; L37
+v6     eval   "（ambition）@a grievous fault is answered by the death it earned"  ; L37
+c5     concl  "Caesar's death was the answer to a grievous fault〔Caesar〕"  ; L38
+k6     claim  "#the ransoms [ransoms]"  ; L41
+r10    req    "ransoms／%the ransoms of Caesar's captives went to the general coffers"  ; L42
+f9     fact   "Caesar brought many captives home to Rome and their ransoms filled the general coffers (L97-98)"  ; L42
+v7     eval   "Caesar brought many captives home to Rome and their ransoms filled the general coffers (L97-98)@a man who fills the public coffers with ransoms is not acting for himself"  ; L42
+c6     concl  "the ransoms did not seem ambitious in Caesar〔Caesar〕"  ; L43
+k7     claim  "#the weeping [wept]"  ; L46
+r11    req    "wept／%Caesar wept when the poor cried"  ; L47
+f10    fact   "Caesar wept when the poor cried (L100)"  ; L47
+v8     eval   "Caesar wept when the poor cried (L100)@ambition should be made of sterner stuff than weeping for the poor (L101)"  ; L47
+c7     concl  "Caesar's weeping for the poor did not fit ambition〔Caesar〕"  ; L48
+k8     claim  "#the crown [crown]"  ; L51
+r12    req    "crown／%Caesar refused the crown three times"  ; L52
+f11    fact   "Antony says that the citizens all saw him offer Caesar a kingly crown three times at the Lupercal and Caesar refuse it three times (L104-106)"  ; L52
+v9     eval   "Antony says that the citizens all saw him offer Caesar a kingly crown three times at the Lupercal and Caesar refuse it three times (L104-106)@a man who refuses a crown does not seem ambitious"  ; L52
+c8     concl  "the refusal of the crown did not seem ambitious in Caesar〔Caesar〕"  ; L53
+k9     claim  "#declared not to disprove [nodispute]"  ; L57
+f12    fact   "Antony's speech"  ; L57,L62,L67,L72
+r13    req    "nodispute／%Antony declares that he does not speak to disprove Brutus"  ; L58
+f13    fact   "Antony says I speak not to disprove what Brutus spoke (L109)"  ; L58
+v10    eval   "Antony says I speak not to disprove what Brutus spoke (L109)@Antony's declared purpose describes what the speech does"  ; L58
+c9     concl  "Antony's speech disputes the charge that Caesar was ambitious〔Antony's speech〕"  ; L59,L64
+k10    claim  "#what the evidence does [dispute]"  ; L62
+r14    req    "dispute／%Antony sets conduct that did not seem ambitious against Brutus's charge"  ; L63
+r15    req    "$ransoms"  ; L63
+r16    req    "$wept"  ; L63
+r17    req    "$crown"  ; L63,L83
+x5     aux    "（L63 OR/3 #1）"  ; L63
+v11    eval   "（ransoms | wept | crown）@evidence that Caesar did not seem ambitious, set against the charge, disputes it"  ; L63
+k11    claim  "#declared not to praise [nopraise]"  ; L67
+r18    req    "nopraise／%Antony declares that he does not come to praise Caesar"  ; L68
+f14    fact   "Antony says I come to bury Caesar, not to praise him (L83)"  ; L68
+v12    eval   "Antony says I come to bury Caesar, not to praise him (L83)@Antony's declared purpose describes what the speech does"  ; L68
+c10    concl  "Antony's speech praises Caesar〔Antony's speech〕"  ; L69,L78
+k12    claim  "#what the speech says of Caesar [praise]"  ; L72
+r19    req    "praise／%Antony speaks of Caesar's merits"  ; L73
+f15    fact   "Antony says that Caesar was his friend, faithful and just to him (L94)"  ; L74
+f16    fact   "Antony says that the citizens did love Caesar once, not without cause (L111)"  ; L75
+f17    fact   "Antony says here was a Caesar and asks when such another comes (L261)"  ; L76
+x6     aux    "（L73 AND/3 #1）"  ; L73
+v13    eval   "（Antony says that Caesar was his friend, faithful and just to him (L94) & Antony says that the citizens did love Caesar once, not without cause (L111) & Antony says here was a Caesar and asks when such another comes (L261)）@speaking of a man's merits to those who loved him is praising him"  ; L73
+k13    claim  "#the Fourth Citizen's inference [notamb]"  ; L82
+r20    req    "notamb／%Caesar would not take the crown"  ; L83
+v14    eval   "（crown）@a man who would not take the crown is certainly not ambitious"  ; L83
+k14    claim  "#the Second Citizen's verdict [wronged]"  ; L87
+r21    req    "wronged／$notamb"  ; L88
+r22    req    "wronged／%Caesar was killed for the ambition Brutus charged"  ; L89
+v15    eval   "Brutus says that he slew Caesar because Caesar was ambitious (L28-29)@killing a man for an ambition he did not have is a great wrong to him"  ; L89
+x7     aux    "（L87 AND/2 #1）"  ; L87
+c11    concl  "Caesar has had great wrong〔Caesar〕"  ; L90
+k15    claim  "#traitors by the wrong done to Caesar [traitors]"  ; L94
+f18    fact   "the conspirators"  ; L94,L100
+r23    req    "traitors／$wronged"  ; L95
+r24    req    "traitors／%the conspirators stabbed Caesar"  ; L96
+f19    fact   "Antony says that the daggers of the honourable men have stabbed Caesar (L161-162)"  ; L96,L125
+v16    eval   "Antony says that the daggers of the honourable men have stabbed Caesar (L161-162)@whoever stabs a man who has been wronged in this way is a traitor and a murderer"  ; L96
+x8     aux    "（L94 AND/2 #1）"  ; L94
+k16    claim  "#traitors by ingratitude [traitors2]"  ; L100
+r25    req    "traitors2／%Brutus stabbed the man who loved him most"  ; L101
+f20    fact   "Antony shows the rents in Caesar's mantle made by the daggers of Cassius, Casca and Brutus (L183-185)"  ; L102
+f21    fact   "Antony says that Brutus was Caesar's angel and that Caesar loved him dearly (L190-191)"  ; L103
+x9     aux    "（L101 AND/2 #1）"  ; L101
+v17    eval   "（Antony shows the rents in Caesar's mantle made by the daggers of Cassius, Casca and Brutus (L183-185) & Antony says that Brutus was Caesar's angel and that Caesar loved him dearly (L190-191)）@the stab of the friend Caesar loved most was ingratitude, and it shows the conspirators to be traitors"  ; L101
+k17    claim  "#revenge on the traitors [avenge1]"  ; L108
+f22    fact   "the citizens"  ; L108,L123
+r26    req    "avenge1／%the conspirators must not be left alive"  ; L109
+r27    req    "$traitors"  ; L109
+r28    req    "$traitors2"  ; L109
+x10    aux    "（L109 OR/2 #1）"  ; L109
+v18    eval   "（traitors | traitors2）@those who are traitors and murderers must not live (L214)"  ; L109
+c12    concl  "the citizens should avenge Caesar on his killers〔the citizens〕"  ; L110,L126
+k18    claim  "#the will shows Caesar's love [loved]"  ; L114
+r29    req    "loved／%Caesar made a bequest to every citizen"  ; L115
+f23    fact   "Antony shows a parchment under Caesar's seal and says it is his will (L138-139, L249)"  ; L116
+f24    fact   "Antony reads in the will that Caesar gives every Roman citizen seventy-five drachmas (L250-251)"  ; L117
+f25    fact   "Antony reads in the will that Caesar leaves the citizens his walks, private arbours and new-planted orchards on this side Tiber, as common pleasures (L256-260)"  ; L118
+x11    aux    "（L115 AND/3 #1）"  ; L115
+v19    eval   "（Antony shows a parchment under Caesar's seal and says it is his will (L138-139, L249) & Antony reads in the will that Caesar gives every Roman citizen seventy-five drachmas (L250-251) & Antony reads in the will that Caesar leaves the citizens his walks, private arbours and new-planted orchards on this side Tiber, as common pleasures (L256-260)）@a bequest to every citizen shows that Caesar loved them"  ; L115
+c13    concl  "Caesar loved the citizens〔Caesar〕"  ; L120
+k19    claim  "#revenge out of gratitude [avenge2]"  ; L123
+r30    req    "avenge2／$loved"  ; L124
+r31    req    "avenge2／%the conspirators killed Caesar"  ; L125
+v20    eval   "Antony says that the daggers of the honourable men have stabbed Caesar (L161-162)@Caesar's love for the citizens calls for avenging his death on his killers"  ; L125
+x12    aux    "（L123 AND/2 #1）"  ; L123
+k20    claim  "#the refusal may have been staged [staged]"  ; L131
+r32    req    "staged／%Caesar's refusal of the crown may have been staged"  ; L132
+f26    fact   "a man who wants a crown may refuse it in order to seem unambitious"  ; L132
+v21    eval   "a man who wants a crown may refuse it in order to seem unambitious@Caesar's three refusals fit a man who wanted the crown and wished to seem not to"  ; L132
+c14    concl  "the refusal of the crown does not show that Caesar was not ambitious〔Caesar〕"  ; L133
+ab1    ab     "ab(notamb)"
+
+[W]
+f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26
+
+[rules]
+r1: v1 -> r1  ; L9 %Brutus is an honourable man
+r2: -v1 -> -r1  ; L9 %Brutus is an honourable man (negation of a necessary condition)
+r3: f3 & f4 -> x1  ; AND
+r4: -f3 -> -x1  ; AND (negation of a necessary condition)
+r5: -f4 -> -x1  ; AND (negation of a necessary condition)
+r6: v2 -> r2  ; L10 %Brutus says that Caesar was ambitious
+r7: -v2 -> -r2  ; L10 %Brutus says that Caesar was ambitious (negation of a necessary condition)
+r8: r1 & r2 -> x2  ; AND
+r9: -r1 -> -x2  ; AND (negation of a necessary condition)
+r10: -r2 -> -x2  ; AND (negation of a necessary condition)
+r11: -x2 -> -k1  ; L8 claim ambition fails by the negation of its requirement
+r12: v3 -> r4  ; L19 %Caesar living would have meant slavery for all the Romans
+r13: -v3 -> -r4  ; L19 %Caesar living would have meant slavery for all the Romans (negation of a necessary condition)
+r14: r3 & r4 -> x3  ; AND
+r15: -r3 -> -x3  ; AND (negation of a necessary condition)
+r16: -r4 -> -x3  ; AND (negation of a necessary condition)
+r17: -x3 -> -k2  ; L17 claim justified fails by the negation of its requirement
+r18: v4 -> r6  ; L25 %none of the citizens would be a bondman, is no Roman, or lacks love for his country
+r19: -v4 -> -r6  ; L25 %none of the citizens would be a bondman, is no Roman, or lacks love for his country (negation of a necessary condition)
+r20: r5 & r6 -> x4  ; AND
+r21: -r5 -> -x4  ; AND (negation of a necessary condition)
+r22: -r6 -> -x4  ; AND (negation of a necessary condition)
+r23: -x4 -> -k3  ; L23 claim nooffence fails by the negation of its requirement
+r24: v5 -> r7  ; L31 %Caesar's ambition was the ambition of a tyrant
+r25: -v5 -> -r7  ; L31 %Caesar's ambition was the ambition of a tyrant (negation of a necessary condition)
+r26: -r7 -> -k4  ; L30 claim tyrant fails by the negation of its requirement
+r27: v6 -> r9  ; L37 %Caesar's ambition would be a grievous fault
+r28: -v6 -> -r9  ; L37 %Caesar's ambition would be a grievous fault (negation of a necessary condition)
+r29: -r9 -> -k5  ; L36 claim concession fails by the negation of its requirement
+r30: v7 -> r10  ; L42 %the ransoms of Caesar's captives went to the general coffers
+r31: -v7 -> -r10  ; L42 %the ransoms of Caesar's captives went to the general coffers (negation of a necessary condition)
+r32: -r10 -> -k6  ; L41 claim ransoms fails by the negation of its requirement
+r33: v8 -> r11  ; L47 %Caesar wept when the poor cried
+r34: -v8 -> -r11  ; L47 %Caesar wept when the poor cried (negation of a necessary condition)
+r35: -r11 -> -k7  ; L46 claim wept fails by the negation of its requirement
+r36: v9 -> r12  ; L52 %Caesar refused the crown three times
+r37: -v9 -> -r12  ; L52 %Caesar refused the crown three times (negation of a necessary condition)
+r38: -r12 -> -k8  ; L51 claim crown fails by the negation of its requirement
+r39: v10 -> r13  ; L58 %Antony declares that he does not speak to disprove Brutus
+r40: -v10 -> -r13  ; L58 %Antony declares that he does not speak to disprove Brutus (negation of a necessary condition)
+r41: -r13 -> -k9  ; L57 claim nodispute fails by the negation of its requirement
+r42: r15 -> x5  ; OR
+r43: r16 -> x5  ; OR
+r44: r17 -> x5  ; OR
+r45: -r15 & -r16 & -r17 -> -x5  ; OR (negation of all alternatives)
+r46: v11 -> r14  ; L63 %Antony sets conduct that did not seem ambitious against Brutus's charge
+r47: -v11 -> -r14  ; L63 %Antony sets conduct that did not seem ambitious against Brutus's charge (negation of a necessary condition)
+r48: -r14 -> -k10  ; L62 claim dispute fails by the negation of its requirement
+r49: v12 -> r18  ; L68 %Antony declares that he does not come to praise Caesar
+r50: -v12 -> -r18  ; L68 %Antony declares that he does not come to praise Caesar (negation of a necessary condition)
+r51: -r18 -> -k11  ; L67 claim nopraise fails by the negation of its requirement
+r52: f15 & f16 & f17 -> x6  ; AND
+r53: -f15 -> -x6  ; AND (negation of a necessary condition)
+r54: -f16 -> -x6  ; AND (negation of a necessary condition)
+r55: -f17 -> -x6  ; AND (negation of a necessary condition)
+r56: v13 -> r19  ; L73 %Antony speaks of Caesar's merits
+r57: -v13 -> -r19  ; L73 %Antony speaks of Caesar's merits (negation of a necessary condition)
+r58: -r19 -> -k12  ; L72 claim praise fails by the negation of its requirement
+r59: v14 -> r20  ; L83 %Caesar would not take the crown
+r60: -v14 -> -r20  ; L83 %Caesar would not take the crown (negation of a necessary condition)
+r61: -r20 -> -k13  ; L82 claim notamb fails by the negation of its requirement
+r62: v15 -> r22  ; L89 %Caesar was killed for the ambition Brutus charged
+r63: -v15 -> -r22  ; L89 %Caesar was killed for the ambition Brutus charged (negation of a necessary condition)
+r64: r21 & r22 -> x7  ; AND
+r65: -r21 -> -x7  ; AND (negation of a necessary condition)
+r66: -r22 -> -x7  ; AND (negation of a necessary condition)
+r67: -x7 -> -k14  ; L87 claim wronged fails by the negation of its requirement
+r68: v16 -> r24  ; L96 %the conspirators stabbed Caesar
+r69: -v16 -> -r24  ; L96 %the conspirators stabbed Caesar (negation of a necessary condition)
+r70: r23 & r24 -> x8  ; AND
+r71: -r23 -> -x8  ; AND (negation of a necessary condition)
+r72: -r24 -> -x8  ; AND (negation of a necessary condition)
+r73: -x8 -> -k15  ; L94 claim traitors fails by the negation of its requirement
+r74: f20 & f21 -> x9  ; AND
+r75: -f20 -> -x9  ; AND (negation of a necessary condition)
+r76: -f21 -> -x9  ; AND (negation of a necessary condition)
+r77: v17 -> r25  ; L101 %Brutus stabbed the man who loved him most
+r78: -v17 -> -r25  ; L101 %Brutus stabbed the man who loved him most (negation of a necessary condition)
+r79: -r25 -> -k16  ; L100 claim traitors2 fails by the negation of its requirement
+r80: r27 -> x10  ; OR
+r81: r28 -> x10  ; OR
+r82: -r27 & -r28 -> -x10  ; OR (negation of all alternatives)
+r83: v18 -> r26  ; L109 %the conspirators must not be left alive
+r84: -v18 -> -r26  ; L109 %the conspirators must not be left alive (negation of a necessary condition)
+r85: -r26 -> -k17  ; L108 claim avenge1 fails by the negation of its requirement
+r86: f23 & f24 & f25 -> x11  ; AND
+r87: -f23 -> -x11  ; AND (negation of a necessary condition)
+r88: -f24 -> -x11  ; AND (negation of a necessary condition)
+r89: -f25 -> -x11  ; AND (negation of a necessary condition)
+r90: v19 -> r29  ; L115 %Caesar made a bequest to every citizen
+r91: -v19 -> -r29  ; L115 %Caesar made a bequest to every citizen (negation of a necessary condition)
+r92: -r29 -> -k18  ; L114 claim loved fails by the negation of its requirement
+r93: v20 -> r31  ; L125 %the conspirators killed Caesar
+r94: -v20 -> -r31  ; L125 %the conspirators killed Caesar (negation of a necessary condition)
+r95: r30 & r31 -> x12  ; AND
+r96: -r30 -> -x12  ; AND (negation of a necessary condition)
+r97: -r31 -> -x12  ; AND (negation of a necessary condition)
+r98: -x12 -> -k19  ; L123 claim avenge2 fails by the negation of its requirement
+r99: v21 -> r32  ; L132 %Caesar's refusal of the crown may have been staged
+r100: -v21 -> -r32  ; L132 %Caesar's refusal of the crown may have been staged (negation of a necessary condition)
+r101: -r32 -> -k20  ; L131 claim staged fails by the negation of its requirement
+r102: k1 -> r3  ; L18 reference to $ambition
+r103: -k1 -> -r3  ; L18 reference to $ambition (negation of a necessary condition)
+r104: k2 -> r5  ; L24 reference to $justified
+r105: -k2 -> -r5  ; L24 reference to $justified (negation of a necessary condition)
+r106: k1 -> r8  ; L31 reference to $ambition
+r107: -k1 -> -r8  ; L31 reference to $ambition (negation of a necessary condition)
+r108: k6 -> r15  ; L63 reference to $ransoms
+r109: -k6 -> -r15  ; L63 reference to $ransoms (negation of a necessary condition)
+r110: k7 -> r16  ; L63 reference to $wept
+r111: -k7 -> -r16  ; L63 reference to $wept (negation of a necessary condition)
+r112: k8 -> r17  ; L63 reference to $crown
+r113: -k8 -> -r17  ; L63 reference to $crown (negation of a necessary condition)
+r114: k13 -> r21  ; L88 reference to $notamb
+r115: -k13 -> -r21  ; L88 reference to $notamb (negation of a necessary condition)
+r116: k14 -> r23  ; L95 reference to $wronged
+r117: -k14 -> -r23  ; L95 reference to $wronged (negation of a necessary condition)
+r118: k15 -> r27  ; L109 reference to $traitors
+r119: -k15 -> -r27  ; L109 reference to $traitors (negation of a necessary condition)
+r120: k16 -> r28  ; L109 reference to $traitors2
+r121: -k16 -> -r28  ; L109 reference to $traitors2 (negation of a necessary condition)
+r122: k18 -> r30  ; L124 reference to $loved
+r123: -k18 -> -r30  ; L124 reference to $loved (negation of a necessary condition)
+
+[defaults]
+e1: f2 : v1, r1 / v1  ; eval L9 evaluation @Antony's repeated honourable concedes Brutus's honour (AI: doubtful)
+e2: x1 : v2, r2 / v2  ; eval L10 evaluation @an honourable man's saying that Caesar was ambitious is good reason to believe that he was (AI: doubtful)
+ambition: f1, x2 : k1, c1 / k1, c1  ; claim L8 claim ^the word of an honourable man
+e3: f6 : v3, r4 / v3  ; eval L19 evaluation @Caesar's ambition would have made the Romans slaves (AI: doubtful)
+justified: f5, x3 : k2, c2 / k2, c2  ; claim L17 claim ^love of Rome
+e4: f8 : v4, r6 / v4  ; eval L25 evaluation @Brutus offends only one who would be a bondman, would not be a Roman or would not love his country (L31-36), so the citizens' answer means that he has offended none of them (AI: doubtful)
+nooffence: f7, x4 : k3, c3 / k3, c3  ; claim L23 claim
+e5: r8 : v5, r7 / v5  ; eval L31 evaluation @the ambition Brutus charges is tyranny (AI: doubtful)
+tyrant: f1, r7 : k4, c4 / k4, c4  ; claim L30 claim
+e6: r8 : v6, r9 / v6  ; eval L37 evaluation @a grievous fault is answered by the death it earned
+concession: f1, r9 : k5, c5 / k5, c5  ; claim L36 claim
+e7: f9 : v7, r10 / v7  ; eval L42 evaluation @a man who fills the public coffers with ransoms is not acting for himself (AI: doubtful)
+ransoms: f1, r10 : k6, c6 / k6, c6  ; claim L41 claim
+e8: f10 : v8, r11 / v8  ; eval L47 evaluation @ambition should be made of sterner stuff than weeping for the poor (L101) (AI: doubtful)
+wept: f1, r11 : k7, c7 / k7, c7  ; claim L46 claim
+e9: f11 : v9, r12 / v9  ; eval L52 evaluation @a man who refuses a crown does not seem ambitious
+crown: f1, r12 : k8, c8 / k8, c8  ; claim L51 claim
+nodispute: f12, r13 : k9, -c9 / k9, -c9  ; claim L57 claim
+e11: x5 : v11, r14 / v11  ; eval L63 evaluation @evidence that Caesar did not seem ambitious, set against the charge, disputes it
+dispute: f12, r14 : k10, c9 / k10, c9  ; claim L62 claim
+nopraise: f12, r18 : k11, -c10 / k11, -c10  ; claim L67 claim
+e13: x6 : v13, r19 / v13  ; eval L73 evaluation @speaking of a man's merits to those who loved him is praising him
+praise: f12, r19 : k12, c10 / k12, c10  ; claim L72 claim
+e14: r17 : v14, r20 / v14  ; eval L83 evaluation @a man who would not take the crown is certainly not ambitious (AI: doubtful)
+notamb: f1, r20 : k13, -c1, -ab1 / k13, -c1  ; claim L82 claim
+e15: f3 : v15, r22 / v15  ; eval L89 evaluation @killing a man for an ambition he did not have is a great wrong to him
+wronged: f1, x7 : k14, c11 / k14, c11  ; claim L87 claim
+e16: f19 : v16, r24 / v16  ; eval L96 evaluation @whoever stabs a man who has been wronged in this way is a traitor and a murderer (AI: doubtful)
+traitors: f18, x8 : k15, -c2 / k15, -c2  ; claim L94 claim
+e17: x9 : v17, r25 / v17  ; eval L101 evaluation @the stab of the friend Caesar loved most was ingratitude, and it shows the conspirators to be traitors (AI: doubtful)
+traitors2: f18, r25 : k16, -c2 / k16, -c2  ; claim L100 claim
+e18: x10 : v18, r26 / v18  ; eval L109 evaluation @those who are traitors and murderers must not live (L214) (AI: doubtful)
+avenge1: f22, r26 : k17, c12 / k17, c12  ; claim L108 claim
+e19: x11 : v19, r29 / v19  ; eval L115 evaluation @a bequest to every citizen shows that Caesar loved them
+loved: f1, r29 : k18, c13 / k18, c13  ; claim L114 claim
+e20: f19 : v20, r31 / v20  ; eval L125 evaluation @Caesar's love for the citizens calls for avenging his death on his killers (AI: doubtful)
+avenge2: f22, x12 : k19, c12 / k19, c12  ; claim L123 claim
+e21: f26 : v21, r32 / v21  ; eval L132 evaluation @Caesar's three refusals fit a man who wanted the crown and wished to seem not to (AI: doubtful)
+staged: f1, r32 : k20, c14 / k20, c14, ab1  ; claim L131 claim
+
+[priority]
+staged > notamb
+
+[extensions]
+; possibly conflicting defaults: ambition, justified, nodispute, nopraise, notamb, traitors, traitors2
+E1 preferred:
+  generating: e1, e2, ambition, e3, justified, e4, nooffence, e5, tyrant, e6, concession, e7, ransoms, e8, wept, e9, crown, e11, dispute, e13, praise, e14, e15, e16, e17, e19, loved, e20, avenge2, e21, staged
+  literals: k1, f1, r1, f2, v1, r2, f3, f4, x1, v2, x2, c1, k2, f5, r3, r4, f6, v3, x3, c2, k3, f7, r5, r6, f8, v4, x4, c3, k4, r7, r8, v5, c4, k5, r9, v6, c5, k6, r10, f9, v7, c6, k7, r11, f10, v8, c7, k8, r12, f11, v9, c8, f12, f13, c9, k10, r14, r15, r16, r17, x5, v11, f14, c10, k12, r19, f15, f16, f17, x6, v13, r20, v14, r22, v15, f18, r24, f19, v16, r25, f20, f21, x9, v17, f22, c12, k18, r29, f23, f24, f25, x11, v19, c13, k19, r30, r31, v20, x12, k20, r32, f26, v21, c14, ab1
+E2 preferred:
+  generating: e1, e2, ambition, e3, e4, e5, tyrant, e6, concession, e7, ransoms, e8, wept, e9, crown, e11, dispute, e13, praise, e14, e15, e16, e17, traitors2, e18, avenge1, e19, loved, e20, avenge2, e21, staged
+  literals: k1, f1, r1, f2, v1, r2, f3, f4, x1, v2, x2, c1, f5, r3, r4, f6, v3, x3, -c2, f7, r6, f8, v4, k4, r7, r8, v5, c4, k5, r9, v6, c5, k6, r10, f9, v7, c6, k7, r11, f10, v8, c7, k8, r12, f11, v9, c8, f12, f13, c9, k10, r14, r15, r16, r17, x5, v11, f14, c10, k12, r19, f15, f16, f17, x6, v13, r20, v14, r22, v15, f18, r24, f19, v16, k16, r25, f20, f21, x9, v17, k17, f22, r26, r28, x10, v18, c12, k18, r29, f23, f24, f25, x11, v19, c13, k19, r30, r31, v20, x12, k20, r32, f26, v21, c14, ab1
+
+[marks]
+
+[summary]
+extensions: 2 (preferred: 2)
+skeptical: k1, c1, k4, c4, k5, c5, k6, c6, k7, c7, k8, c8, c9, k10, c10, k12, c12, k18, c13, k19, k20, c14
+credulous: k1, c1, k2, c2, -c2, k3, c3, k4, c4, k5, c5, k6, c6, k7, c7, k8, c8, c9, k10, c10, k12, k16, k17, c12, k18, c13, k19, k20, c14
+; scope of verification: 21 evaluations (unreviewed 0, ok 6, doubtful 13, reject 2; doubtful and unreviewed evaluations do not stop inference). 20 facts in W (excluding the targets of claims; description 19, assumption 1; the kinds are AI judgments; assumptions and author claims are candidates in the sensitivity analysis). 12 premises supplied by the transcriber ([ai] supplied; not in the source). Of 9 final conclusions, 6 hold, the negations of 2 hold, and 5 have no opposing proposition (negation) in the theory (these did not defeat any counter-argument; no counter-argument was written).
+; note: e10 (L58 evaluation @Antony's declared purpose describes what the speech does) was rejected by the AI review
+; note: e12 (L68 evaluation @Antony's declared purpose describes what the speech does) was rejected by the AI review

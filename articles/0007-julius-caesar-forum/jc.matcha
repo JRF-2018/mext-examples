@@ -1,0 +1,126 @@
+// Source: jc.md, The Life and Death of Julius Caesar, Act 3, Scene 2 (The Forum), The Complete Works of William Shakespeare (MIT), http://shakespeare.mit.edu/julius_caesar/julius_caesar.3.2.html. L-numbers are the scene line numbers of that edition.
+// Matcha analysis: transcribed by AI (Claude Sonnet 5.5). Matcha-D (as / !> / >> not / :: priority) is an unofficial extension.
+// Scope: the two arguments the citizens hear (Brutus's speech, Antony's funeral oration) and what the citizens conclude from them. Not a plot summary. Everything here is argument inside the play, offered to the citizens. Later evaluations judge whether a step is persuasive as reasoning offered to them, not Shakespeare's view and not historical fact.
+// Convention: facts are what the speakers say or show in the scene (Antony's statements about Caesar's deeds, the will and the mantle are not verified, and no citizen disputes them). Other scenes (for example Act 1, Scene 2) are not transcribed.
+
+:: Brutus's speech (L13-L49)
+// Source: L15-17 "believe me for mine honour, and have respect to mine honour, that you may believe"; L28-29 "as he was ambitious, I slew him"; Antony L91, L96, L103, L108 "Brutus is an honourable man". Brutus gives no instance of Caesar's ambition. The charge rests on his word.
+#ambition on Brutus's word^the word of an honourable man <= Caesar: (
+    %Brutus is an honourable man <= Antony calls Brutus an honourable man (L91, L96, L103, L108)@Antony's repeated honourable concedes Brutus's honour
+    %Brutus says that Caesar was ambitious <= (
+        Brutus says that he slew Caesar because Caesar was ambitious (L28-29)
+        Brutus asks the citizens to believe him for his honour (L15-17)
+    )@an honourable man's saying that Caesar was ambitious is good reason to believe that he was
+) >> Caesar was ambitious as ambition
+
+// Source: L23-26 "Not that I loved Caesar less, but that I loved Rome more. Had you rather Caesar were living and die all slaves, than that Caesar were dead, to live all free men?"; L47-48 "as I slew my best lover for the good of Rome". The link from ambition to slavery is implied by the questions. It is not stated as a fact.
+#the killing for Rome^love of Rome <= Brutus's killing of Caesar: (
+    $ambition
+    %Caesar living would have meant slavery for all the Romans <= Brutus asks whether the citizens would rather have Caesar living and all die slaves than Caesar dead and all live free men (L24-26)@Caesar's ambition would have made the Romans slaves
+) >> the killing of Caesar was justified as justified
+
+// Source: L31-38 the three questions "Who is here so base that would be a bondman? ... so rude that would not be a Roman? ... so vile that will not love his country? If any, speak; for him have I offended." All: "None, Brutus, none." Brutus: "Then none have I offended."
+#no offence to the citizens <= Brutus: (
+    $justified
+    %none of the citizens would be a bondman, is no Roman, or lacks love for his country <= all the citizens answer None, Brutus, none (L37)@Brutus offends only one who would be a bondman, would not be a Roman or would not love his country (L31-36), so the citizens' answer means that he has offended none of them
+) >> Brutus has offended none of the citizens as nooffence
+
+:: The citizens after Brutus (L50-L78)
+// Source: L76-78 First Citizen "This Caesar was a tyrant." Third Citizen "Nay, that's certain: we are blest that Rome is rid of him." Brutus said ambitious, not tyrant.
+#the citizens' verdict on Caesar <= Caesar: (
+    %Caesar's ambition was the ambition of a tyrant <= ($ambition)@the ambition Brutus charges is tyranny
+) >> Caesar was a tyrant as tyrant
+
+:: Antony's evidence (L82-L116)
+// Source: L88-89 "If it were so, it was a grievous fault, And grievously hath Caesar answer'd it." A conditional: Antony does not contest the step from ambition to death. It is the condition that he disputes.
+#Antony's concession <= Caesar: (
+    %Caesar's ambition would be a grievous fault <= ($ambition)@a grievous fault is answered by the death it earned
+) >> Caesar's death was the answer to a grievous fault as concession
+
+// Source: L97-99 "He hath brought many captives home to Rome Whose ransoms did the general coffers fill: Did this in Caesar seem ambitious?" Antony puts a question. He does not state the answer.
+#the ransoms <= Caesar: (
+    %the ransoms of Caesar's captives went to the general coffers <= Caesar brought many captives home to Rome and their ransoms filled the general coffers (L97-98)@a man who fills the public coffers with ransoms is not acting for himself
+) >> the ransoms did not seem ambitious in Caesar as ransoms
+
+// Source: L100-101 "When that the poor have cried, Caesar hath wept: Ambition should be made of sterner stuff"
+#the weeping <= Caesar: (
+    %Caesar wept when the poor cried <= Caesar wept when the poor cried (L100)@ambition should be made of sterner stuff than weeping for the poor (L101)
+) >> Caesar's weeping for the poor did not fit ambition as wept
+
+// Source: L104-106 "You all did see that on the Lupercal I thrice presented him a kingly crown, Which he did thrice refuse: was this ambition?"
+#the crown <= Caesar: (
+    %Caesar refused the crown three times <= Antony says that the citizens all saw him offer Caesar a kingly crown three times at the Lupercal and Caesar refuse it three times (L104-106)@a man who refuses a crown does not seem ambitious
+) >> the refusal of the crown did not seem ambitious in Caesar as crown
+
+:: What Antony says he is doing, and what the speech does
+// Source: L109-110 "I speak not to disprove what Brutus spoke, But here I am to speak what I do know."
+#declared not to disprove <= Antony's speech: (
+    %Antony declares that he does not speak to disprove Brutus <= Antony says I speak not to disprove what Brutus spoke (L109)@Antony's declared purpose describes what the speech does
+) >> not Antony's speech disputes the charge that Caesar was ambitious as nodispute
+
+// Source: L97-106 and L102, L107 "Yet Brutus says he was ambitious"
+#what the evidence does <= Antony's speech: (
+    %Antony sets conduct that did not seem ambitious against Brutus's charge <= ($ransoms | $wept | $crown)@evidence that Caesar did not seem ambitious, set against the charge, disputes it
+) >> Antony's speech disputes the charge that Caesar was ambitious as dispute
+
+// Source: L83 "I come to bury Caesar, not to praise him."
+#declared not to praise <= Antony's speech: (
+    %Antony declares that he does not come to praise Caesar <= Antony says I come to bury Caesar, not to praise him (L83)@Antony's declared purpose describes what the speech does
+) >> not Antony's speech praises Caesar as nopraise
+
+// Source: L94 "He was my friend, faithful and just to me"; L111 "You all did love him once, not without cause"; L261 "Here was a Caesar! when comes such another?"
+#what the speech says of Caesar <= Antony's speech: (
+    %Antony speaks of Caesar's merits <= (
+        Antony says that Caesar was his friend, faithful and just to him (L94)
+        Antony says that the citizens did love Caesar once, not without cause (L111)
+        Antony says here was a Caesar and asks when such another comes (L261)
+    )@speaking of a man's merits to those who loved him is praising him
+) >> Antony's speech praises Caesar as praise
+
+:: The citizens after Antony's first speech (L117-L127)
+// Source: L122-123 Fourth Citizen "Mark'd ye his words? He would not take the crown; Therefore 'tis certain he was not ambitious."
+#the Fourth Citizen's inference <= Caesar: (
+    %Caesar would not take the crown <= ($crown)@a man who would not take the crown is certainly not ambitious
+) >> not Caesar was ambitious as notamb
+
+// Source: L117-119 First Citizen "Methinks there is much reason in his sayings." Second Citizen "If thou consider rightly of the matter, Caesar has had great wrong."
+#the Second Citizen's verdict <= Caesar: (
+    $notamb
+    %Caesar was killed for the ambition Brutus charged <= Brutus says that he slew Caesar because Caesar was ambitious (L28-29)@killing a man for an ambition he did not have is a great wrong to him
+) >> Caesar has had great wrong as wronged
+
+:: The citizens turn on the conspirators (L161-L214)
+// Source: L161-165 Antony "I fear I wrong the honourable men Whose daggers have stabb'd Caesar" / Fourth Citizen "They were traitors: honourable men!" / Second Citizen "They were villains, murderers"
+#traitors by the wrong done to Caesar <= the conspirators: (
+    $wronged
+    %the conspirators stabbed Caesar <= Antony says that the daggers of the honourable men have stabbed Caesar (L161-162)@whoever stabs a man who has been wronged in this way is a traitor and a murderer
+) >> the conspirators are traitors and murderers as traitors
+
+// Source: L183-206 the mantle: "Look, in this place ran Cassius' dagger through ... Through this the well-beloved Brutus stabb'd; ... For Brutus, as you know, was Caesar's angel: Judge, O you gods, how dearly Caesar loved him! This was the most unkindest cut of all"; L210 Fourth Citizen "O traitors, villains!"
+#traitors by ingratitude <= the conspirators: (
+    %Brutus stabbed the man who loved him most <= (
+        Antony shows the rents in Caesar's mantle made by the daggers of Cassius, Casca and Brutus (L183-185)
+        Antony says that Brutus was Caesar's angel and that Caesar loved him dearly (L190-191)
+    )@the stab of the friend Caesar loved most was ingratitude, and it shows the conspirators to be traitors
+) >> the conspirators are traitors and murderers as traitors2
+
+// Source: L212-214 "We will be revenged." / "Let not a traitor live!"
+#revenge on the traitors <= the citizens: (
+    %the conspirators must not be left alive <= ($traitors | $traitors2)@those who are traitors and murderers must not live (L214)
+) >> the citizens should avenge Caesar on his killers as avenge1
+
+:: The will (L138-L162, L247-L265)
+// Source: L138-139 "a parchment with the seal of Caesar; I found it in his closet, 'tis his will"; L250-251 "To every Roman citizen he gives, To every several man, seventy-five drachmas"; L256-260 walks, private arbours, new-planted orchards. Antony says the will shows "how Caesar loved you" (L151).
+#the will shows Caesar's love <= Caesar: (
+    %Caesar made a bequest to every citizen <= (
+        Antony shows a parchment under Caesar's seal and says it is his will (L138-139, L249)
+        Antony reads in the will that Caesar gives every Roman citizen seventy-five drachmas (L250-251)
+        Antony reads in the will that Caesar leaves the citizens his walks, private arbours and new-planted orchards on this side Tiber, as common pleasures (L256-260)
+    )@a bequest to every citizen shows that Caesar loved them
+) >> Caesar loved the citizens as loved
+
+// Source: L252 Second Citizen "Most noble Caesar! We'll revenge his death." L262-265 "Come, away, away! ... with the brands fire the traitors' houses."
+#revenge out of gratitude <= the citizens: (
+    $loved
+    %the conspirators killed Caesar <= Antony says that the daggers of the honourable men have stabbed Caesar (L161-162)@Caesar's love for the citizens calls for avenging his death on his killers
+) >> the citizens should avenge Caesar on his killers as avenge2

@@ -1,5 +1,42 @@
 [
  {
+  "number": 7,
+  "id": "0007-julius-caesar-forum",
+  "lang": "en",
+  "title": "Julius Caesar 3.2: Brutus's honour, Antony's deeds, and the crowd's verdict",
+  "date": "2026-12-08",
+  "category": "literature",
+  "tags": [
+   "Shakespeare",
+   "Julius Caesar",
+   "rhetoric",
+   "ambition",
+   "credibility",
+   "funeral oration"
+  ],
+  "url": "https://mext-analysis.com/articles/0007-julius-caesar-forum/",
+  "source": "http://shakespeare.mit.edu/julius_caesar/julius_caesar.3.2.html"
+ },
+ {
+  "number": 6,
+  "id": "0006-rashomon",
+  "lang": "ja",
+  "title": "芥川龍之介「羅生門」で、下人は何に頼って老婆の着物を剥いだのか",
+  "date": "2026-12-08",
+  "category": "literature",
+  "tags": [
+   "芥川龍之介",
+   "羅生門",
+   "小説",
+   "青空文庫",
+   "老婆の弁明",
+   "デフォルト論理",
+   "仕方がない"
+  ],
+  "url": "https://mext-analysis.com/articles/0006-rashomon/",
+  "source": "https://www.aozora.gr.jp/cards/000879/card127.html"
+ },
+ {
   "number": 5,
   "id": "0005-openai-usage-policies",
   "lang": "en",

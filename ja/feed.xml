@@ -2,7 +2,11 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
 <title>mext分析</title><subtitle>公開文書の論証を、Matcha とデフォルト論理で読む</subtitle>
 <link href="https://mext-analysis.com/ja/"/><link rel="self" href="https://mext-analysis.com/ja/feed.xml"/><id>https://mext-analysis.com/ja/</id>
-<updated>2026-12-01T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<updated>2026-12-08T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<entry><title>Julius Caesar 3.2: Brutus&#x27;s honour, Antony&#x27;s deeds, and the crowd&#x27;s verdict</title><link href="https://mext-analysis.com/articles/0007-julius-caesar-forum/"/><id>https://mext-analysis.com/articles/0007-julius-caesar-forum/</id>
+<updated>2026-12-08T00:00:00+09:00</updated><summary>Brutus&#x27;s charge of ambition rests on his honour, with no act of Caesar&#x27;s behind it. Antony gives deeds and never states a verdict, so the &quot;not ambitious&quot; is the crowd&#x27;s, and the crowd&#x27;s &quot;traitors&quot; has routes that do not touch it.</summary><category term="文学・物語"/></entry>
+<entry><title>芥川龍之介「羅生門」で、下人は何に頼って老婆の着物を剥いだのか</title><link href="https://mext-analysis.com/articles/0006-rashomon/"/><id>https://mext-analysis.com/articles/0006-rashomon/</id>
+<updated>2026-12-08T00:00:00+09:00</updated><summary>下人が老婆の着物を剥ぐ転回は、老婆が自分と女にだけあてはめた「饑死をしないために仕方なくした事は悪くない」を、下人が一般の原則として老婆に向け返す一歩に頼っていた。盗みは悪いという評価とどちらが勝つかを、原文は論証せず「勇気」と語るだけである。</summary><category term="文学・物語"/></entry>
 <entry><title>OpenAI Usage Policies: which rules come with a reason, and which stand on their own</title><link href="https://mext-analysis.com/articles/0005-openai-usage-policies/"/><id>https://mext-analysis.com/articles/0005-openai-usage-policies/</id>
 <updated>2026-12-01T00:00:00+09:00</updated><summary>The training restriction states a reason about safeguards but never connects it to the class of models it restricts, and the model-access intermediary rule states no reason at all. A trial calculation shows what the second rule would need to borrow the first one&#x27;s reason.</summary><category term="規約・契約"/></entry>
 <entry><title>受刑者選挙権訴訟の大法廷判決（令和8年11月18日）は何に依存しているか</title><link href="https://mext-analysis.com/articles/0004-jukeisha-senkyoken/"/><id>https://mext-analysis.com/articles/0004-jukeisha-senkyoken/</id>
