@@ -1,5 +1,25 @@
 [
  {
+  "number": 8,
+  "id": "0008-appi-27-third-party",
+  "lang": "ja",
+  "title": "個人情報保護法27条を22の事例にかける：例外を重ねた条文と、改正前後の差",
+  "date": "2026-12-09",
+  "category": "law",
+  "tags": [
+   "個人情報保護法",
+   "第三者提供",
+   "オプトアウト",
+   "外国にある第三者",
+   "法令改正",
+   "シナリオ",
+   "Lean",
+   "デフォルト論理"
+  ],
+  "url": "https://mext-analysis.com/articles/0008-appi-27-third-party/",
+  "source": "https://laws.e-gov.go.jp/law/415AC0000000057"
+ },
+ {
   "number": 7,
   "id": "0007-julius-caesar-forum",
   "lang": "en",

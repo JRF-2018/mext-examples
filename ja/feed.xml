@@ -2,7 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
 <title>mext分析</title><subtitle>公開文書の論証を、Matcha とデフォルト論理で読む</subtitle>
 <link href="https://mext-analysis.com/ja/"/><link rel="self" href="https://mext-analysis.com/ja/feed.xml"/><id>https://mext-analysis.com/ja/</id>
-<updated>2026-12-08T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<updated>2026-12-09T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<entry><title>個人情報保護法27条を22の事例にかける：例外を重ねた条文と、改正前後の差</title><link href="https://mext-analysis.com/articles/0008-appi-27-third-party/"/><id>https://mext-analysis.com/articles/0008-appi-27-third-party/</id>
+<updated>2026-12-09T00:00:00+09:00</updated><summary>第三者提供の制限（第27条）と外国への提供（第28条）を、例外と例外の例外として書き起こし、22の事例の帰結を決定的に計算した。第28条の「同条の規定は、適用しない」が三つの衝突を解いていること、2022年の改正で帰結が変わったのはオプトアウトと学術研究の4事例であることが、形として見える。</summary><category term="法令・判例"/></entry>
 <entry><title>Julius Caesar 3.2: Brutus&#x27;s honour, Antony&#x27;s deeds, and the crowd&#x27;s verdict</title><link href="https://mext-analysis.com/articles/0007-julius-caesar-forum/"/><id>https://mext-analysis.com/articles/0007-julius-caesar-forum/</id>
 <updated>2026-12-08T00:00:00+09:00</updated><summary>Brutus&#x27;s charge of ambition rests on his honour, with no act of Caesar&#x27;s behind it. Antony gives deeds and never states a verdict, so the &quot;not ambitious&quot; is the crowd&#x27;s, and the crowd&#x27;s &quot;traitors&quot; has routes that do not touch it.</summary><category term="文学・物語"/></entry>
 <entry><title>芥川龍之介「羅生門」で、下人は何に頼って老婆の着物を剥いだのか</title><link href="https://mext-analysis.com/articles/0006-rashomon/"/><id>https://mext-analysis.com/articles/0006-rashomon/</id>

@@ -50,8 +50,9 @@
 
   function mextLine(line) {
     if (/^\s*;/.test(line)) return span('c', line);
-    if (/^\s*\[[\w-]+\]/.test(line)) {
-      var s = /^(\s*\[[\w-]+\])(.*)$/.exec(line);
+    // [ai] などの節の見出し。[scenario 名前] のように名前を伴うものも含める（mext 0.9）
+    if (/^\s*\[[\w-]+(?:\s[^\]]*)?\]/.test(line)) {
+      var s = /^(\s*\[[\w-]+(?:\s[^\]]*)?\])(.*)$/.exec(line);
       return span('sec', s[1]) + (s[2] ? mextRest(s[2]) : '');
     }
     if (/^@mext\b/.test(line)) return span('sec', line);

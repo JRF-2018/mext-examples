@@ -1,5 +1,5 @@
 {
- "version": "0.8.1",
+ "version": "0.9.2",
  "files": [
   "mext/__init__.py",
   "mext/__main__.py",
@@ -7,6 +7,7 @@
   "mext/compare.py",
   "mext/core.py",
   "mext/i18n.py",
-  "mext/matcha_check.py"
+  "mext/matcha_check.py",
+  "mext/scenarios.py"
  ]
 }
