@@ -1,0 +1,80 @@
+// Source: usc465.md "26 U.S.C. 465 (2024 Edition, govinfo), with the amendment note for (b)(6)"
+// Matcha analysis: transcribed by AI (Claude Opus 5.5). Matcha-D (as / !> / >> not / :: priority) is an unofficial extension.
+// Norms only: no facts are written in the requirements. Cases are given as [scenario] in usc465.mext (requirement texts as facts).
+// One subject throughout, "the amount": one amount of money, property or borrowing in one activity of one taxpayer.
+// The final conclusion is one proposition, "the taxpayer is considered at risk with respect to the amount", and its negation.
+// TRIAL: usc465.matcha plus one priority line at the end (b6A over b4). The grounds are interpretive (see the comment there and usc465.matcha.md §3).
+
+:: (b)(1)-(2) Amounts considered at risk
+
+// Source: (b)(1)(A) "the amount of money and the adjusted basis of other property contributed by the taxpayer to the activity"
+#contributions^26 U.S.C. 465(b)(1)(A) <= the amount: (
+    "money or other property contributed by the taxpayer to the activity"
+) >> the taxpayer is considered at risk with respect to the amount as contrib
+
+// Source: (b)(1)(B) "amounts borrowed with respect to such activity (as determined under paragraph (2))"; (b)(2)(A) "is personally liable for the repayment of such amounts"
+#borrowed amounts, personal liability^26 U.S.C. 465(b)(1)(B), (b)(2)(A) <= the amount: (
+    "amounts borrowed for use in the activity"
+    "the taxpayer is personally liable for the repayment"
+) >> the taxpayer is considered at risk with respect to the amount as b2A
+
+// Source: (b)(2)(B) "has pledged property, other than property used in such activity, as security for such borrowed amount (to the extent of the net fair market value of the taxpayer's interest in such property)"
+#borrowed amounts, pledge of outside property^26 U.S.C. 465(b)(1)(B), (b)(2)(B) <= the amount: (
+    "amounts borrowed for use in the activity"
+    "the taxpayer has pledged property, other than property used in the activity, as security for the borrowed amount"
+) >> the taxpayer is considered at risk with respect to the amount as b2B
+
+// Source: (b)(2), last sentence "No property shall be taken into account as security if such property is directly or indirectly financed by indebtedness which is secured by property described in paragraph (1)."
+#pledged property financed by the activity^26 U.S.C. 465(b)(2), last sentence <= the amount: (
+    "the pledged property is directly or indirectly financed by indebtedness which is secured by property described in paragraph (1)"
+) >> the pledged property is not taken into account as security as b2last !> $b2B
+
+:: (b)(4) Exception
+
+// Source: (b)(4) "Notwithstanding any other provision of this section, a taxpayer shall not be considered at risk with respect to amounts protected against loss through nonrecourse financing, guarantees, stop loss agreements, or other similar arrangements."
+// "Notwithstanding any other provision of this section" is written as an exception to (b)(1)-(2). It also reaches (b)(6)(A); that half is NOT written here (see the comment before b6A).
+#protected amounts^26 U.S.C. 465(b)(4) <= the amount: (
+    ("the amount is protected against loss through nonrecourse financing" | "the amount is protected against loss through guarantees" | "the amount is protected against loss through stop loss agreements" | "the amount is protected against loss through other similar arrangements")
+) >> not the taxpayer is considered at risk with respect to the amount as b4 !> $contrib & $b2A & $b2B
+
+:: (b)(6) Qualified nonrecourse financing treated as amount at risk ("For purposes of this section—")
+
+// Source: (b)(6)(E) "Activity of holding real property" (the term itself is not defined; ordinary meaning); (b)(6)(E)(i) "The activity of holding real property includes the holding of personal property and the providing of services which are incidental to making real property available as living accommodations."
+#activity of holding real property^26 U.S.C. 465(b)(6)(A), (E)(i) <= the amount: (
+    ("the activity consists of holding real property" | "the activity consists of holding real property together with personal property or services incidental to making real property available as living accommodations")
+) >> the activity is an activity of holding real property as holdingRP
+
+// Source: (b)(6)(E)(ii) "The activity of holding real property shall not include the holding of mineral property."
+#mineral property^26 U.S.C. 465(b)(6)(E)(ii) <= the amount: (
+    "the activity consists of holding mineral property"
+) >> not the activity is an activity of holding real property as mineral !> $holdingRP
+
+// Source: (b)(6)(B) "the term "qualified nonrecourse financing" means any financing— (i) ... (ii) ... (iii) ... (iv) ..."
+#qualified nonrecourse financing^26 U.S.C. 465(b)(6)(B) <= the amount: (
+    // (i) "which is borrowed by the taxpayer with respect to the activity of holding real property"
+    "the financing is borrowed by the taxpayer with respect to the activity"
+    $holdingRP
+    // (ii) "which is borrowed by the taxpayer from a qualified person or represents a loan from any Federal, State, or local government or instrumentality thereof, or is guaranteed by any Federal, State, or local government"; (D)(i) "qualified person" has the meaning given by section 49(a)(1)(D)(iv)
+    ("the financing is borrowed from a qualified person" | "the financing represents a loan from any Federal, State, or local government or instrumentality thereof" | "the financing is guaranteed by any Federal, State, or local government")
+    // (iii) "except to the extent provided in regulations, with respect to which no person is personally liable for repayment"
+    "no person is personally liable for repayment of the financing"
+    // (iv) "which is not convertible debt"
+    "the financing is not convertible debt"
+) >> the financing is qualified nonrecourse financing as qnf
+
+// Source: (b)(6)(A) "Notwithstanding any other provision of this subsection, in the case of an activity of holding real property, a taxpayer shall be considered at risk with respect to the taxpayer's share of any qualified nonrecourse financing which is secured by real property used in such activity."
+// The two "notwithstanding" clauses reach each other: (b)(4) says "any other provision of this section", (b)(6)(A) "any other provision of this subsection", and each is inside the other's range.
+// Writing b4 !> $b6A and b6A !> $b4 together would make each the exception of the other. This file writes neither, and no priority: the text alone does not say which prevails.
+#qualified nonrecourse financing treated as at risk^26 U.S.C. 465(b)(6)(A) <= the amount: (
+    $holdingRP
+    "the amount is the taxpayer's share of the financing"
+    $qnf
+    "the financing is secured by real property used in the activity"
+) >> the taxpayer is considered at risk with respect to the amount as b6A
+
+:: Trial: the priority that closes the conflict (interpretation, not text)
+// Grounds (usc465.matcha.md §3): specific over general ((b)(6)(A) covers only QNF in real-property holding, a subset of nonrecourse financing);
+// later over earlier ((b)(4) from Pub. L. 94-455 (1976); (b)(6) added by Pub. L. 99-514 §503(b) (1986));
+// surplusage (every QNF is nonrecourse by (b)(6)(B)(iii), so if (b)(4) prevailed (b)(6)(A) could never apply);
+// heading of (b)(6) "Qualified nonrecourse financing treated as amount at risk" (weak). Treas. Reg. §1.465-27(a) reads it the same way ("Notwithstanding any provision of section 465(b)").
+:: priority $b6A > $b4

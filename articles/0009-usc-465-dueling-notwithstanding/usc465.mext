@@ -1,0 +1,318 @@
+@mext 1
+theory: usc465.matcha
+options: norms-only
+source: usc465.matcha sha256=84eb7a104cb47a24
+source: usc465.matcha.md sha256=4603b231ae1cc80a
+; MEXT: Matcha EXTension notation. See docs/mext.md of mext (references/mext.md in the skill).
+
+[ai]
+; --- transcription decisions (usc465.matcha.md §3) ---
+same 'b2A／"amounts borrowed for use in the activity"' 'b2B／"amounts borrowed for use in the activity"'  ; transcription decision (usc465.matcha.md §3): (b)(1)(B) and (b)(2) speak of the same borrowed amount in both (A) and (B)
+supplied "qnfnr"  ; usc465.matcha.md §4: that a taxpayer's share of QNF is "protected against loss through nonrecourse financing" within (b)(4) is not stated by the text; it follows from (b)(6)(B)(iii) and ordinary usage
+connective L16 explicit  ; (b)(1)(B) "amounts borrowed … (as determined under paragraph (2))" and (b)(2) "to the extent that he— (A) is personally liable"
+connective L22 explicit  ; same structure with (b)(2)(B)
+connective L37 explicit  ; (b)(4) "nonrecourse financing, guarantees, stop loss agreements, or other similar arrangements"
+connective L44 reading  ; (b)(6)(E)(i) "includes": the incidental personal property and services are an alternative description of the same activity
+connective L53 explicit  ; (b)(6)(B) "any financing— (i) …, (ii) …, (iii) …, and (iv) …"
+connective L58 explicit  ; (b)(6)(B)(ii) "from a qualified person or represents a loan from … or is guaranteed by …"
+connective L68 reading  ; (b)(6)(A): activity, share, QNF and security are read as joint conditions from the sentence structure; no "and" joins them
+fact-kind "the amount" description  ; subject (norms only; case facts are in the scenarios)
+
+[extra]
+default qnfnr: "the financing is qualified nonrecourse financing" & "the amount is the taxpayer's share of the financing" : "the amount is protected against loss through nonrecourse financing" / "the amount is protected against loss through nonrecourse financing"  ; supplied (usc465.matcha.md §3-4): every QNF is financing "with respect to which no person is personally liable for repayment" ((b)(6)(B)(iii)), i.e. nonrecourse financing; (b)(6) itself calls it "nonrecourse financing". Written as a default so that sensitivity can remove it
+
+[claimed]
+; prediction copied from usc465.matcha.md §6 (written before the first solve). Norms only: in the default scenario no claim works
+E1*: "the amount", !"the taxpayer is considered at risk with respect to the amount", !-"the taxpayer is considered at risk with respect to the amount"
+; ===== scenarios (expectations written before running; usc465.matcha.md §6). No priority between b4 and b6A =====
+
+[scenario 01 contribution]   ; (b)(1)(A)
+fact "money or other property contributed by the taxpayer to the activity"
+expect "the taxpayer is considered at risk with respect to the amount"
+
+[scenario 02 recourse loan]   ; (b)(2)(A): personally liable
+fact "amounts borrowed for use in the activity"
+fact "the taxpayer is personally liable for the repayment"
+expect "the taxpayer is considered at risk with respect to the amount"
+
+[scenario 03 pledge of outside property]   ; (b)(2)(B)
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the taxpayer has pledged property, other than property used in the activity, as security for the borrowed amount"
+expect "the taxpayer is considered at risk with respect to the amount"
+
+[scenario 04 pledged property financed through the activity]   ; (b)(2) last sentence: the pledge is not taken into account; nothing else makes it at risk
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the taxpayer has pledged property, other than property used in the activity, as security for the borrowed amount"
+fact "the pledged property is directly or indirectly financed by indebtedness which is secured by property described in paragraph (1)"
+expect !"the taxpayer is considered at risk with respect to the amount"
+expect !-"the taxpayer is considered at risk with respect to the amount"
+
+[scenario 05 nonrecourse loan, equipment leasing]   ; (b)(4): not real property, so (b)(6) cannot apply
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the amount is protected against loss through nonrecourse financing"
+fact -"the activity consists of holding real property"
+expect -"the taxpayer is considered at risk with respect to the amount"
+
+[scenario 06 QNF secured by real property]   ; THE CONTESTED CASE: (b)(4) via qnfnr vs (b)(6)(A)
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact "the financing is borrowed from a qualified person"
+fact "no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+expect ?"the taxpayer is considered at risk with respect to the amount"
+expect "the financing is qualified nonrecourse financing"
+expect "the activity is an activity of holding real property"
+
+[scenario 07 seller financing]   ; not a qualified person: 26 U.S.C. 49(a)(1)(D)(iv)(II) (seller), not a government loan or guarantee -> not QNF -> (b)(4)
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact -"the financing is borrowed from a qualified person"
+fact "no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact -"the financing represents a loan from any Federal, State, or local government or instrumentality thereof"
+fact -"the financing is guaranteed by any Federal, State, or local government"
+fact "the amount is protected against loss through nonrecourse financing"
+expect -"the taxpayer is considered at risk with respect to the amount"
+expect !"the financing is qualified nonrecourse financing"
+
+[scenario 08 convertible debt]   ; (b)(6)(B)(iv) fails -> not QNF -> (b)(4)
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact "the financing is borrowed from a qualified person"
+fact "no person is personally liable for repayment of the financing"
+fact -"the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the amount is protected against loss through nonrecourse financing"
+expect -"the taxpayer is considered at risk with respect to the amount"
+expect !"the financing is qualified nonrecourse financing"
+
+[scenario 09 mineral property]   ; (b)(6)(E)(ii): a mineral interest is real property, but its holding is not an activity of holding real property
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact "the financing is borrowed from a qualified person"
+fact "no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the activity consists of holding mineral property"
+fact "the amount is protected against loss through nonrecourse financing"
+expect -"the taxpayer is considered at risk with respect to the amount"
+expect -"the activity is an activity of holding real property"
+expect !"the financing is qualified nonrecourse financing"
+
+[scenario 10 QNF plus a stop loss agreement]   ; reading: (b)(4) is triggered twice; the priority, if any, decides
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact "the financing is borrowed from a qualified person"
+fact "no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the amount is protected against loss through stop loss agreements"
+expect ?"the taxpayer is considered at risk with respect to the amount"
+
+[scenario 11 nonrecourse real-property loan guaranteed by a private person]   ; the guarantor is personally liable for repayment, so (b)(6)(B)(iii) fails (cf. Treas. Reg. 1.465-27 Example 4) -> not QNF -> (b)(4)
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact "the financing is borrowed from a qualified person"
+fact -"no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the amount is protected against loss through guarantees"
+fact "the amount is protected against loss through nonrecourse financing"
+expect -"the taxpayer is considered at risk with respect to the amount"
+expect !"the financing is qualified nonrecourse financing"
+
+[scenario 12 government-guaranteed loan from a lender that is not a qualified person]   ; (b)(6)(B)(ii) third alternative -> QNF -> contested
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact -"the financing is borrowed from a qualified person"
+fact "no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+fact "the financing is guaranteed by any Federal, State, or local government"
+expect ?"the taxpayer is considered at risk with respect to the amount"
+expect "the financing is qualified nonrecourse financing"
+
+[scenario 13 recourse real-property loan]   ; the taxpayer is personally liable: (b)(2)(A); (B)(iii) fails, so (b)(6) does not apply; (b)(4) not triggered
+fact "the activity consists of holding real property"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact "the financing is borrowed from a qualified person"
+fact -"no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact "the taxpayer is personally liable for the repayment"
+expect "the taxpayer is considered at risk with respect to the amount"
+expect !"the financing is qualified nonrecourse financing"
+
+[scenario 14 furnished residential rental with QNF]   ; (b)(6)(E)(i): incidental personal property and services; same as 06
+fact "the activity consists of holding real property together with personal property or services incidental to making real property available as living accommodations"
+fact "the financing is borrowed by the taxpayer with respect to the activity"
+fact "the financing is borrowed from a qualified person"
+fact "no person is personally liable for repayment of the financing"
+fact "the financing is not convertible debt"
+fact "the amount is the taxpayer's share of the financing"
+fact "the financing is secured by real property used in the activity"
+fact "amounts borrowed for use in the activity"
+fact -"the taxpayer is personally liable for the repayment"
+expect ?"the taxpayer is considered at risk with respect to the amount"
+expect "the activity is an activity of holding real property"
+
+; ===== generated by mext below this line (do not edit) =====
+[atoms]
+k1     claim  "#contributions^26 U.S.C. 465(b)(1)(A) [contrib]"  ; L11
+f1     fact   "the amount"  ; L11,L16,L22,L28,L36,L43,L48,L53,L68
+r1     req    'contrib／"money or other property contributed by the taxpayer to the activity"'  ; L12
+c1     concl  "the taxpayer is considered at risk with respect to the amount〔the amount〕"  ; L13,L19,L25,L38,L73
+k2     claim  "#borrowed amounts, personal liability^26 U.S.C. 465(b)(1)(B), (b)(2)(A) [b2A]"  ; L16
+r2     req    'b2A／"amounts borrowed for use in the activity"'  ; L17,L23
+r3     req    'b2A／"the taxpayer is personally liable for the repayment"'  ; L18
+x1     aux    "（L16 AND/2 #1）"  ; L16
+k3     claim  "#borrowed amounts, pledge of outside property^26 U.S.C. 465(b)(1)(B), (b)(2)(B) [b2B]"  ; L22
+r4     req    'b2B／"the taxpayer has pledged property, other than property used in the activity, as security for the borrowed amount"'  ; L24
+x2     aux    "（L22 AND/2 #1）"  ; L22
+k4     claim  "#pledged property financed by the activity^26 U.S.C. 465(b)(2), last sentence [b2last]"  ; L28
+r5     req    'b2last／"the pledged property is directly or indirectly financed by indebtedness which is secured by property described in paragraph (1)"'  ; L29
+c2     concl  "the pledged property is not taken into account as security〔the amount〕"  ; L30
+k5     claim  "#protected amounts^26 U.S.C. 465(b)(4) [b4]"  ; L36
+r6     req    'b4／"the amount is protected against loss through nonrecourse financing"'  ; L37
+r7     req    'b4／"the amount is protected against loss through guarantees"'  ; L37
+r8     req    'b4／"the amount is protected against loss through stop loss agreements"'  ; L37
+r9     req    'b4／"the amount is protected against loss through other similar arrangements"'  ; L37
+x3     aux    "（L37 OR/4 #1）"  ; L37
+k6     claim  "#activity of holding real property^26 U.S.C. 465(b)(6)(A), (E)(i) [holdingRP]"  ; L43
+r10    req    'holdingRP／"the activity consists of holding real property"'  ; L44
+r11    req    'holdingRP／"the activity consists of holding real property together with personal property or services incidental to making real property available as living accommodations"'  ; L44
+x4     aux    "（L44 OR/2 #1）"  ; L44
+c3     concl  "the activity is an activity of holding real property〔the amount〕"  ; L45,L50
+k7     claim  "#mineral property^26 U.S.C. 465(b)(6)(E)(ii) [mineral]"  ; L48
+r12    req    'mineral／"the activity consists of holding mineral property"'  ; L49
+k8     claim  "#qualified nonrecourse financing^26 U.S.C. 465(b)(6)(B) [qnf]"  ; L53
+r13    req    'qnf／"the financing is borrowed by the taxpayer with respect to the activity"'  ; L55
+r14    req    "qnf／$holdingRP"  ; L56
+r15    req    'qnf／"the financing is borrowed from a qualified person"'  ; L58
+r16    req    'qnf／"the financing represents a loan from any Federal, State, or local government or instrumentality thereof"'  ; L58
+r17    req    'qnf／"the financing is guaranteed by any Federal, State, or local government"'  ; L58
+x5     aux    "（L58 OR/3 #1）"  ; L58
+r18    req    'qnf／"no person is personally liable for repayment of the financing"'  ; L60
+r19    req    'qnf／"the financing is not convertible debt"'  ; L62
+x6     aux    "（L53 AND/5 #1）"  ; L53
+c4     concl  "the financing is qualified nonrecourse financing〔the amount〕"  ; L63
+k9     claim  "#qualified nonrecourse financing treated as at risk^26 U.S.C. 465(b)(6)(A) [b6A]"  ; L68
+r20    req    "b6A／$holdingRP"  ; L69
+r21    req    "b6A／\"the amount is the taxpayer's share of the financing\""  ; L70
+r22    req    "b6A／$qnf"  ; L71
+r23    req    'b6A／"the financing is secured by real property used in the activity"'  ; L72
+x7     aux    "（L68 AND/4 #1）"  ; L68
+ab1    ab     "ab(b2B)"
+ab2    ab     "ab(contrib)"
+ab3    ab     "ab(b2A)"
+ab4    ab     "ab(holdingRP)"
+
+[W]
+f1
+
+[rules]
+r1: -r1 -> -k1  ; L11 claim contrib fails by the negation of its requirement
+r2: r2 & r3 -> x1  ; AND
+r3: -r2 -> -x1  ; AND (negation of a necessary condition)
+r4: -r3 -> -x1  ; AND (negation of a necessary condition)
+r5: -x1 -> -k2  ; L16 claim b2A fails by the negation of its requirement
+r6: r2 & r4 -> x2  ; AND
+r7: -r2 -> -x2  ; AND (negation of a necessary condition)
+r8: -r4 -> -x2  ; AND (negation of a necessary condition)
+r9: -x2 -> -k3  ; L22 claim b2B fails by the negation of its requirement
+r10: -r5 -> -k4  ; L28 claim b2last fails by the negation of its requirement
+r11: r6 -> x3  ; OR
+r12: r7 -> x3  ; OR
+r13: r8 -> x3  ; OR
+r14: r9 -> x3  ; OR
+r15: -r6 & -r7 & -r8 & -r9 -> -x3  ; OR (negation of all alternatives)
+r16: -x3 -> -k5  ; L36 claim b4 fails by the negation of its requirement
+r17: r10 -> x4  ; OR
+r18: r11 -> x4  ; OR
+r19: -r10 & -r11 -> -x4  ; OR (negation of all alternatives)
+r20: -x4 -> -k6  ; L43 claim holdingRP fails by the negation of its requirement
+r21: -r12 -> -k7  ; L48 claim mineral fails by the negation of its requirement
+r22: r15 -> x5  ; OR
+r23: r16 -> x5  ; OR
+r24: r17 -> x5  ; OR
+r25: -r15 & -r16 & -r17 -> -x5  ; OR (negation of all alternatives)
+r26: r13 & r14 & x5 & r18 & r19 -> x6  ; AND
+r27: -r13 -> -x6  ; AND (negation of a necessary condition)
+r28: -r14 -> -x6  ; AND (negation of a necessary condition)
+r29: -x5 -> -x6  ; AND (negation of a necessary condition)
+r30: -r18 -> -x6  ; AND (negation of a necessary condition)
+r31: -r19 -> -x6  ; AND (negation of a necessary condition)
+r32: -x6 -> -k8  ; L53 claim qnf fails by the negation of its requirement
+r33: r20 & r21 & r22 & r23 -> x7  ; AND
+r34: -r20 -> -x7  ; AND (negation of a necessary condition)
+r35: -r21 -> -x7  ; AND (negation of a necessary condition)
+r36: -r22 -> -x7  ; AND (negation of a necessary condition)
+r37: -r23 -> -x7  ; AND (negation of a necessary condition)
+r38: -x7 -> -k9  ; L68 claim b6A fails by the negation of its requirement
+r39: k6 -> r14  ; L56 reference to $holdingRP
+r40: -k6 -> -r14  ; L56 reference to $holdingRP (negation of a necessary condition)
+r41: k6 -> r20  ; L69 reference to $holdingRP
+r42: -k6 -> -r20  ; L69 reference to $holdingRP (negation of a necessary condition)
+r43: k8 -> r22  ; L71 reference to $qnf
+r44: -k8 -> -r22  ; L71 reference to $qnf (negation of a necessary condition)
+
+[defaults]
+contrib: f1, r1 : k1, c1, -ab2 / k1, c1  ; claim L11 claim ^26 U.S.C. 465(b)(1)(A)
+b2A: f1, x1 : k2, c1, -ab3 / k2, c1  ; claim L16 claim ^26 U.S.C. 465(b)(1)(B), (b)(2)(A)
+b2B: f1, x2 : k3, c1, -ab1 / k3, c1  ; claim L22 claim ^26 U.S.C. 465(b)(1)(B), (b)(2)(B)
+b2last: f1, r5 : k4, c2 / k4, c2, ab1  ; claim L28 claim ^26 U.S.C. 465(b)(2), last sentence
+b4: f1, x3 : k5, -c1 / k5, -c1, ab2, ab3, ab1  ; claim L36 claim ^26 U.S.C. 465(b)(4)
+holdingRP: f1, x4 : k6, c3, -ab4 / k6, c3  ; claim L43 claim ^26 U.S.C. 465(b)(6)(A), (E)(i)
+mineral: f1, r12 : k7, -c3 / k7, -c3, ab4  ; claim L48 claim ^26 U.S.C. 465(b)(6)(E)(ii)
+qnf: f1, x6 : k8, c4 / k8, c4  ; claim L53 claim ^26 U.S.C. 465(b)(6)(B)
+b6A: f1, x7 : k9, c1 / k9, c1  ; claim L68 claim ^26 U.S.C. 465(b)(6)(A)
+qnfnr: c4, r21 : r6 / r6  ; extra [extra] supplied (usc465.matcha.md §3-4): every QNF is financing "with respect to which no person is personally liable for repayment" ((b)(6)(B)(iii)), i.e. nonrecourse financing; (b)(6) itself calls it "nonrecourse financing". Written as a default so that sensitivity can remove it
+
+[priority]
+b2last > b2B
+b4 > b2A
+b4 > b2B
+b4 > contrib
+mineral > holdingRP
+
+[extensions]
+; possibly conflicting defaults: none
+E1 preferred:
+  generating: 
+  literals: f1
+
+[marks]
+
+[summary]
+extensions: 1 (preferred: 1)
+skeptical: (no claims or conclusions)
+credulous: (no claims or conclusions)
+; scope of verification: 0 evaluations (unreviewed 0, ok 0, doubtful 0, reject 0; doubtful and unreviewed evaluations do not stop inference). 1 premises supplied by the transcriber ([ai] supplied; not in the source). Of 4 final conclusions, 0 hold and 1 have no opposing proposition (negation) in the theory (these did not defeat any counter-argument; no counter-argument was written).
