@@ -21,6 +21,8 @@ a { color: var(--accent); }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 header.site { border-bottom: 1px solid var(--line); background: var(--panel); }
 header.site .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-top: 12px; padding-bottom: 12px; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+header.site nav a { white-space: nowrap; }
 .brand { font-weight: 700; font-size: 1.3rem; color: var(--fg); text-decoration: none; letter-spacing: .02em; }
 .tagline { color: var(--muted); font-size: .88rem; flex: 1 1 260px; }
 header nav { display: flex; gap: 16px; font-size: .95rem; }
