@@ -7,7 +7,26 @@ var py = null;
 
 function post(id, data) { data.id = id; self.postMessage(data); }
 
+// 単一 HTML 版（tools/standalone.py）では、ファイルも Pyodide も HTML に入っていて、ここに渡される。通信はしない
+var embed = null;
+function useEmbed(e) {
+  embed = e;
+  var types = { wasm: 'application/wasm', json: 'application/json', zip: 'application/zip' };
+  PYODIDE = 'https://embedded.invalid/';
+  self.fetch = async function (u) {
+    var name = String(u && u.url || u).replace(PYODIDE, '');
+    if (!embed.bin[name]) throw new Error('offline: ' + name);
+    return new Response(embed.bin[name], { headers: { 'Content-Type': types[name.split('.').pop()] || 'application/octet-stream' } });
+  };
+}
+
 async function fetchText(url) {
+  if (embed) {
+    var k = decodeURIComponent(url.split('/').pop());
+    var t = /\/mext-py\//.test(url) ? embed.py[url.split('/mext-py/')[1]] : embed.files[k];
+    if (t === undefined) throw new Error('offline: ' + url);
+    return t;
+  }
   var r = await fetch(url);
   if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
   return await r.text();
@@ -15,7 +34,8 @@ async function fetchText(url) {
 
 async function init(msg) {
   post(msg.id, { progress: 'python' });
-  importScripts(PYODIDE + 'pyodide.js');
+  if (msg.embed) useEmbed(msg.embed); // Pyodide のスクリプトは、このワーカーの前につないである
+  else importScripts(PYODIDE + 'pyodide.js');
   py = await loadPyodide({ indexURL: PYODIDE });
   post(msg.id, { progress: 'mext' });
   var man = JSON.parse(await fetchText(msg.pyBase + 'manifest.json'));

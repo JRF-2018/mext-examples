@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>規程・規約の整合性チェック（mext分析の依頼） | mext分析</title>
+<meta name="description" content="規程・規約の例外や優先関係を論理の形に書き起こし、どこで衝突するかを計算してお返しします。1件 16,000円（試行価格）。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mext分析">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="規程・規約の整合性チェック（mext分析の依頼） | mext分析">
+<meta property="og:description" content="規程・規約の例外や優先関係を論理の形に書き起こし、どこで衝突するかを計算してお返しします。1件 16,000円（試行価格）。">
+<meta property="og:url" content="https://mext-analysis.com/ja/service.html">
+<meta property="og:image" content="https://mext-analysis.com/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="規程・規約の整合性チェック（mext分析の依頼） | mext分析">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mext_analysis">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="alternate" type="application/atom+xml" title="mext分析" href="../ja/feed.xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../static/icon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="../static/icon.png">
+</head>
+<body class="list">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../ja/">mext分析</a>
+    <span class="tagline">公開文書の論証を、Matcha とデフォルト論理で読む</span>
+    <nav>
+      <a href="../ja/archive/">アーカイブ</a>
+      <a href="../ja/about.html">mext分析について</a>
+      <a href="../en/" data-setlang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="md"><pre class="md-src"># 規程・規約の整合性チェック（mext分析の依頼）
+
+公開文書でやっている [mext分析](about.html) を、ご指定の文書について有償で行います。例外や優先関係の重なった規程・規約を論理の形に書き起こし、「どの場合にどの規定が働き、どこで衝突するか」を計算してお返しします。
+
+## できあがりの見本
+
+依頼の納品物と同じ形です。[見本のページ（GitHub）](https://github.com/JRF-2018/mext-examples/releases/tag/samples-2026-12-12)から zip をダウンロードして展開し、HTML をブラウザで開くだけで動きます（インストール不要。ファイルを開いても、外部との通信はしません）。
+
+- 個人情報保護法27条・28条を22の事例にかけたもの（日本語）
+- 26 U.S.C. § 465 の二つの &quot;Notwithstanding&quot;（英語）
+
+## お受けできること
+
+- 利用規約・社内規程・ガイドライン・約款のひな形などの、規定どうしの衝突や、働いていない例外の洗い出し
+- 用意した事例ごとの、結論の一覧表
+- 改定の前と後で、結論の変わる事例の比較
+
+## お受けしないこと
+
+- **争いになっている、またはなりそうな案件に関するもの**（訴訟、交渉、個別のトラブルなど）
+- **法的な助言・鑑定、適法かどうかの判断、条文案の作成**
+
+  理由: 弁護士でない者が、報酬を得る目的で、法律事件に関する鑑定などの法律事務を業として行うことは、[弁護士法](https://laws.e-gov.go.jp/law/324AC1000000205)第72条で禁じられています。これに触れるおそれのあるものは、広めにお断りしています。このようなご相談は、弁護士にお願いします。途中で争いのある案件とわかったときも、そこで中止します。
+
+- **個人情報や営業秘密など、外部の AI サービスに送れないものを含む文書**
+
+  理由: 文書を外部の AI サービスに送るため（下の「文書の扱い」）、[個人情報保護法](https://laws.e-gov.go.jp/law/415AC0000000057)の第三者提供・外国への提供の制限（第27条・第28条）や、依頼者がほかの方と結んだ秘密保持の約束に触れるおそれがあります。該当する部分を除くか伏せていただければ、お受けできます。
+
+### 弁護士の方へ
+
+弁護士の方が、ご自身の事件の処理のために、技術的な作業（書き起こしと計算）として依頼される場合は、争いのある案件でもお受けできます。結果の確認と法的な判断は、弁護士の方にお願いします。依頼者の情報は伏せてお送りください。料金は作業に対する定額です。
+
+## 結果の使い方
+
+運営者（JRF）は法律の専門家ではありません。お返しするのは、書き起こした論理の計算の結果です。それをどう使うかは、ご自身や顧問の弁護士などでご判断ください。
+
+## 文書の扱い
+
+書き起こしには Anthropic 社の AI「Claude」を使います。**お預かりした文書は、同社に送信されます。** 計算とできあがったファイルの閲覧は、手元のコンピュータの中だけで行えます。送信してよい文書かどうかを、依頼の前にお確かめください。社名や金額などは伏せていただいてかまいません。
+
+お預かりした文書と分析は公開しません。手元の写しは、納品から30日で削除します。AI サービス側の保存期間は、同社の規定によります。
+
+## 料金
+
+- **1件 16,000円**（試行価格）
+- 範囲: 文書は合わせて A4 で 10 ページ程度まで、事例は 10 個まで。改定前後の比較は、あわせてこの範囲に収まれば同じ料金です
+- 読み違いの直しは、納品から14日以内に1回まで無料
+- 範囲を超えるときは、先にお見積りします
+
+## 流れ
+
+1. contact@mext-analysis.com に、文書の種類・おおよその分量・知りたいことをお書きください。**このメールに文書は添付しないでください。** 窓口の返事は AI が下書きし、JRF が確かめて送ります
+2. お受けできるかどうかと、納期の目安（ふつう2週間）をお返事します
+3. 料金をお振り込みください。こちらの都合でできなかったときや、上の理由で中止したときは、全額お返しします
+4. 文書の受け渡しは、ご指定のファイル共有か、こちらで用意する共有リンクで行います
+5. PDF・HTML と、分析の生のファイルを納品し、領収書をメールでお送りします
+
+ご依頼は、法人・個人事業主の方の、事業のためのものに限ります。
+</pre></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="disclaimer">ここに載せる分析は、AI がツール（mext）を使って作った参考資料であり、法的助言や対象文書の正しさの保証ではありません。Matcha-D は Matcha の非公式の拡張で、Elecode とは関係がありません。</p>
+    <p>文責: <a href="https://github.com/JRF-2018/mext-examples/issues" title="ご意見・誤りの指摘は GitHub の Issues へ">JRF</a> ·
+      <a href="https://github.com/JRF-2018/mext">mext</a> ·
+      <a href="https://github.com/JRF-2018/mext-examples">GitHub</a> ·
+      <a href="https://x.com/mext_analysis">X (@mext_analysis)</a> ·
+      <a href="https://bsky.app/profile/mext-analysis.bsky.social">Bluesky</a> ·
+      <a href="../ja/service.html">分析の依頼</a> · <a href="../ja/feed.html">フィード</a></p>
+  </div>
+</footer>
+<script src="../static/vendor/marked.min.js"></script>
+<script src="../static/highlight.js"></script>
+<script src="../static/app.js"></script>
+</body>
+</html>

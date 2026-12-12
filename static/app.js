@@ -106,6 +106,13 @@
       verNote: ' (this article was made with mext {a}; this runs {v})', files: 'Files: ',
       back: 'Back to the previous output', fwd: 'Forward to the next output', hist: 'Run history' }
   }[RUN_LANG === 'en' ? 'en' : 'ja'];
+  // 単一 HTML 版（tools/standalone.py）: 必要なものは全部 HTML の中にあり、通信しない
+  var EMBED = window.MEXT_EMBED || null;
+  if (EMBED) {
+    RT.intro = RUN_LANG === 'en'
+      ? 'You can run mext commands on these files (.mext, .matcha, …) right here. mext {v} and Python (Pyodide) are contained in this HTML file, so nothing is sent or downloaded. The first run takes a moment to start Python. The ▶ buttons on commands in the text also run them here.'
+      : 'ここに入っているファイル（.mext・.matcha など）に、mext のコマンドを実行できます。mext {v} と Python（Pyodide）はこの HTML ファイルの中に入っていて、通信はしません。はじめて実行するときは、Python の起動に少し時間がかかります。本文の中のコマンドの ▶ でも実行できます。';
+  }
 
   function playButton(cmd) {
     var b = document.createElement('button');
@@ -180,7 +187,8 @@
         (artVer && v && artVer !== v ? RT.verNote.replace('{a}', artVer).replace('{v}', v) : '');
     }
     setIntro(artVer);
-    fetch(stat + 'mext-py/manifest.json').then(function (r) { return r.json(); })
+    if (EMBED) setIntro(JSON.parse(EMBED.py['manifest.json']).version);
+    else fetch(stat + 'mext-py/manifest.json').then(function (r) { return r.json(); })
       .then(function (m) { setIntro(m.version); }).catch(function () {});
     input.value = 'mext summary ' + mainMext;
     presets.forEach(function (p) {
@@ -205,7 +213,10 @@
     }
     function ensure() {
       if (ready) return ready;
-      worker = new Worker(stat + 'mext-worker.js');
+      return (ready = (EMBED ? EMBED.load() : Promise.resolve(null)).then(start));
+    }
+    function start(embed) {
+      worker = new Worker(embed ? embed.worker : stat + 'mext-worker.js');
       worker.onmessage = function (ev) {
         var d = ev.data, p = pending[d.id];
         if (!p) return;
@@ -214,10 +225,9 @@
         if (d.error) p.rej(new Error(d.error)); else p.res(d);
       };
       var base = new URL('./', location.href).href;
-      ready = rpc({ op: 'init', files: files, lang: RUN_LANG, pyBase: new URL(stat + 'mext-py/', location.href).href, base: base },
+      return rpc({ op: 'init', files: files, lang: RUN_LANG, pyBase: new URL(stat + 'mext-py/', location.href).href, base: base, embed: embed && embed.data },
         function (stage) { status.textContent = { python: RT.loadPy, mext: RT.loadMext, files: RT.loadFiles }[stage] || ''; })
         .catch(function (e) { ready = null; worker.terminate(); throw e; });
-      return ready;
     }
 
     var lastOut = '', asMd = true;
@@ -311,6 +321,18 @@
         .then(loadSel).then(function () { editMsg.textContent = RT.reverted; });
     });
   }
+
+  // 単一 HTML 版では、「ファイルを開く」は HTML の中の写しを保存する
+  if (EMBED) document.querySelectorAll('.fname a[download]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var name = a.getAttribute('href'), t = document.createElement('a');
+      t.href = URL.createObjectURL(new Blob([EMBED.files[name]], { type: 'text/plain;charset=utf-8' }));
+      t.download = name;
+      t.click();
+      setTimeout(function () { URL.revokeObjectURL(t.href); }, 10000);
+    });
+  });
 
   // ファイルのタブ
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role=tab]'));
