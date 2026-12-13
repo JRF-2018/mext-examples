@@ -2,7 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
 <title>mext分析</title><subtitle>公開文書の論証を、Matcha とデフォルト論理で読む</subtitle>
 <link href="https://mext-analysis.com/ja/"/><link rel="self" href="https://mext-analysis.com/ja/feed.xml"/><id>https://mext-analysis.com/ja/</id>
-<updated>2026-12-09T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<updated>2026-12-13T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<entry><title>練習 J1: 事実から評価への一段は、支えられているか</title><link href="https://mext-analysis.com/exercises/j1-fact-to-evaluation/"/><id>https://mext-analysis.com/exercises/j1-fact-to-evaluation/</id>
+<updated>2026-12-13T00:00:00+09:00</updated><summary>AI が文章を読んで「事実から評価へ進む一段」ごとに下す判断を、先に自分でやってみる練習。5問、15分ほど。解説の後半で、mext のファイルではそれがどう見えるかを説明する。</summary><category term="練習"/></entry>
 <entry><title>One conflict found by reading in 26 U.S.C. 465: reproduced, then closed by one priority</title><link href="https://mext-analysis.com/articles/0009-usc-465-dueling-notwithstanding/"/><id>https://mext-analysis.com/articles/0009-usc-465-dueling-notwithstanding/</id>
 <updated>2026-12-09T00:00:00+09:00</updated><summary>Lexifina&#x27;s reading found that 26 U.S.C. 465(b)(4) and (b)(6)(A) give opposite rules for qualified nonrecourse financing, with nothing in the text to say which prevails. mext reproduces that conflict mechanically, shows that one priority settles exactly four of fourteen cases, and lays out what that choice rests on.</summary><category term="法令・判例"/></entry>
 <entry><title>個人情報保護法27条を22の事例にかける：例外を重ねた条文と、改正前後の差</title><link href="https://mext-analysis.com/articles/0008-appi-27-third-party/"/><id>https://mext-analysis.com/articles/0008-appi-27-third-party/</id>
