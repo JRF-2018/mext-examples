@@ -11,7 +11,7 @@
 <meta property="og:title" content="練習 J1の解説: 事実から評価への一段は、支えられているか">
 <meta property="og:description" content="AI が文章を読んで「事実から評価へ進む一段」ごとに下す判断を、先に自分でやってみる練習。5問、15分ほど。解説の後半で、mext のファイルではそれがどう見えるかを説明する。">
 <meta property="og:url" content="https://mext-analysis.com/exercises/j1-fact-to-evaluation/answers.html">
-<meta property="og:image" content="https://mext-analysis.com/static/og.png">
+<meta property="og:image" content="https://mext-analysis.com/exercises/j1-fact-to-evaluation/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="練習 J1の解説: 事実から評価への一段は、支えられているか">
@@ -202,7 +202,28 @@ review &quot;@輸血を必要とする事態の…&quot; ok ; …文言は一致
 
 ### 自分で試すには
 
-[No.1 のページ](../../articles/0001-yuketsu-kyohi/)の「mext を動かす」で、`yuketsu.mext` の `ok` を `reject` に書き換えて計算し直せます。書き換えは自分のブラウザの中だけのもので、再読み込みすれば元に戻ります。
+[No.1 のページ](../../articles/0001-yuketsu-kyohi/)の下のほうにある「mext を動かす」で、上の表を自分で確かめられます。見方は二つあります。
+
+**見方 1: 一つの段を認めないと、何が残るか（書き換えて `report`）**
+
+1. 「ファイルを書き換えて試す」を開き、`yuketsu.mext` を選びます。
+2. 問4(2) の段の行を探します。`review &quot;@輸血を必要とする事態の可能性を認識していたことは…にあたる&quot; ok` の行です。その `ok` を `reject` に書き換えて、「保存」を押します。
+3. `mext report yuketsu.mext` を実行します。
+4. 出力の「AI によるあてはめの審査」の節で、その段が「棄却」になっていることを確かめます。書き換えが計算に入ったという印です。
+5. 終わり近くの「懐疑的帰結と信憑的帰結」の節を見ます。「懐疑的」の行に並ぶのが、成り立つ結論です。`reject` にすると、上の表の「成り立つ」の二つだけになります。
+
+よく使う `mext summary` では、これは見えません。`summary` の表に出るのは、ほかの結論の根拠に使われていない「最終的な結論」だけです。途中の「説明する義務」などは出ません。
+
+**見方 2: どの段に何がかかっているか（書き換えずに `sensitivity`）**
+
+1. 書き換えていたら、「元に戻す」で `ok` に戻します。
+2. `mext sensitivity yuketsu.mext` を実行します。
+3. 「候補の前提」の表で、問4(2) の段は **p6** です（「AI の審査」が ok で、内容が「…認識していた…@輸血を必要とする事態の可能性を…」の行）。問5の段は p5 です。
+4. 「結論ごとの依存」の表の「単独で外すと成り立たなくなる」の欄を見ます。説明する義務から上告の棄却までの行には p6 が入っています。手術のことと、決める権利の二つの行には入っていません。
+
+見方 2 は、段を一つずつ外す計算を、全部の段について先にすませた一覧です。見方 1 は、そのうちの一つを自分の手でやってみることにあたります。書き換えたままのファイルで `sensitivity` を実行すると、二つが混ざります。そのときの「結論ごとの依存」の表には、まだ成り立っている二つの結論しか出ません。
+
+書き換えは自分のブラウザの中だけのもので、再読み込みすれば元に戻ります。
 
 ほかの記事でも、まず `doubtful` の行を一つ選び、AI の理由を読む前に自分で判断してみてください。AI の読みがおかしいと思ったら、ぜひ知らせてください。
 
