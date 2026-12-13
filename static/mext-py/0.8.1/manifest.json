@@ -1,0 +1,12 @@
+{
+ "version": "0.8.1",
+ "files": [
+  "mext/__init__.py",
+  "mext/__main__.py",
+  "mext/analysis.py",
+  "mext/compare.py",
+  "mext/core.py",
+  "mext/i18n.py",
+  "mext/matcha_check.py"
+ ]
+}

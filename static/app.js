@@ -96,6 +96,9 @@
       loadPy: 'Python（Pyodide）を読み込んでいます…', loadMext: 'mext を読み込んでいます…', loadFiles: '記事のファイルを読み込んでいます…',
       running: '実行中…', rc: '終了コード', raw: 'そのまま表示', md: 'Markdown として表示', failed: '読み込みに失敗しました: ',
       verNote: '（この記事は mext {a} で作りました。ここで動くのは {v} です）', files: '使えるファイル: ',
+      ver: '動かす版: ', verArt: '記事を作ったときの版 {v}', verLatest: '最新版 {v}',
+      verHelp: '記事のファイルとレポートは、記事を作ったときの版で作られています。最新版に切り替えると、版による出力の違いを確かめられます（書き換えたファイルは元に戻ります）。',
+      verSwitched: 'mext {v} に切り替えました。次の実行から使います。',
       back: '前の出力に戻る', fwd: '次の出力に進む', hist: '実行の履歴' },
     en: { title: 'Run mext', run: 'Run', play: 'Run this line in "Run mext" below',
       intro: 'You can run mext commands on this article\'s files (.mext, .matcha, …) right in your browser. It is the published mext {v} (Python) itself, running in <a href="https://pyodide.org/">Pyodide</a> (Python in the browser). The first run downloads Pyodide (about 11 MB), so it takes a moment. The ▶ buttons on commands in the article also run them here.',
@@ -104,6 +107,9 @@
       loadPy: 'Loading Python (Pyodide)…', loadMext: 'Loading mext…', loadFiles: 'Loading the article\'s files…',
       running: 'Running…', rc: 'exit code', raw: 'Show raw', md: 'Show as Markdown', failed: 'Failed to load: ',
       verNote: ' (this article was made with mext {a}; this runs {v})', files: 'Files: ',
+      ver: 'Version: ', verArt: 'the one this article was made with, {v}', verLatest: 'the latest, {v}',
+      verHelp: 'The files and the report of this article were made with the version it was made with. Switch to the latest to see how the output differs between versions (edited files are reset).',
+      verSwitched: 'Switched to mext {v}. It is used from the next run.',
       back: 'Back to the previous output', fwd: 'Forward to the next output', hist: 'Run history' }
   }[RUN_LANG === 'en' ? 'en' : 'ja'];
   // 単一 HTML 版（tools/standalone.py）: 必要なものは全部 HTML の中にあり、通信しない
@@ -168,6 +174,7 @@
     sec.innerHTML =
       '<h2>' + RT.title + '</h2>' +
       '<p class="run-intro"></p>' +
+      '<p class="run-ver" hidden><label>' + RT.ver + '<select class="run-versel"></select></label> <span class="run-verhelp">' + RT.verHelp + '</span></p>' +
       '<div class="run-presets"></div>' +
       '<form class="run-form"><input type="text" class="run-cmd" spellcheck="false" autocomplete="off" aria-label="command">' +
       '<button type="submit">' + RT.run + '</button></form>' +
@@ -186,10 +193,26 @@
       intro.innerHTML = RT.intro.replace('{v}', v || '') +
         (artVer && v && artVer !== v ? RT.verNote.replace('{a}', artVer).replace('{v}', v) : '');
     }
+    // 動かす版: ふつうは記事を作ったときの版（static/mext-py/<版>/）。最新版にも切り替えられる
+    var useVer = null, verSel = q('.run-versel');
     setIntro(artVer);
     if (EMBED) setIntro(JSON.parse(EMBED.py['manifest.json']).version);
-    else fetch(stat + 'mext-py/manifest.json').then(function (r) { return r.json(); })
-      .then(function (m) { setIntro(m.version); }).catch(function () {});
+    var verReady = EMBED ? Promise.resolve() : fetch(stat + 'mext-py/versions.json').then(function (r) { return r.json(); })
+      .then(function (vs) {
+        useVer = vs.versions.indexOf(artVer) >= 0 ? artVer : vs.latest;
+        setIntro(useVer);
+        if (useVer === vs.latest) return;
+        [[useVer, RT.verArt], [vs.latest, RT.verLatest]].forEach(function (p) {
+          var o = document.createElement('option'); o.value = p[0]; o.textContent = p[1].replace('{v}', p[0]); verSel.appendChild(o);
+        });
+        q('.run-ver').hidden = false;
+        verSel.addEventListener('change', function () {
+          useVer = verSel.value;
+          setIntro(useVer);
+          if (worker) { worker.terminate(); worker = null; ready = null; }
+          status.textContent = RT.verSwitched.replace('{v}', useVer);
+        });
+      }).catch(function () {});
     input.value = 'mext summary ' + mainMext;
     presets.forEach(function (p) {
       var b = document.createElement('button');
@@ -213,7 +236,7 @@
     }
     function ensure() {
       if (ready) return ready;
-      return (ready = (EMBED ? EMBED.load() : Promise.resolve(null)).then(start));
+      return (ready = (EMBED ? EMBED.load() : verReady.then(function () { return null; })).then(start));
     }
     function start(embed) {
       worker = new Worker(embed ? embed.worker : stat + 'mext-worker.js');
@@ -225,7 +248,7 @@
         if (d.error) p.rej(new Error(d.error)); else p.res(d);
       };
       var base = new URL('./', location.href).href;
-      return rpc({ op: 'init', files: files, lang: RUN_LANG, pyBase: new URL(stat + 'mext-py/', location.href).href, base: base, embed: embed && embed.data },
+      return rpc({ op: 'init', files: files, lang: RUN_LANG, pyBase: new URL(stat + 'mext-py/' + (embed || !useVer ? '' : useVer + '/'), location.href).href, base: base, embed: embed && embed.data },
         function (stage) { status.textContent = { python: RT.loadPy, mext: RT.loadMext, files: RT.loadFiles }[stage] || ''; })
         .catch(function (e) { ready = null; worker.terminate(); throw e; });
     }

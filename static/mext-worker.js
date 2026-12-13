@@ -1,6 +1,6 @@
 /* mext をブラウザの中の Python（Pyodide）で動かすワーカー。
    記事のファイルを仮想のファイルシステム（/work）に読み込み、mext のコマンドを実行して出力を返す。
-   動かすのは公開版の mext の写し（static/mext-py/）で、出力は手元で python3 -m mext を実行したときと同じ。 */
+   動かすのは公開版の mext の写し（static/mext-py/<版>/。どの版かは画面が pyBase で渡す）で、出力は手元で python3 -m mext を実行したときと同じ。 */
 'use strict';
 var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
 var py = null;
