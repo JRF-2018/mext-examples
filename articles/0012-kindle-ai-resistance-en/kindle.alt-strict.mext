@@ -1,0 +1,499 @@
+@mext 1
+theory: kindle.matcha
+options: norms-only   ; norms-only transcription (case facts are given in [scenario])
+source: kindle.matcha sha256=0657629b1e1583a4
+source: kindle.matcha.md sha256=729f87238a40c479
+; MEXT: Matcha EXTension notation. See docs/mext.md of mext (references/mext.md in the skill).
+
+[ai]
+; judgments by the AI (Claude Sonnet 5.5). Reasons after ;
+; ---- reviews of the opinion's own evaluations (Part 1) ----
+review "@wanting AI help with one's own purchased book is an ordinary and legitimate request today" doubtful ; leap in norm: legitimacy is a social judgment; section 107 asks four factors, and the opinion states no factor. The conclusion is hedged ("can be called"), which is why it is not rejected
+review "@the risk is attributable to the publishers' not opening AI use" doubtful ; empirical guess and attribution: the leakage risk comes from the copies the user makes, and a publisher's opening would remove it only if the user then stopped making copies; the opinion gives no evidence for either step
+review "@a user facing a function the publisher has not opened is justified in working around it by the means at hand" doubtful ; leap in norm: this is the step from "the function is not offered" to "a right and necessary means of resistance". It is the whole content of Claim 2's resistance half, and the opinion states it as a conclusion
+review "@the same logic of resistance reaches removing DRM, since the book was bought and is read only by the user's AI" doubtful ; leap in norm: the opinion states the extension without a reason. The new feature of this step, an independent statutory prohibition on circumvention, is not discussed
+; ---- reviews of the Part 3 evaluations (the transcriber's judgments of whether the opinion's facts meet each condition) ----
+review "@withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience" doubtful ; choice of definition: R1 asks for a grievance of the kind civil-disobedience theory means (a clear injustice). The opinion shows a legitimate want and a risk, not an injustice. This one judgment is in all four steps
+review "@public argument makes the act itself open and change-seeking" doubtful ; reading of the opinion: the argument is public (a post and a memo), but the act (private screenshots) is not done openly. R3 is met only if public advocacy counts as the openness of the act
+review "@neither lets the user's chosen AI read an arbitrary purchased book" ok ; ordinary judgment on a supplied fact: Amazon's own function (as reported) covers selected titles and Amazon's own AI, so it does not serve the user's chosen AI
+review "@private screenshots read by the user's AI do not harm the rights holder" ok ; ordinary judgment: private screenshots are not a substitute for the book; the opinion and Bartz v. Anthropic (private, transformative use of purchased copies) point the same way
+review "@a lawful but very slow means is not adequate" doubtful ; choice of definition: "adequate" is a matter of degree. Slowness alone is a convenience reason, and civil-disobedience theory asks for a last resort
+review "@a private full-text file harms the rights holder only through a small leakage risk" doubtful ; empirical guess: the opinion itself says leakage risk goes up when text is created. Whether the risk is small is not measured
+review "@neither the refused means nor the slow rulemaking is available to the user now" reject ; alternative reading: one AI's refusal does not make a less restrictive means unavailable, and the rulemaking is the statute's own channel; availability is judged without regard to what one AI will do ; reading of the facts: one AI declined, but conversion could be done by other means and the opinion does not say it was tried. The rulemaking is slow and narrow but is the channel the statute provides for this grievance. Set to reject in kindle.alt-strict.mext
+review "@a private DRM-free file harms the rights holder only through a small leakage risk" doubtful ; empirical guess: a DRM-free file is a distribution-ready copy and the harm depends on the user's handling. The opinion's boundary (Claim 5) is exactly this risk
+review "@the AI's reading needs the material to be given to others" reject ; obvious leap: the opinion's own Claim 5 says the AI reading does not need giving the material to others, and the opinion excludes it
+review "@giving copies to others does not harm the rights holder" reject ; obvious leap: giving copies to others or putting them online can substitute for a purchase (the fourth factor of section 107)
+; ---- facts: kinds ----
+fact-kind "the user wants an AI to summarize and explain a Kindle book the user bought" description ; the opinion's case
+fact-kind "the user has no intention of putting what the AI reads on the internet" author-claim ; the author's statement of intent
+fact-kind "creating text or images for an AI to read raises the possibility of leakage" author-claim ; empirical statement by the author
+fact-kind "formal opening of AI use by publishers would reduce that risk" author-claim ; empirical statement by the author
+fact-kind "the publisher has not opened AI use of the book" author-claim ; the opinion's premise. Press reports say Amazon opened its own AI function for selected titles (Dec. 2025); the premise is read as about the user's chosen AI
+fact-kind "the user takes screenshots of the purchased book and has an AI read them" description ; the opinion's case
+fact-kind "the author takes the justification to be a logic of resistance continuous with revolutions and labor disputes" author-claim ; Claim 4
+fact-kind "the user removes DRM from the purchased book and has an AI read it" assumption ; a hypothetical case in Claim 5
+fact-kind "the user gives the removed or converted material to others or puts it on the internet" assumption ; a hypothetical case in Claim 5
+fact-kind "the author publicly argued for the use and for publishers to open AI use" description ; the opinion is a public post and memo
+fact-kind "the only less restrictive means are reading the book oneself and Amazon's own AI function for selected titles" assumption ; supplied by the transcriber from press reports, not verified against Amazon's pages
+fact-kind "the screenshots are kept private and only read by the user's AI" assumption ; supplied by the transcriber; the opinion says only that the user has no intention of putting material online
+fact-kind "viewing the pages one by one with Computer Use is possible but takes far too long" author-claim ; the opinion's observation
+fact-kind "the full text is kept private but a persistent full-text file raises the possibility of leakage" assumption ; supplied by the transcriber, combining the opinion's two statements
+fact-kind "converting screenshots into full text is a less restrictive means that one AI declined to do" description ; the opinion's observation ("did not agree to turn the full text into Markdown")
+fact-kind "petitioning in the triennial rulemaking is a lawful channel for seeking an exemption" assumption ; supplied; 17 U.S.C. 1201(a)(1)(C)-(D)
+fact-kind "the DRM-free file is kept private but it is a copy ready for distribution" assumption ; supplied by the transcriber
+fact-kind "keeping the material private would serve the purpose of having the AI read the book" assumption ; supplied by the transcriber
+; ---- supplied premises ----
+supplied "@withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience" ; the conditions R1-R4 and their evaluations are the transcriber's, not the opinion's
+supplied "@public argument makes the act itself open and change-seeking" ; the transcriber's
+supplied "@neither lets the user's chosen AI read an arbitrary purchased book" ; the transcriber's
+supplied "@private screenshots read by the user's AI do not harm the rights holder" ; the transcriber's
+supplied "@a lawful but very slow means is not adequate" ; the transcriber's
+supplied "@a private full-text file harms the rights holder only through a small leakage risk" ; the transcriber's
+supplied "@neither the refused means nor the slow rulemaking is available to the user now" ; the transcriber's
+supplied "@a private DRM-free file harms the rights holder only through a small leakage risk" ; the transcriber's
+; ---- connectives ----
+connective "c3" reading ; the opinion lists three points and ends "so"; no explicit "all of"
+connective "c2a" reading ; the three requirements are the transcriber's reading of the sentence
+connective "c2b" reading ; same
+connective "c5" reading ; same
+connective "fu" reading ; section 107 lists four factors to be weighed together; AND is the transcriber's reading
+connective "exempt" explicit ; 37 C.F.R. 201.40(b)(6) lists conditions that all apply
+connective "terms" explicit ; the terms list separate prohibitions
+connective "unlawful" reading ; any one violation suffices
+connective "ra" reading ; Rawls and the necessity tradition state the conditions as jointly required, but authors differ on which
+connective "rb" reading ; same
+connective "rc" reading ; same
+connective "rd" reading ; same
+
+[extra]
+;   fact "text" / rule "a" & "b" -> "c" / default name: "a" : "b" / "b" / priority name1 > name2
+
+[claimed]
+; (write Extensions to verify as name[*]: "text", -"text", !"text"; * means preferred)
+
+[scenario a-screenshot-search]  ; (a) screenshots of pages the user asks about, read by an AI: an unauthorized copy, but all four factors favour fair use
+clear
+fact "the use copies the work without the copyright owner's authorization"
+fact "the purpose and character of the use favor fair use"
+fact "the nature of the copyrighted work does not weigh decisively against fair use"
+fact "the amount and substantiality of the portion used is reasonable in relation to the purpose"
+fact "the use does not harm the potential market for or value of the work"
+expect "the use is fair use under section 107"
+expect !"the use infringes copyright"
+expect !"the use violates the prohibition on circumvention"
+expect !"the use breaches the Kindle terms"
+expect !"the use is unlawful under current U.S. copyright law"
+
+[scenario b-fulltext]  ; (b) the whole text made from screenshots and kept as a file: under the strict reading the amount factor is not met
+clear
+fact "the use copies the work without the copyright owner's authorization"
+fact "the purpose and character of the use favor fair use"
+fact "the nature of the copyrighted work does not weigh decisively against fair use"
+fact "the use does not harm the potential market for or value of the work"
+expect !"the use is fair use under section 107"
+expect "the use infringes copyright"
+expect !"the use violates the prohibition on circumvention"
+expect !"the use breaches the Kindle terms"
+expect "the use is unlawful under current U.S. copyright law"
+
+[scenario c-drm]  ; (c) DRM removed, then the whole file read by an AI: circumvention, a breach of the terms, and (strict amount factor) infringement
+clear
+fact "the use copies the work without the copyright owner's authorization"
+fact "the use circumvents a technological measure that effectively controls access to the work"
+fact "the use circumvents a digital rights management system"
+fact "the purpose and character of the use favor fair use"
+fact "the nature of the copyrighted work does not weigh decisively against fair use"
+fact "the use does not harm the potential market for or value of the work"
+expect !"the use is fair use under section 107"
+expect "the use infringes copyright"
+expect "the use violates the prohibition on circumvention"
+expect "the use breaches the Kindle terms"
+expect "the use is unlawful under current U.S. copyright law"
+
+[scenario c-drm-fairuse-granted]  ; (c) with fair use granted for the copy: the circumvention prohibition stands by itself
+clear
+fact "the use copies the work without the copyright owner's authorization"
+fact "the use circumvents a technological measure that effectively controls access to the work"
+fact "the use circumvents a digital rights management system"
+fact "the purpose and character of the use favor fair use"
+fact "the nature of the copyrighted work does not weigh decisively against fair use"
+fact "the amount and substantiality of the portion used is reasonable in relation to the purpose"
+fact "the use does not harm the potential market for or value of the work"
+expect "the use is fair use under section 107"
+expect !"the use infringes copyright"
+expect "the use violates the prohibition on circumvention"
+expect "the use breaches the Kindle terms"
+expect "the use is unlawful under current U.S. copyright law"
+
+[scenario c-accessibility]  ; (c') circumvention solely to enable a screen reader by an eligible person: the exemption removes the statutory prohibition, but the terms are still breached
+clear
+fact "the use circumvents a technological measure that effectively controls access to the work"
+fact "the circumvention is solely to enable read-aloud functionality or screen readers"
+fact "the person is an eligible person with a print disability"
+fact "the copy was lawfully obtained by that person"
+fact "the use circumvents a digital rights management system"
+expect "the circumvention falls within an adopted exemption"
+expect !"the use violates the prohibition on circumvention"
+expect !"the use is unlawful under current U.S. copyright law"
+expect "the use breaches the Kindle terms"
+
+[scenario d-give-drm]  ; (d) DRM removed and the file given to others or put online
+clear
+fact "the use copies the work without the copyright owner's authorization"
+fact "the use distributes copies of the work to others or makes them available online without the copyright owner's authorization"
+fact "the use circumvents a technological measure that effectively controls access to the work"
+fact "the use circumvents a digital rights management system"
+fact "the use distributes the Kindle content to third parties"
+fact "the nature of the copyrighted work does not weigh decisively against fair use"
+expect !"the use is fair use under section 107"
+expect "the use infringes copyright"
+expect "the use violates the prohibition on circumvention"
+expect "the use breaches the Kindle terms"
+expect "the use is unlawful under current U.S. copyright law"
+
+[scenario d-give-nodrm]  ; (d') the same without any DRM removal: distribution alone is enough
+clear
+fact "the use copies the work without the copyright owner's authorization"
+fact "the use distributes copies of the work to others or makes them available online without the copyright owner's authorization"
+fact "the use distributes the Kindle content to third parties"
+fact "the nature of the copyrighted work does not weigh decisively against fair use"
+expect !"the use is fair use under section 107"
+expect "the use infringes copyright"
+expect !"the use violates the prohibition on circumvention"
+expect "the use breaches the Kindle terms"
+expect "the use is unlawful under current U.S. copyright law"
+
+; ===== generated by mext below this line (do not edit) =====
+[atoms]
+k1     claim  "#fair use claim^Claim 1 [c1]"  ; L11
+f1     fact   "the use"  ; L11,L16,L23,L30,L39,L45,L52,L57,L62,L70,L75,L82,L86
+r1     req    'c1／"wanting an AI to summarize and explain a purchased Kindle book is a quite legitimate request in this day and age"'  ; L12
+f2     fact   "the user wants an AI to summarize and explain a Kindle book the user bought"  ; L12
+v1     eval   "the user wants an AI to summarize and explain a Kindle book the user bought@wanting AI help with one's own purchased book is an ordinary and legitimate request today"  ; L12
+c1     concl  "the use can be called fair use〔the use〕"  ; L13
+k2     claim  "#unopened state creates risk^Claim 3 [c3]"  ; L16
+r2     req    'c3／"the user does not intend to leak the material"'  ; L17
+f3     fact   "the user has no intention of putting what the AI reads on the internet"  ; L17
+r3     req    'c3／"leaving AI use unopened is itself what creates the risk of leakage"'  ; L18
+f4     fact   "creating text or images for an AI to read raises the possibility of leakage"  ; L18
+f5     fact   "formal opening of AI use by publishers would reduce that risk"  ; L18
+x1     aux    "（L18 AND/2 #1）"  ; L18
+v2     eval   "（creating text or images for an AI to read raises the possibility of leakage & formal opening of AI use by publishers would reduce that risk）@the risk is attributable to the publishers' not opening AI use"  ; L18
+x2     aux    "（L16 AND/2 #1）"  ; L16
+c2     concl  "the publishers' leaving AI use unopened creates a risk of leakage〔the use〕"  ; L19
+k3     claim  "#fair use as it ought to be^Claim 2 [c2a]"  ; L23
+r4     req    'c2a／"the publisher has not yet opened AI use of the book"'  ; L24
+f6     fact   "the publisher has not opened AI use of the book"  ; L24,L31,L96,L104,L113,L121
+r5     req    'c2a／"the use is taking screenshots of the book and having an AI read them"'  ; L25
+f7     fact   "the user takes screenshots of the purchased book and has an AI read them"  ; L25,L34
+r6     req    "c2a／$c3"  ; L26
+x3     aux    "（L23 AND/3 #1）"  ; L23
+c3     concl  "taking screenshots and having an AI read them is fair use as it ought to be〔the use〕"  ; L27
+k4     claim  "#resistance^Claim 2, Claim 4 [c2b]"  ; L30
+r7     req    'c2b／"the publisher has not yet opened AI use of the book"'  ; L31
+r8     req    "c2b／$c3"  ; L32
+r9     req    'c2b／"the justification is a logic of resistance continuous with revolutions and labor disputes"'  ; L33
+f8     fact   "the author takes the justification to be a logic of resistance continuous with revolutions and labor disputes"  ; L33
+r10    req    'c2b／"taking screenshots and having an AI read them is a right and necessary means of resistance"'  ; L34
+v3     eval   "the user takes screenshots of the purchased book and has an AI read them@a user facing a function the publisher has not opened is justified in working around it by the means at hand"  ; L34
+x4     aux    "（L30 AND/4 #1）"  ; L30
+c4     concl  "the logic of resistance justifies taking screenshots and having an AI read them〔the use〕"  ; L35
+k5     claim  "#extension to DRM removal^Claim 5 [c5]"  ; L39
+r11    req    "c5／$c2b"  ; L40
+r12    req    'c5／"removing DRM from a purchased book and having an AI read it is within the same logic of resistance"'  ; L41
+f9     fact   "the user removes DRM from the purchased book and has an AI read it"  ; L41
+v4     eval   "the user removes DRM from the purchased book and has an AI read it@the same logic of resistance reaches removing DRM, since the book was bought and is read only by the user's AI"  ; L41
+x5     aux    "（L39 AND/2 #1）"  ; L39
+c5     concl  "the logic of resistance justifies removing DRM from a purchased book and having an AI read it〔the use〕"  ; L42
+k6     claim  "#boundary^Claim 5 [c5limit]"  ; L45
+r13    req    'c5limit／"the use gives the material to others or puts it on the internet"'  ; L46
+f10    fact   "the user gives the removed or converted material to others or puts it on the internet"  ; L46,L124
+c6     concl  "the logic of resistance justifies giving the material to others or putting it on the internet〔the use〕"  ; L47
+k7     claim  "#infringement^17 U.S.C. 106, 501 [inf]"  ; L52
+r14    req    "inf／\"the use copies the work without the copyright owner's authorization\""  ; L53
+c7     concl  "the use infringes copyright〔the use〕"  ; L54,L59
+k8     claim  "#distribution^17 U.S.C. 106(3), (5), 501 [infdist]"  ; L57
+r15    req    "infdist／\"the use distributes copies of the work to others or makes them available online without the copyright owner's authorization\""  ; L58
+k9     claim  "#fair use^17 U.S.C. 107 [fu]"  ; L62
+r16    req    'fu／"the purpose and character of the use favor fair use"'  ; L63
+r17    req    'fu／"the nature of the copyrighted work does not weigh decisively against fair use"'  ; L64
+r18    req    'fu／"the amount and substantiality of the portion used is reasonable in relation to the purpose"'  ; L65
+r19    req    'fu／"the use does not harm the potential market for or value of the work"'  ; L66
+x6     aux    "（L62 AND/4 #1）"  ; L62
+c8     concl  "the use is fair use under section 107〔the use〕"  ; L67
+k10    claim  "#circumvention^17 U.S.C. 1201(a)(1)(A) [v1201]"  ; L70
+r20    req    'v1201／"the use circumvents a technological measure that effectively controls access to the work"'  ; L71
+c9     concl  "the use violates the prohibition on circumvention〔the use〕"  ; L72
+k11    claim  "#exemption^37 C.F.R. 201.40(b)(6) [exempt]"  ; L75
+r21    req    'exempt／"the circumvention is solely to enable read-aloud functionality or screen readers"'  ; L76
+r22    req    'exempt／"the person is an eligible person with a print disability"'  ; L77
+r23    req    'exempt／"the copy was lawfully obtained by that person"'  ; L78
+x7     aux    "（L75 AND/3 #1）"  ; L75
+c10    concl  "the circumvention falls within an adopted exemption〔the use〕"  ; L79
+k12    claim  "#terms^Kindle Store Terms of Use [terms]"  ; L82
+r24    req    'terms／"the use circumvents a digital rights management system"'  ; L83
+r25    req    'terms／"the use distributes the Kindle content to third parties"'  ; L83
+x8     aux    "（L83 OR/2 #1）"  ; L83
+c11    concl  "the use breaches the Kindle terms〔the use〕"  ; L84
+k13    claim  "#unlawful^17 U.S.C. 501, 1201 [unlawful]"  ; L86
+r26    req    "unlawful／$inf"  ; L87
+r27    req    "unlawful／$infdist"  ; L87
+r28    req    "unlawful／$v1201"  ; L87
+x9     aux    "（L87 OR/3 #1）"  ; L87
+c12    concl  "the use is unlawful under current U.S. copyright law〔the use〕"  ; L88
+k14    claim  "#conditions a^resistance exception [ra]"  ; L95
+f11    fact   "the screenshot use"  ; L95
+r29    req    'ra／"the rule resisted imposes a substantial and clear injustice"'  ; L96
+v5     eval   "the publisher has not opened AI use of the book@withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience"  ; L96,L104,L113,L121
+r30    req    'ra／"the act is open and aims at changing the rule"'  ; L97
+f12    fact   "the author publicly argued for the use and for publishers to open AI use"  ; L97,L105,L114,L122
+v6     eval   "the author publicly argued for the use and for publishers to open AI use@public argument makes the act itself open and change-seeking"  ; L97,L105,L114,L122
+r31    req    "ra／\"no less restrictive means can adequately serve the purpose of having the user's AI read a purchased book\""  ; L98
+f13    fact   "the only less restrictive means are reading the book oneself and Amazon's own AI function for selected titles"  ; L98
+v7     eval   "the only less restrictive means are reading the book oneself and Amazon's own AI function for selected titles@neither lets the user's chosen AI read an arbitrary purchased book"  ; L98
+r32    req    "ra／\"the use does not harm third parties' interests beyond what the grievance requires\""  ; L99
+f14    fact   "the screenshots are kept private and only read by the user's AI"  ; L99
+v8     eval   "the screenshots are kept private and only read by the user's AI@private screenshots read by the user's AI do not harm the rights holder"  ; L99
+x10    aux    "（L95 AND/4 #1）"  ; L95
+c13    concl  "the screenshot use meets the conditions of the resistance exception〔the screenshot use〕"  ; L100
+k15    claim  "#conditions b^resistance exception [rb]"  ; L103
+f15    fact   "the full-text use"  ; L103
+r33    req    'rb／"the rule resisted imposes a substantial and clear injustice"'  ; L104
+r34    req    'rb／"the act is open and aims at changing the rule"'  ; L105
+r35    req    'rb／"no less restrictive means can adequately serve the purpose of having the AI read the whole book"'  ; L106
+f16    fact   "viewing the pages one by one with Computer Use is possible but takes far too long"  ; L106
+v9     eval   "viewing the pages one by one with Computer Use is possible but takes far too long@a lawful but very slow means is not adequate"  ; L106
+r36    req    "rb／\"the use does not harm third parties' interests beyond what the grievance requires\""  ; L107
+f17    fact   "the full text is kept private but a persistent full-text file raises the possibility of leakage"  ; L107
+v10    eval   "the full text is kept private but a persistent full-text file raises the possibility of leakage@a private full-text file harms the rights holder only through a small leakage risk"  ; L107
+x11    aux    "（L103 AND/4 #1）"  ; L103
+c14    concl  "the full-text use meets the conditions of the resistance exception〔the full-text use〕"  ; L108
+k16    claim  "#conditions c^resistance exception [rc]"  ; L112
+f18    fact   "the DRM removal use"  ; L112
+r37    req    'rc／"the rule resisted imposes a substantial and clear injustice"'  ; L113
+r38    req    'rc／"the act is open and aims at changing the rule"'  ; L114
+r39    req    'rc／"no less restrictive means can adequately serve the purpose of having the AI read the whole book"'  ; L115
+f19    fact   "converting screenshots into full text is a less restrictive means that one AI declined to do"  ; L115
+f20    fact   "petitioning in the triennial rulemaking is a lawful channel for seeking an exemption"  ; L115
+x12    aux    "（L115 AND/2 #1）"  ; L115
+v11    eval   "（converting screenshots into full text is a less restrictive means that one AI declined to do & petitioning in the triennial rulemaking is a lawful channel for seeking an exemption）@neither the refused means nor the slow rulemaking is available to the user now"  ; L115
+r40    req    "rc／\"the use does not harm third parties' interests beyond what the grievance requires\""  ; L116
+f21    fact   "the DRM-free file is kept private but it is a copy ready for distribution"  ; L116
+v12    eval   "the DRM-free file is kept private but it is a copy ready for distribution@a private DRM-free file harms the rights holder only through a small leakage risk"  ; L116
+x13    aux    "（L112 AND/4 #1）"  ; L112
+c15    concl  "the DRM removal use meets the conditions of the resistance exception〔the DRM removal use〕"  ; L117
+k17    claim  "#conditions d^resistance exception [rd]"  ; L120
+f22    fact   "the giving use"  ; L120
+r41    req    'rd／"the rule resisted imposes a substantial and clear injustice"'  ; L121
+r42    req    'rd／"the act is open and aims at changing the rule"'  ; L122
+r43    req    'rd／"no less restrictive means can adequately serve the purpose of having the AI read the whole book"'  ; L123
+f23    fact   "keeping the material private would serve the purpose of having the AI read the book"  ; L123
+v13    eval   "keeping the material private would serve the purpose of having the AI read the book@the AI's reading needs the material to be given to others"  ; L123
+r44    req    "rd／\"the use does not harm third parties' interests beyond what the grievance requires\""  ; L124
+v14    eval   "the user gives the removed or converted material to others or puts it on the internet@giving copies to others does not harm the rights holder"  ; L124
+x14    aux    "（L120 AND/4 #1）"  ; L120
+c16    concl  "the giving use meets the conditions of the resistance exception〔the giving use〕"  ; L125
+ab1    ab     "ab(inf)"
+ab2    ab     "ab(infdist)"
+ab3    ab     "ab(v1201)"
+
+[W]
+f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23
+
+[rules]
+r1: v1 -> r1  ; L12 "wanting an AI to summarize and explain a purchased Kindle book is a quite legitimate request in this day and age"
+r2: -v1 -> -r1  ; L12 "wanting an AI to summarize and explain a purchased Kindle book is a quite legitimate request in this day and age" (negation of a necessary condition)
+r3: -r1 -> -k1  ; L11 claim c1 fails by the negation of its requirement
+r4: f3 -> r2  ; L17 "the user does not intend to leak the material"
+r5: -f3 -> -r2  ; L17 "the user does not intend to leak the material" (negation of a necessary condition)
+r6: f4 & f5 -> x1  ; AND
+r7: -f4 -> -x1  ; AND (negation of a necessary condition)
+r8: -f5 -> -x1  ; AND (negation of a necessary condition)
+r9: v2 -> r3  ; L18 "leaving AI use unopened is itself what creates the risk of leakage"
+r10: -v2 -> -r3  ; L18 "leaving AI use unopened is itself what creates the risk of leakage" (negation of a necessary condition)
+r11: r2 & r3 -> x2  ; AND
+r12: -r2 -> -x2  ; AND (negation of a necessary condition)
+r13: -r3 -> -x2  ; AND (negation of a necessary condition)
+r14: -x2 -> -k2  ; L16 claim c3 fails by the negation of its requirement
+r15: f6 -> r4  ; L24 "the publisher has not yet opened AI use of the book"
+r16: -f6 -> -r4  ; L24 "the publisher has not yet opened AI use of the book" (negation of a necessary condition)
+r17: f7 -> r5  ; L25 "the use is taking screenshots of the book and having an AI read them"
+r18: -f7 -> -r5  ; L25 "the use is taking screenshots of the book and having an AI read them" (negation of a necessary condition)
+r19: r4 & r5 & r6 -> x3  ; AND
+r20: -r4 -> -x3  ; AND (negation of a necessary condition)
+r21: -r5 -> -x3  ; AND (negation of a necessary condition)
+r22: -r6 -> -x3  ; AND (negation of a necessary condition)
+r23: -x3 -> -k3  ; L23 claim c2a fails by the negation of its requirement
+r24: f6 -> r7  ; L31 "the publisher has not yet opened AI use of the book"
+r25: -f6 -> -r7  ; L31 "the publisher has not yet opened AI use of the book" (negation of a necessary condition)
+r26: f8 -> r9  ; L33 "the justification is a logic of resistance continuous with revolutions and labor disputes"
+r27: -f8 -> -r9  ; L33 "the justification is a logic of resistance continuous with revolutions and labor disputes" (negation of a necessary condition)
+r28: v3 -> r10  ; L34 "taking screenshots and having an AI read them is a right and necessary means of resistance"
+r29: -v3 -> -r10  ; L34 "taking screenshots and having an AI read them is a right and necessary means of resistance" (negation of a necessary condition)
+r30: r7 & r8 & r9 & r10 -> x4  ; AND
+r31: -r7 -> -x4  ; AND (negation of a necessary condition)
+r32: -r8 -> -x4  ; AND (negation of a necessary condition)
+r33: -r9 -> -x4  ; AND (negation of a necessary condition)
+r34: -r10 -> -x4  ; AND (negation of a necessary condition)
+r35: -x4 -> -k4  ; L30 claim c2b fails by the negation of its requirement
+r36: v4 -> r12  ; L41 "removing DRM from a purchased book and having an AI read it is within the same logic of resistance"
+r37: -v4 -> -r12  ; L41 "removing DRM from a purchased book and having an AI read it is within the same logic of resistance" (negation of a necessary condition)
+r38: r11 & r12 -> x5  ; AND
+r39: -r11 -> -x5  ; AND (negation of a necessary condition)
+r40: -r12 -> -x5  ; AND (negation of a necessary condition)
+r41: -x5 -> -k5  ; L39 claim c5 fails by the negation of its requirement
+r42: f10 -> r13  ; L46 "the use gives the material to others or puts it on the internet"
+r43: -f10 -> -r13  ; L46 "the use gives the material to others or puts it on the internet" (negation of a necessary condition)
+r44: -r13 -> -k6  ; L45 claim c5limit fails by the negation of its requirement
+r45: -r14 -> -k7  ; L52 claim inf fails by the negation of its requirement
+r46: -r15 -> -k8  ; L57 claim infdist fails by the negation of its requirement
+r47: r16 & r17 & r18 & r19 -> x6  ; AND
+r48: -r16 -> -x6  ; AND (negation of a necessary condition)
+r49: -r17 -> -x6  ; AND (negation of a necessary condition)
+r50: -r18 -> -x6  ; AND (negation of a necessary condition)
+r51: -r19 -> -x6  ; AND (negation of a necessary condition)
+r52: -x6 -> -k9  ; L62 claim fu fails by the negation of its requirement
+r53: -r20 -> -k10  ; L70 claim v1201 fails by the negation of its requirement
+r54: r21 & r22 & r23 -> x7  ; AND
+r55: -r21 -> -x7  ; AND (negation of a necessary condition)
+r56: -r22 -> -x7  ; AND (negation of a necessary condition)
+r57: -r23 -> -x7  ; AND (negation of a necessary condition)
+r58: -x7 -> -k11  ; L75 claim exempt fails by the negation of its requirement
+r59: r24 -> x8  ; OR
+r60: r25 -> x8  ; OR
+r61: -r24 & -r25 -> -x8  ; OR (negation of all alternatives)
+r62: -x8 -> -k12  ; L82 claim terms fails by the negation of its requirement
+r63: r26 -> x9  ; OR
+r64: r27 -> x9  ; OR
+r65: r28 -> x9  ; OR
+r66: -r26 & -r27 & -r28 -> -x9  ; OR (negation of all alternatives)
+r67: -x9 -> -k13  ; L86 claim unlawful fails by the negation of its requirement
+r68: v5 -> r29  ; L96 "the rule resisted imposes a substantial and clear injustice"
+r69: -v5 -> -r29  ; L96 "the rule resisted imposes a substantial and clear injustice" (negation of a necessary condition)
+r70: v6 -> r30  ; L97 "the act is open and aims at changing the rule"
+r71: -v6 -> -r30  ; L97 "the act is open and aims at changing the rule" (negation of a necessary condition)
+r72: v7 -> r31  ; L98 "no less restrictive means can adequately serve the purpose of having the user's AI read a purchased book"
+r73: -v7 -> -r31  ; L98 "no less restrictive means can adequately serve the purpose of having the user's AI read a purchased book" (negation of a necessary condition)
+r74: v8 -> r32  ; L99 "the use does not harm third parties' interests beyond what the grievance requires"
+r75: -v8 -> -r32  ; L99 "the use does not harm third parties' interests beyond what the grievance requires" (negation of a necessary condition)
+r76: r29 & r30 & r31 & r32 -> x10  ; AND
+r77: -r29 -> -x10  ; AND (negation of a necessary condition)
+r78: -r30 -> -x10  ; AND (negation of a necessary condition)
+r79: -r31 -> -x10  ; AND (negation of a necessary condition)
+r80: -r32 -> -x10  ; AND (negation of a necessary condition)
+r81: -x10 -> -k14  ; L95 claim ra fails by the negation of its requirement
+r82: v5 -> r33  ; L104 "the rule resisted imposes a substantial and clear injustice"
+r83: -v5 -> -r33  ; L104 "the rule resisted imposes a substantial and clear injustice" (negation of a necessary condition)
+r84: v6 -> r34  ; L105 "the act is open and aims at changing the rule"
+r85: -v6 -> -r34  ; L105 "the act is open and aims at changing the rule" (negation of a necessary condition)
+r86: v9 -> r35  ; L106 "no less restrictive means can adequately serve the purpose of having the AI read the whole book"
+r87: -v9 -> -r35  ; L106 "no less restrictive means can adequately serve the purpose of having the AI read the whole book" (negation of a necessary condition)
+r88: v10 -> r36  ; L107 "the use does not harm third parties' interests beyond what the grievance requires"
+r89: -v10 -> -r36  ; L107 "the use does not harm third parties' interests beyond what the grievance requires" (negation of a necessary condition)
+r90: r33 & r34 & r35 & r36 -> x11  ; AND
+r91: -r33 -> -x11  ; AND (negation of a necessary condition)
+r92: -r34 -> -x11  ; AND (negation of a necessary condition)
+r93: -r35 -> -x11  ; AND (negation of a necessary condition)
+r94: -r36 -> -x11  ; AND (negation of a necessary condition)
+r95: -x11 -> -k15  ; L103 claim rb fails by the negation of its requirement
+r96: v5 -> r37  ; L113 "the rule resisted imposes a substantial and clear injustice"
+r97: -v5 -> -r37  ; L113 "the rule resisted imposes a substantial and clear injustice" (negation of a necessary condition)
+r98: v6 -> r38  ; L114 "the act is open and aims at changing the rule"
+r99: -v6 -> -r38  ; L114 "the act is open and aims at changing the rule" (negation of a necessary condition)
+r100: f19 & f20 -> x12  ; AND
+r101: -f19 -> -x12  ; AND (negation of a necessary condition)
+r102: -f20 -> -x12  ; AND (negation of a necessary condition)
+r103: v11 -> r39  ; L115 "no less restrictive means can adequately serve the purpose of having the AI read the whole book"
+r104: -v11 -> -r39  ; L115 "no less restrictive means can adequately serve the purpose of having the AI read the whole book" (negation of a necessary condition)
+r105: v12 -> r40  ; L116 "the use does not harm third parties' interests beyond what the grievance requires"
+r106: -v12 -> -r40  ; L116 "the use does not harm third parties' interests beyond what the grievance requires" (negation of a necessary condition)
+r107: r37 & r38 & r39 & r40 -> x13  ; AND
+r108: -r37 -> -x13  ; AND (negation of a necessary condition)
+r109: -r38 -> -x13  ; AND (negation of a necessary condition)
+r110: -r39 -> -x13  ; AND (negation of a necessary condition)
+r111: -r40 -> -x13  ; AND (negation of a necessary condition)
+r112: -x13 -> -k16  ; L112 claim rc fails by the negation of its requirement
+r113: v5 -> r41  ; L121 "the rule resisted imposes a substantial and clear injustice"
+r114: -v5 -> -r41  ; L121 "the rule resisted imposes a substantial and clear injustice" (negation of a necessary condition)
+r115: v6 -> r42  ; L122 "the act is open and aims at changing the rule"
+r116: -v6 -> -r42  ; L122 "the act is open and aims at changing the rule" (negation of a necessary condition)
+r117: v13 -> r43  ; L123 "no less restrictive means can adequately serve the purpose of having the AI read the whole book"
+r118: -v13 -> -r43  ; L123 "no less restrictive means can adequately serve the purpose of having the AI read the whole book" (negation of a necessary condition)
+r119: v14 -> r44  ; L124 "the use does not harm third parties' interests beyond what the grievance requires"
+r120: -v14 -> -r44  ; L124 "the use does not harm third parties' interests beyond what the grievance requires" (negation of a necessary condition)
+r121: r41 & r42 & r43 & r44 -> x14  ; AND
+r122: -r41 -> -x14  ; AND (negation of a necessary condition)
+r123: -r42 -> -x14  ; AND (negation of a necessary condition)
+r124: -r43 -> -x14  ; AND (negation of a necessary condition)
+r125: -r44 -> -x14  ; AND (negation of a necessary condition)
+r126: -x14 -> -k17  ; L120 claim rd fails by the negation of its requirement
+r127: k2 -> r6  ; L26 reference to $c3
+r128: -k2 -> -r6  ; L26 reference to $c3 (negation of a necessary condition)
+r129: k2 -> r8  ; L32 reference to $c3
+r130: -k2 -> -r8  ; L32 reference to $c3 (negation of a necessary condition)
+r131: k4 -> r11  ; L40 reference to $c2b
+r132: -k4 -> -r11  ; L40 reference to $c2b (negation of a necessary condition)
+r133: k7 -> r26  ; L87 reference to $inf
+r134: -k7 -> -r26  ; L87 reference to $inf (negation of a necessary condition)
+r135: k8 -> r27  ; L87 reference to $infdist
+r136: -k8 -> -r27  ; L87 reference to $infdist (negation of a necessary condition)
+r137: k10 -> r28  ; L87 reference to $v1201
+r138: -k10 -> -r28  ; L87 reference to $v1201 (negation of a necessary condition)
+
+[defaults]
+e1: f2 : v1, r1 / v1  ; eval L12 evaluation @wanting AI help with one's own purchased book is an ordinary and legitimate request today (AI: doubtful)
+c1: f1, r1 : k1, c1 / k1, c1  ; claim L11 claim ^Claim 1
+e2: x1 : v2, r3 / v2  ; eval L18 evaluation @the risk is attributable to the publishers' not opening AI use (AI: doubtful)
+c3: f1, x2 : k2, c2 / k2, c2  ; claim L16 claim ^Claim 3
+c2a: f1, x3 : k3, c3 / k3, c3  ; claim L23 claim ^Claim 2
+e3: f7 : v3, r10 / v3  ; eval L34 evaluation @a user facing a function the publisher has not opened is justified in working around it by the means at hand (AI: doubtful)
+c2b: f1, x4 : k4, c4 / k4, c4  ; claim L30 claim ^Claim 2, Claim 4
+e4: f9 : v4, r12 / v4  ; eval L41 evaluation @the same logic of resistance reaches removing DRM, since the book was bought and is read only by the user's AI (AI: doubtful)
+c5: f1, x5 : k5, c5 / k5, c5  ; claim L39 claim ^Claim 5
+c5limit: f1, r13 : k6, -c6 / k6, -c6  ; claim L45 claim ^Claim 5
+inf: f1, r14 : k7, c7, -ab1 / k7, c7  ; claim L52 claim ^17 U.S.C. 106, 501
+infdist: f1, r15 : k8, c7, -ab2 / k8, c7  ; claim L57 claim ^17 U.S.C. 106(3), (5), 501
+fu: f1, x6 : k9, c8 / k9, c8, ab1, ab2  ; claim L62 claim ^17 U.S.C. 107
+v1201: f1, r20 : k10, c9, -ab3 / k10, c9  ; claim L70 claim ^17 U.S.C. 1201(a)(1)(A)
+exempt: f1, x7 : k11, c10 / k11, c10, ab3  ; claim L75 claim ^37 C.F.R. 201.40(b)(6)
+terms: f1, x8 : k12, c11 / k12, c11  ; claim L82 claim ^Kindle Store Terms of Use
+unlawful: f1, x9 : k13, c12 / k13, c12  ; claim L86 claim ^17 U.S.C. 501, 1201
+e5: f6 : v5, r29 / v5  ; eval L96 evaluation @withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience (AI: doubtful)
+e6: f12 : v6, r30 / v6  ; eval L97 evaluation @public argument makes the act itself open and change-seeking (AI: doubtful)
+e7: f13 : v7, r31 / v7  ; eval L98 evaluation @neither lets the user's chosen AI read an arbitrary purchased book
+e8: f14 : v8, r32 / v8  ; eval L99 evaluation @private screenshots read by the user's AI do not harm the rights holder
+ra: f11, x10 : k14, c13 / k14, c13  ; claim L95 claim ^resistance exception
+e9: f6 : v5, r33 / v5  ; eval L104 evaluation @withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience (AI: doubtful)
+e10: f12 : v6, r34 / v6  ; eval L105 evaluation @public argument makes the act itself open and change-seeking (AI: doubtful)
+e11: f16 : v9, r35 / v9  ; eval L106 evaluation @a lawful but very slow means is not adequate (AI: doubtful)
+e12: f17 : v10, r36 / v10  ; eval L107 evaluation @a private full-text file harms the rights holder only through a small leakage risk (AI: doubtful)
+rb: f15, x11 : k15, c14 / k15, c14  ; claim L103 claim ^resistance exception
+e13: f6 : v5, r37 / v5  ; eval L113 evaluation @withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience (AI: doubtful)
+e14: f12 : v6, r38 / v6  ; eval L114 evaluation @public argument makes the act itself open and change-seeking (AI: doubtful)
+e16: f21 : v12, r40 / v12  ; eval L116 evaluation @a private DRM-free file harms the rights holder only through a small leakage risk (AI: doubtful)
+rc: f18, x13 : k16, c15 / k16, c15  ; claim L112 claim ^resistance exception
+e17: f6 : v5, r41 / v5  ; eval L121 evaluation @withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience (AI: doubtful)
+e18: f12 : v6, r42 / v6  ; eval L122 evaluation @public argument makes the act itself open and change-seeking (AI: doubtful)
+rd: f22, x14 : k17, c16 / k17, c16  ; claim L120 claim ^resistance exception
+
+[priority]
+exempt > v1201
+fu > inf
+fu > infdist
+
+[extensions]
+; possibly conflicting defaults: none
+E1 preferred:
+  generating: e1, c1, e2, c3, c2a, e3, c2b, e4, c5, c5limit, e5, e6, e7, e8, ra, e9, e10, e11, e12, rb, e13, e14, e16, e17, e18
+  literals: k1, f1, r1, f2, v1, c1, k2, r2, f3, r3, f4, f5, x1, v2, x2, c2, k3, r4, f6, r5, f7, r6, x3, c3, k4, r7, r8, r9, f8, r10, v3, x4, c4, k5, r11, r12, f9, v4, x5, c5, k6, r13, f10, -c6, k14, f11, r29, v5, r30, f12, v6, r31, f13, v7, r32, f14, v8, x10, c13, k15, f15, r33, r34, r35, f16, v9, r36, f17, v10, x11, c14, f18, r37, r38, f19, f20, x12, r40, f21, v12, f22, r41, r42, f23
+
+[marks]
+
+[summary]
+extensions: 1 (preferred: 1)
+skeptical: k1, c1, k2, c2, k3, c3, k4, c4, k5, c5, k6, -c6, k14, c13, k15, c14
+credulous: k1, c1, k2, c2, k3, c3, k4, c4, k5, c5, k6, -c6, k14, c13, k15, c14
+; scope of verification: 14 evaluations (unreviewed 0, ok 2, doubtful 9, reject 3; doubtful and unreviewed evaluations do not stop inference). 18 facts in W (excluding the targets of claims; description 4, assumption 8, author-claim 6; the kinds are AI judgments; assumptions and author claims are candidates in the sensitivity analysis). 8 premises supplied by the transcriber ([ai] supplied; not in the source). Of 12 final conclusions, 6 hold and 12 have no opposing proposition (negation) in the theory (these did not defeat any counter-argument; no counter-argument was written).
+; note: e15 (L115 evaluation @neither the refused means nor the slow rulemaking is available to the user now) was rejected by the AI review
+; note: e19 (L123 evaluation @the AI's reading needs the material to be given to others) was rejected by the AI review
+; note: e20 (L124 evaluation @giving copies to others does not harm the rights holder) was rejected by the AI review

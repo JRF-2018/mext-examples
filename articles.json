@@ -1,5 +1,68 @@
 [
  {
+  "number": 12,
+  "id": "0012-kindle-ai-resistance-en",
+  "lang": "en",
+  "title": "Having an AI read a Kindle book you bought: U.S. law, four cases, and the logic of resistance",
+  "date": "2026-12-15",
+  "category": "opinion",
+  "tags": [
+   "Kindle",
+   "DRM",
+   "fair use",
+   "17 U.S.C. 1201",
+   "civil disobedience",
+   "AI",
+   "opinion",
+   "scenarios",
+   "Lean"
+  ],
+  "url": "https://mext-analysis.com/articles/0012-kindle-ai-resistance-en/",
+  "source": "https://x.com/jion_rockford/status/2131329766007459867"
+ },
+ {
+  "number": 11,
+  "id": "0011-kindle-ai-resistance",
+  "lang": "ja",
+  "title": "購入した電子書籍を AI に読ませる「抵抗」を、要件つきの例外として書く：スクリーンショットから DRM 除去まで",
+  "date": "2026-12-15",
+  "category": "opinion",
+  "tags": [
+   "電子書籍",
+   "DRM",
+   "AI",
+   "フェアユース",
+   "著作権法",
+   "技術的保護手段",
+   "抵抗の論理",
+   "シナリオ",
+   "Lean",
+   "デフォルト論理"
+  ],
+  "url": "https://mext-analysis.com/articles/0011-kindle-ai-resistance/",
+  "source": "https://x.com/jion_rockford/status/2131329766007459867"
+ },
+ {
+  "number": 10,
+  "id": "0010-suidaku-kisoku-9",
+  "lang": "ja",
+  "title": "水質汚濁防止法施行規則9条の参照のずれは何を変えるか：電気工作物・廃油処理施設の測定回数",
+  "date": "2026-12-15",
+  "category": "law",
+  "tags": [
+   "水質汚濁防止法",
+   "施行規則",
+   "参照の誤り",
+   "適用除外",
+   "シナリオ",
+   "Lean",
+   "デフォルト論理",
+   "jp-law-lean"
+  ],
+  "url": "https://mext-analysis.com/articles/0010-suidaku-kisoku-9/",
+  "source": "https://laws.e-gov.go.jp/law/346M50000402002"
+ },
+ {
   "number": 9,
   "id": "0009-usc-465-dueling-notwithstanding",
   "lang": "en",

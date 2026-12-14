@@ -1,0 +1,130 @@
+// Alternative reading: kindle.matcha plus Rawls' condition R5 (the actor accepts the legal consequences). The opinion says nothing about it.
+// Source: kindle-opinion.en.md (an AI's English translation of JRF's Japanese opinion of 2026-12-15)
+// Matcha analysis: transcribed by AI (Claude Sonnet 5.5). Matcha-D (as / !> / >> not / :: priority) is an unofficial extension.
+// Scope: Claims 1-5 and "What I observed". The section "The author's position" is a disclaimer and is NOT transcribed.
+// Part 1 = the opinion's own claims. Part 2 = U.S. law (supplied by the transcriber; the opinion does not state it). Part 3 = conditions of a resistance exception (supplied by the transcriber).
+// Part 1 and Part 3 are applied to the opinion's facts. Part 2 is a norm only: its cases are the [scenario] sections of kindle.mext.
+
+:: Part 1: the opinion's claims
+
+// Source: Claim 1 "Wanting an AI to summarize and explain a Kindle book you have bought is, in this day and age, a quite legitimate request. Shouldn't we call it fair use?"
+// The original is a question ("shouldn't we call it fair use?"), so the conclusion is the weak "can be called".
+#fair use claim^Claim 1 <= the use: (
+    "wanting an AI to summarize and explain a purchased Kindle book is a quite legitimate request in this day and age" <= the user wants an AI to summarize and explain a Kindle book the user bought@wanting AI help with one's own purchased book is an ordinary and legitimate request today
+) >> the use can be called fair use as c1
+
+// Source: Claim 3 "The user has no intention of putting what the AI reads on the internet. But if you create text or images in order to have an AI read them, the possibility of leakage goes up. If publishers formally opened AI use, that risk would go down. So leaving it unopened is itself creating risk."
+#unopened state creates risk^Claim 3 <= the use: (
+    "the user does not intend to leak the material" <= the user has no intention of putting what the AI reads on the internet
+    "leaving AI use unopened is itself what creates the risk of leakage" <= (creating text or images for an AI to read raises the possibility of leakage & formal opening of AI use by publishers would reduce that risk)@the risk is attributable to the publishers' not opening AI use
+) >> the publishers' leaving AI use unopened creates a risk of leakage as c3
+
+// Source: Claim 2 "Until publishers open that function to AI, taking screenshots and having an AI read them is the way 'fair use' ought to be, and it is the right means of resistance."
+// "The reason" (Claim 3) is written as a reason for Claim 2, so $c3 is a requirement of both Claim 2 conclusions.
+#fair use as it ought to be^Claim 2 <= the use: (
+    "the publisher has not yet opened AI use of the book" <= the publisher has not opened AI use of the book
+    "the use is taking screenshots of the book and having an AI read them" <= the user takes screenshots of the purchased book and has an AI read them
+    $c3
+) >> taking screenshots and having an AI read them is fair use as it ought to be as c2a
+
+// Source: Claim 2 "the right means of resistance. It is a necessary 'resistance.'"; Claim 4 "a 'logic of resistance' that is continuous with revolutions and labor disputes"
+#resistance^Claim 2, Claim 4 <= the use: (
+    "the publisher has not yet opened AI use of the book" <= the publisher has not opened AI use of the book
+    $c3
+    "the justification is a logic of resistance continuous with revolutions and labor disputes" <= the author takes the justification to be a logic of resistance continuous with revolutions and labor disputes
+    "taking screenshots and having an AI read them is a right and necessary means of resistance" <= the user takes screenshots of the purchased book and has an AI read them@a user facing a function the publisher has not opened is justified in working around it by the means at hand
+) >> the logic of resistance justifies taking screenshots and having an AI read them as c2b
+
+// Source: Claim 5 "the logic of resistance in Claim 2 extends to the case of removing the DRM from a book one has bought and having an AI read it"
+// The opinion gives no separate reason for the extension. The evaluation is the author's step.
+#extension to DRM removal^Claim 5 <= the use: (
+    $c2b
+    "removing DRM from a purchased book and having an AI read it is within the same logic of resistance" <= the user removes DRM from the purchased book and has an AI read it@the same logic of resistance reaches removing DRM, since the book was bought and is read only by the user's AI
+) >> the logic of resistance justifies removing DRM from a purchased book and having an AI read it as c5
+
+// Source: Claim 5 "However, it does not include putting the removed material on the internet (giving it to others)."
+#boundary^Claim 5 <= the use: (
+    "the use gives the material to others or puts it on the internet" <= the user gives the removed or converted material to others or puts it on the internet
+) >> not the logic of resistance justifies giving the material to others or putting it on the internet as c5limit
+
+:: Part 2 (supplied by the transcriber, not in the opinion): current U.S. law, as a norm for the use
+
+// Supplied premise: 17 U.S.C. 106(1), 501. Copying a work without the owner's authorization is prima facie infringement. A screenshot or a text file of a licensed book is a copy not authorized by the license.
+#infringement^17 U.S.C. 106, 501 <= the use: (
+    "the use copies the work without the copyright owner's authorization"
+) >> the use infringes copyright as inf
+
+// Supplied premise: 17 U.S.C. 106(3), 501. Giving copies to others or putting them online is distribution or public display.
+#distribution^17 U.S.C. 106(3), (5), 501 <= the use: (
+    "the use distributes copies of the work to others or makes them available online without the copyright owner's authorization"
+) >> the use infringes copyright as infdist
+
+// Supplied premise: 17 U.S.C. 107. The four factors are weighed together and the statute does not say AND. Writing them as AND is the transcriber's reading (connective: reading).
+#fair use^17 U.S.C. 107 <= the use: (
+    "the purpose and character of the use favor fair use"
+    "the nature of the copyrighted work does not weigh decisively against fair use"
+    "the amount and substantiality of the portion used is reasonable in relation to the purpose"
+    "the use does not harm the potential market for or value of the work"
+) >> the use is fair use under section 107 as fu !> $inf & $infdist
+
+// Supplied premise: 17 U.S.C. 1201(a)(1)(A). The prohibition is separate from infringement. Section 1201(c)(1) saves fair use as a defense to infringement, and the courts treat it as no defense to a circumvention claim (Universal City Studios v. Corley, 273 F.3d 429 (2d Cir. 2001)). The Federal Circuit requires a nexus to infringement (Chamberlain v. Skylink), the Ninth does not (MDY v. Blizzard). The nexus reading is NOT written here.
+#circumvention^17 U.S.C. 1201(a)(1)(A) <= the use: (
+    "the use circumvents a technological measure that effectively controls access to the work"
+) >> the use violates the prohibition on circumvention as v1201
+
+// Supplied premise: 17 U.S.C. 1201(a)(1)(B)-(D), 37 C.F.R. 201.40(b)(6). The exemption for literary works distributed electronically covers circumvention that enables read-aloud or screen readers, for an eligible person with a print disability who lawfully obtained the copy. It does not cover having an AI summarize.
+#exemption^37 C.F.R. 201.40(b)(6) <= the use: (
+    "the circumvention is solely to enable read-aloud functionality or screen readers"
+    "the person is an eligible person with a print disability"
+    "the copy was lawfully obtained by that person"
+) >> the circumvention falls within an adopted exemption as exempt !> $v1201
+
+// Supplied premise: Kindle Store Terms of Use (Kindle Content License, version dated 2026-10-21): "you may not attempt to bypass, modify, defeat, or otherwise circumvent any digital rights management system", and no sale, rental, distribution or assignment of rights to third parties. A contractual limit, separate from copyright.
+#terms^Kindle Store Terms of Use <= the use: (
+    ("the use circumvents a digital rights management system" | "the use distributes the Kindle content to third parties")
+) >> the use breaches the Kindle terms as terms
+
+#unlawful^17 U.S.C. 501, 1201 <= the use: (
+    ($inf | $infdist | $v1201)
+) >> the use is unlawful under current U.S. copyright law as unlawful
+
+:: Part 3 (supplied by the transcriber): conditions of a resistance exception, applied to each step (a) to (d)
+// The conditions are the transcriber's selection from civil-disobedience theory (Rawls, A Theory of Justice, sec. 55-59) and the logic of necessity: R1 a substantial and clear grievance; R2 no less restrictive adequate means; R3 an open act aimed at changing the rule; R4 no harm to third parties beyond what the grievance requires. Rawls' further condition, that the actor accepts the legal consequences, is written here as R5 (this is the Rawlsian alternative; the base reading kindle.matcha leaves it out because strikes and revolutions, which the opinion cites, do not require it).
+// R1 and R3 are the same for all four steps. R2 and R4 differ by step.
+
+// Step (a): screenshots read by an AI
+#conditions a^resistance exception <= the screenshot use: (
+    "the rule resisted imposes a substantial and clear injustice" <= the publisher has not opened AI use of the book@withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience
+    "the act is open and aims at changing the rule" <= the author publicly argued for the use and for publishers to open AI use@public argument makes the act itself open and change-seeking
+    "no less restrictive means can adequately serve the purpose of having the user's AI read a purchased book" <= the only less restrictive means are reading the book oneself and Amazon's own AI function for selected titles@neither lets the user's chosen AI read an arbitrary purchased book
+    "the use does not harm third parties' interests beyond what the grievance requires" <= the screenshots are kept private and only read by the user's AI@private screenshots read by the user's AI do not harm the rights holder
+    "the actor openly accepts the legal consequences of the act"
+) >> the screenshot use meets the conditions of the resistance exception as ra
+
+// Step (b): the whole text made from screenshots
+#conditions b^resistance exception <= the full-text use: (
+    "the rule resisted imposes a substantial and clear injustice" <= the publisher has not opened AI use of the book@withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience
+    "the act is open and aims at changing the rule" <= the author publicly argued for the use and for publishers to open AI use@public argument makes the act itself open and change-seeking
+    "no less restrictive means can adequately serve the purpose of having the AI read the whole book" <= viewing the pages one by one with Computer Use is possible but takes far too long@a lawful but very slow means is not adequate
+    "the use does not harm third parties' interests beyond what the grievance requires" <= the full text is kept private but a persistent full-text file raises the possibility of leakage@a private full-text file harms the rights holder only through a small leakage risk
+    "the actor openly accepts the legal consequences of the act"
+) >> the full-text use meets the conditions of the resistance exception as rb
+
+// Step (c): DRM removed
+// Supplied: the lawful channel for this grievance is 17 U.S.C. 1201(a)(1)(C)-(D) and 37 C.F.R. 201.40: the Librarian of Congress adopts exemptions every three years on petition.
+#conditions c^resistance exception <= the DRM removal use: (
+    "the rule resisted imposes a substantial and clear injustice" <= the publisher has not opened AI use of the book@withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience
+    "the act is open and aims at changing the rule" <= the author publicly argued for the use and for publishers to open AI use@public argument makes the act itself open and change-seeking
+    "no less restrictive means can adequately serve the purpose of having the AI read the whole book" <= (converting screenshots into full text is a less restrictive means that one AI declined to do & petitioning in the triennial rulemaking is a lawful channel for seeking an exemption)@neither the refused means nor the slow rulemaking is available to the user now
+    "the use does not harm third parties' interests beyond what the grievance requires" <= the DRM-free file is kept private but it is a copy ready for distribution@a private DRM-free file harms the rights holder only through a small leakage risk
+    "the actor openly accepts the legal consequences of the act"
+) >> the DRM removal use meets the conditions of the resistance exception as rc
+
+// Step (d): giving the material to others or putting it online
+#conditions d^resistance exception <= the giving use: (
+    "the rule resisted imposes a substantial and clear injustice" <= the publisher has not opened AI use of the book@withholding an AI function from owners of purchased books is a substantial and clear injustice, not a mere inconvenience
+    "the act is open and aims at changing the rule" <= the author publicly argued for the use and for publishers to open AI use@public argument makes the act itself open and change-seeking
+    "no less restrictive means can adequately serve the purpose of having the AI read the whole book" <= keeping the material private would serve the purpose of having the AI read the book@the AI's reading needs the material to be given to others
+    "the use does not harm third parties' interests beyond what the grievance requires" <= the user gives the removed or converted material to others or puts it on the internet@giving copies to others does not harm the rights holder
+    "the actor openly accepts the legal consequences of the act"
+) >> the giving use meets the conditions of the resistance exception as rd
