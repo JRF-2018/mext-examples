@@ -46,6 +46,63 @@
     return scan(line, MATCHA);
   }
 
+  // doubtful・reject と審査された箇所に印を付ける（reviews は X.mext の [ai] の review の [対象, 判定] の並び）。
+  // "@評価" は評価、"? 論点" は論点、"名前／「要件」" はその主張（ラベル as か #名前）の中の要件、素の「要件」はどこでも。
+  function matchaReviews(lines, reviews) {
+    var owner = [], cur = null, start = 0;
+    function close(end) {
+      for (var j = start; j < end; j++) owner[j] = cur;
+    }
+    lines.forEach(function (line, i) {
+      var m = /^#([^\s^<:&|@()「」]+)/.exec(line);
+      if (m) { close(i); cur = [m[1]]; start = i; }
+      var a = /\sas\s+([^\s&|@()!<>]+)\s*$/.exec(line.replace(/\s\/\/.*$/, ''));
+      if (a && cur) cur.push(a[1]);
+    });
+    close(lines.length);
+    var marks = lines.map(function () { return []; });
+    reviews.forEach(function (rv) {
+      var key = rv[0], v = rv[1];
+      function findAll(i, text) {
+        var line = lines[i], k = line.indexOf(text);
+        while (k >= 0) {
+          marks[i].push([k, k + text.length, v]);
+          k = line.indexOf(text, k + text.length);
+        }
+      }
+      lines.forEach(function (line, i) {
+        if (/^\s*(\/\/|::)/.test(line)) return;
+        if (key.charAt(0) === '@') {
+          var at = line.indexOf(key);
+          if (at >= 0 && !/[^\s)&|]/.test(line.charAt(at + key.length) || ' ')) marks[i].push([at, at + key.length, v]);
+        } else if (key.charAt(0) === '?') {
+          var q = /^(\s*\?\s*)(.*)$/.exec(line), t = key.slice(1).trim();
+          if (q && q[2].indexOf(t) === 0) marks[i].push([q[1].length, q[1].length + t.length, v]);
+        } else if (key.indexOf('／') >= 0) {
+          var p = key.indexOf('／'), name = key.slice(0, p).replace(/\s\[[^\]]*\]$/, ''), req = key.slice(p + 1);
+          if (owner[i] && owner[i].indexOf(name) >= 0) findAll(i, req);
+        } else {
+          findAll(i, key.charAt(0) === '「' ? key : '「' + key + '」');
+        }
+      });
+    });
+    return marks;
+  }
+
+  function matchaMarked(line, ms) {
+    if (!ms.length) return matchaLine(line);
+    ms.sort(function (x, y) { return x[0] - y[0]; });
+    var out = '', pos = 0, re = MATCHA;
+    ms.forEach(function (m) {
+      if (m[0] < pos) return;
+      var rej = m[2] === 'reject';
+      out += scan(line.slice(pos, m[0]), re) + '<span class="hl-' + (rej ? 'reject' : 'doubtful') + '" title="' + m[2] + '">' +
+        scan(line.slice(m[0], m[1]), re) + '<sup class="hl-rv">' + (rej ? '✗' : '?') + '</sup></span>';
+      pos = m[1];
+    });
+    return out + scan(line.slice(pos), re);
+  }
+
   var MEXT = /(?<str>"(?:[^"\\]|\\.)*")|(?<val>\b(?:ok|doubtful|reject|yes|no|true|false)\b)|(?<num>\bE\d+\b|\bd\d+\b)|(?<op>[⊢¬∧∨→←=≻>|&@])/g;
 
   function mextLine(line) {
@@ -96,9 +153,14 @@
     return out;
   }
 
-  function highlightLines(kind, src) {
+  function highlightLines(kind, src, opts) {
     var lines = src.replace(/\n$/, '').split('\n');
-    if (kind === 'matcha') return lines.map(matchaLine);
+    if (kind === 'matcha') {
+      var reviews = opts && opts.reviews;
+      if (!reviews || !reviews.length) return lines.map(matchaLine);
+      var marks = matchaReviews(lines, reviews);
+      return lines.map(function (l, i) { return matchaMarked(l, marks[i]); });
+    }
     if (kind === 'mext') return lines.map(mextLine);
     if (kind === 'lean') return lean(lines.join('\n'));
     return lines.map(esc);
@@ -106,6 +168,6 @@
 
   global.MextHighlight = {
     lines: highlightLines,
-    html: function (kind, src) { return highlightLines(kind, src).join('\n'); }
+    html: function (kind, src, opts) { return highlightLines(kind, src, opts).join('\n'); }
   };
 })(window);

@@ -2,7 +2,7 @@
   --bg: #fbfbf8; --fg: #1f2328; --muted: #5f6670; --line: #dfe1e4; --panel: #ffffff;
   --code-bg: #f6f7f9; --accent: #2f6db5; --warn: #9a4a00; --ok: #1f7a43;
   --hl-c: #6a737d; --hl-str: #0b6e4f; --hl-kw: #a6266e; --hl-op: #b35900; --hl-ref: #2f5fb3;
-  --hl-name: #6f42c1; --hl-sec: #24292f; --hl-num: #0a6c8a; --hl-val: #a6266e; --hl-label: #2f5fb3; --hl-cite: #8a6d00;
+  --hl-name: #6f42c1; --hl-sec: #24292f; --hl-num: #0a6c8a; --hl-val: #a6266e; --hl-label: #2f5fb3; --hl-cite: #8a6d00; --hl-doubtful-bg: #fff3c4; --hl-reject-bg: #fde0e0;
   --font: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
   --mono: "SFMono-Regular", "Consolas", "Noto Sans Mono CJK JP", "MS Gothic", monospace;
 }
@@ -11,7 +11,7 @@
     --bg: #16181c; --fg: #e4e6ea; --muted: #a0a6ae; --line: #30343a; --panel: #1d2025;
     --code-bg: #121417; --accent: #79a8e8; --warn: #f0a35a; --ok: #6fcf97;
     --hl-c: #8b949e; --hl-str: #7ee0b5; --hl-kw: #f08bc0; --hl-op: #f0a35a; --hl-ref: #8ab4f8;
-    --hl-name: #c3a6ff; --hl-sec: #ffffff; --hl-num: #6cc7e0; --hl-val: #f08bc0; --hl-label: #8ab4f8; --hl-cite: #e3c55a;
+    --hl-name: #c3a6ff; --hl-sec: #ffffff; --hl-num: #6cc7e0; --hl-val: #f08bc0; --hl-label: #8ab4f8; --hl-cite: #e3c55a; --hl-doubtful-bg: #4a3d12; --hl-reject-bg: #4d1f22;
   }
 }
 * { box-sizing: border-box; }
@@ -98,6 +98,10 @@ pre.lines .ln::before { content: counter(ln); display: inline-block; width: 3.4e
 .hl-cite { color: var(--hl-cite); }
 .hl-sec { color: var(--hl-sec); font-weight: 700; }
 .hl-num, .hl-val { color: var(--hl-num); }
+/* .matcha の中で、.mext の [ai] で doubtful・reject と審査された評価・要件・論点 */
+.hl-doubtful { background: var(--hl-doubtful-bg); border-radius: 3px; }
+.hl-reject { background: var(--hl-reject-bg); border-radius: 3px; }
+.hl-rv { color: var(--hl-c); font-size: .7em; font-weight: 400; margin-left: .1em; opacity: .8; }
 
 /* アーカイブ */
 .archive { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; }

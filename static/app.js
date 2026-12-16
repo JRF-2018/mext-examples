@@ -20,8 +20,8 @@
   var H = window.MextHighlight;
   var CODE_LANGS = { matcha: 'matcha', mext: 'mext', lean: 'lean', lean4: 'lean' };
 
-  function codeBlock(kind, text) {
-    var lines = H ? H.lines(kind, text) : text.split('\n');
+  function codeBlock(kind, text, opts) {
+    var lines = H ? H.lines(kind, text, opts) : text.split('\n');
     var pre = document.createElement('pre');
     pre.className = 'code hl lines';
     pre.setAttribute('data-kind', kind);
@@ -159,7 +159,9 @@
 
   document.querySelectorAll('pre.code[data-kind]').forEach(function (pre) {
     if (pre.classList.contains('hl')) return;
-    pre.replaceWith(codeBlock(pre.getAttribute('data-kind'), pre.textContent));
+    var rv = null;
+    try { rv = JSON.parse(pre.getAttribute('data-reviews') || 'null'); } catch (e) { rv = null; }
+    pre.replaceWith(codeBlock(pre.getAttribute('data-kind'), pre.textContent, { reviews: rv }));
   });
 
   // ---- 「mext を動かす」の欄
