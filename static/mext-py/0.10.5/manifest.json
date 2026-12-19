@@ -1,5 +1,5 @@
 {
- "version": "0.10.2",
+ "version": "0.10.5",
  "files": [
   "mext/__init__.py",
   "mext/__main__.py",

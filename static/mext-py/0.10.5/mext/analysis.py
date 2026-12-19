@@ -216,28 +216,40 @@ def mark_supplied(th, cands):
     th.supplied_unresolved = [t for t in sup if t not in hit]
 
 
-def supplied_hint(th, t):
-    """supplied の文言が候補に当たらない理由の目安（0.10.2）"""
+def supplied_hint(th, t, where='supplied'):
+    """[ai] の supplied（where='supplied'）・concern / distinct（where='concern'）の文言が候補に当たらない理由の目安（0.10.2、0.10.5）"""
+    sup = where == 'supplied'
     st = getattr(th, 'eval_status', {})
-    if st.get(t) == 'reject' or (t.startswith('@') and any(k.endswith(t) and v == 'reject' for k, v in st.items())):
-        return _t('reject した評価（理論から外れているので候補にならない。supplied から外すか、review を見直す）',
-                  'a rejected evaluation (removed from the theory, so not a candidate; drop it from supplied or revisit the review)')
+    if any(v == 'reject' and (k == t or (t.startswith('@') and k.endswith(t))) for k, v in st.items()):
+        if sup:
+            return _t('reject した評価（理論から外れているので候補にならない。supplied から外すか、review を見直す）',
+                      'a rejected evaluation (removed from the theory, so not a candidate; drop it from supplied or revisit the review)')
+        return _t('reject した評価（理論から外れているので、concern / distinct の組に入らない。review を戻せば、また効く）',
+                  'a rejected evaluation (removed from the theory, so it is left out of the concern / distinct set; it counts again if the review is changed back)')
     l = core.lit_from_text(th, t)
     if l is None:
         return _t('理論にない文言', 'text not in the theory')
     k = th.by_id[abs(l)].kind
     if k in ('concl', 'claim'):
-        return _t('結論の文言（supplied は前提用。結論を補ったなら、それを導く主張のラベルか、要件・評価の文言を書く）',
-                  'the text of a conclusion (supplied is for premises; if you supplied the conclusion, write the label of the claim deriving it, or the text of a requirement or evaluation)')
+        if sup:
+            return _t('結論の文言（supplied は前提用。結論を補ったなら、それを導く主張のラベルか、要件・評価の文言を書く）',
+                      'the text of a conclusion (supplied is for premises; if you supplied the conclusion, write the label of the claim deriving it, or the text of a requirement or evaluation)')
+        return _t('結論の文言（concern / distinct は前提用。それを導く主張のラベルか、評価・事実の文言を書く）',
+                  'the text of a conclusion (concern / distinct are for premises; write the label of the claim deriving it, or the text of an evaluation or fact)')
     if k == 'req':
-        return _t('評価のない要件で、ほかの事実か要件から導かれる（補ったのなら、その元の事実か評価を書く）',
-                  'a requirement without evaluation, derived from other facts or requirements (write the underlying fact or evaluation instead)')
+        return _t('評価のない要件で、ほかの事実か要件から導かれる（{w}その元の事実か評価を書く）',
+                  'a requirement without evaluation, derived from other facts or requirements (write the underlying fact or evaluation instead)',
+                  w=('補ったのなら、' if sup else '争うなら、'))
     return _t('前提の候補にならない原子（{k}）', 'an atom that is not a premise candidate ({k})', k=k)
 
 
+def unresolved_text(th, ms, where='supplied'):
+    return join(f'{q(m)}（{supplied_hint(th, m, where)}）' if not _en() else f'{q(m)} ({supplied_hint(th, m, where)})'
+                for m in ms or [])
+
+
 def supplied_unresolved_text(th):
-    return join(f'{q(m)}（{supplied_hint(th, m)}）' if not _en() else f'{q(m)} ({supplied_hint(th, m)})'
-                for m in getattr(th, 'supplied_unresolved', None) or [])
+    return unresolved_text(th, getattr(th, 'supplied_unresolved', None))
 
 
 def drop(th, cands):
@@ -608,7 +620,7 @@ def sensitivity_md(th, res, path, full=False):
         out += [f'- {", ".join(d["ids"])}: {d["note"]}' for d in res['distincts']]
     if res.get('unresolved'):
         out += ['', _t('**[ai] の concern / distinct で、候補に当たらなかった文言**: ', '**Texts in [ai] concern / distinct that match no candidate**: ')
-                + J(Q(m) for m in res['unresolved'])]
+                + unresolved_text(th, res['unresolved'], 'concern')]
     shared_unres = getattr(th, 'supplied_unresolved', None) or []
     if shared_unres:
         out += ['', _t('**[ai] の supplied で、候補に当たらなかった文言**（評価・主張・事実・要件の文言で書く）: ',
@@ -1052,8 +1064,8 @@ def summary_md(th, mf, path):
             notes.append(_t('**書き起こした者が補った要件（{i}）のために成り立たない**。それを満たすとみなすと成り立つ',
                             '**fails only because of a requirement supplied by the transcriber ({i})**; treating it as met makes it hold', i=', '.join(sr)))
         elif st0 != 'holds':
-            notes.append(_t('成り立たない理由（要件の不足、例外による阻却、対立する主張など）は mext explain でたどれる',
-                            'mext explain shows why it does not hold (missing requirements, defeat by an exception, an opposing claim, etc.)'))
+            notes.append(_t('成り立たない理由（要件の不足、例外による阻却、対立する主張など）は mext explain でたどれる（下の「成り立たない理由をたどる」）',
+                            'mext explain shows why it does not hold (missing requirements, defeat by an exception, an opposing claim, etc.; see “Tracing why conclusions do not hold” below)'))
         out.append(f'| {esc(th.lit_text(l))} | {st} | {opp} | {esc(keys)} | {esc(_t("。", ". ").join(notes))} |')
     if len(finals) > 12:
         out.append(_t('\n（ほか {n} 個。mext sensitivity で全部を見る）', '\n({n} more; see mext sensitivity for all)', n=len(finals) - 12))
@@ -1115,20 +1127,29 @@ def summary_md(th, mf, path):
                        + (_t('。**書き起こした者が補った前提である**（別の読みでは、この共通の弱点は現れない可能性がある）',
                              '. **It was supplied by the transcriber** (another reading may not show this shared weakness)') if sup else ''))
     # 導出のたどり方（最終的な結論ごとに、それを含む preferred Extension で explain する）
-    cmds = []
+    cmds, ncmds = [], []
+    scn = getattr(th, 'scenario_sc', None)
+    opt = ''
+    if scn:
+        nm = scn['name']
+        opt = ' --scenario ' + (shlex.quote(nm) if re.search(r'["$`\\!\s]', nm) else nm)
+    prefs = [i for i, (E, p) in enumerate(zip(exts, pref), 1) if p and E != INCONSISTENT]
     for l in shown[:6]:
-        idx = [i for i, (E, p) in enumerate(zip(exts, pref), 1) if p and E != INCONSISTENT and l in E]
+        idx = [i for i in prefs if l in exts[i - 1]]
+        t = th.lit_text(l)
+        t = shlex.quote(t) if re.search(r'["$`\\!]', t) else f'"{t}"'
         if idx:
-            t = th.lit_text(l)
-            t = shlex.quote(t) if re.search(r'["$`\\!]', t) else f'"{t}"'
-            scn = getattr(th, 'scenario_sc', None)
-            opt = ''
-            if scn:
-                nm = scn['name']
-                opt = ' --scenario ' + (shlex.quote(nm) if re.search(r'["$`\\!\s]', nm) else nm)
             cmds.append(f'python3 -m mext explain {os.path.basename(path)}{opt} E{idx[0]} {t}')
+        elif prefs:
+            # どの preferred Extension でも成り立たない最終的な結論は、成り立たない理由をたどる
+            ncmds.append(f'python3 -m mext explain {os.path.basename(path)}{opt} E{prefs[0]} {t}')
     if cmds:
         out += ['', _t('## 導出をたどる', '## Tracing derivations'), '', '```'] + cmds + ['```']
+    if ncmds:
+        out += ['', _t('## 成り立たない理由をたどる', '## Tracing why conclusions do not hold'), '',
+                _t('（要件の不足、例外による阻却、対立する主張、[ai] の reject などの理由の行まで、既定でたどる）',
+                   '(followed by default down to the reason: a missing requirement, defeat by an exception, an opposing claim, an [ai] reject, etc.)'),
+                '', '```'] + ncmds + ['```']
     if res.get('concerns'):
         out += ['', _t('## 争点のまとまり（[ai] の concern）', '## Shared points of contention ([ai] concern)'), '']
         for c in res['concerns']:
@@ -1138,7 +1159,7 @@ def summary_md(th, mf, path):
                           else _t('まとめて崩しても、最終的な結論はどれも成り立ったまま', 'defeating them all leaves every final conclusion standing')))
     if res.get('unresolved'):
         out.append(_t('\n**[ai] の concern / distinct で、候補に当たらなかった文言**: ', '\n**Texts in [ai] concern / distinct that match no candidate**: ')
-                   + join(q(m) for m in res['unresolved']))
+                   + unresolved_text(th, res['unresolved'], 'concern'))
     if getattr(th, 'supplied_unresolved', None):
         out.append(_t('\n**[ai] の supplied で、候補に当たらなかった文言**: ', '\n**Texts in [ai] supplied that match no candidate**: ')
                    + supplied_unresolved_text(th))

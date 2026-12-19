@@ -112,6 +112,12 @@
       verSwitched: 'Switched to mext {v}. It is used from the next run.',
       back: 'Back to the previous output', fwd: 'Forward to the next output', hist: 'Run history' }
   }[RUN_LANG === 'en' ? 'en' : 'ja'];
+  // 練習の解説のページ: 文言を「記事」から「解説」に
+  if (runnerEl && runnerEl.getAttribute('data-kind') === 'exercise') {
+    RT.intro = RT.intro.replace('この記事に載っているファイル', 'この解説で使うファイル').replace('記事の中のコマンド', '解説の中のコマンド')
+      .replace("this article's files", "the files used in these answers").replace('commands in the article', 'commands in the answers');
+    RT.loadFiles = RT.loadFiles.replace('記事のファイル', '解説のファイル').replace("the article's files", 'the files');
+  }
   // 単一 HTML 版（tools/standalone.py）: 必要なものは全部 HTML の中にあり、通信しない
   var EMBED = window.MEXT_EMBED || null;
   if (EMBED) {
@@ -199,7 +205,8 @@
     var useVer = null, verSel = q('.run-versel');
     setIntro(artVer);
     if (EMBED) setIntro(JSON.parse(EMBED.py['manifest.json']).version);
-    var verReady = EMBED ? Promise.resolve() : fetch(stat + 'mext-py/versions.json').then(function (r) { return r.json(); })
+    // 版の一覧は毎回確かめる（版を写し直したあと、古い一覧から、もう置いていない版を探さないように）
+    var verReady = EMBED ? Promise.resolve() : fetch(stat + 'mext-py/versions.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
       .then(function (vs) {
         useVer = vs.versions.indexOf(artVer) >= 0 ? artVer : vs.latest;
         setIntro(useVer);

@@ -2,7 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
 <title>mext分析</title><subtitle>公開文書の論証を、Matcha とデフォルト論理で読む</subtitle>
 <link href="https://mext-analysis.com/ja/"/><link rel="self" href="https://mext-analysis.com/ja/feed.xml"/><id>https://mext-analysis.com/ja/</id>
-<updated>2026-12-15T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<updated>2026-12-20T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<entry><title>練習 J2: 前提を一つ外すと、結論は残るか</title><link href="https://mext-analysis.com/exercises/j2-remove-one-premise/"/><id>https://mext-analysis.com/exercises/j2-remove-one-premise/</id>
+<updated>2026-12-20T00:00:00+09:00</updated><summary>論証を支えている前提を一つずつ外して、結論が残るかどうかを見る練習。5問、20分ほど。一本の鎖、二つの理由、見かけだけの二つの理由を比べ、最後に最高裁判決の「全員一致」の仕組みを見る。解説のページでは、問題を書き起こした mext のファイルを、その場で動かせる。</summary><category term="練習"/></entry>
 <entry><title>Having an AI read a Kindle book you bought: U.S. law, four cases, and the logic of resistance</title><link href="https://mext-analysis.com/articles/0012-kindle-ai-resistance-en/"/><id>https://mext-analysis.com/articles/0012-kindle-ai-resistance-en/</id>
 <updated>2026-12-15T00:00:00+09:00</updated><summary>The site operator argues that having an AI read an e-book you bought is fair use, and that screenshots, even DRM removal, are justified &quot;resistance&quot; until publishers open the function. mext checks the claims against U.S. law in four cases, shows that fair use and the circumvention ban draw two different lines, and writes the resistance logic as an exception with conditions to see where it stops passing.</summary><category term="論説・言論"/></entry>
 <entry><title>購入した電子書籍を AI に読ませる「抵抗」を、要件つきの例外として書く：スクリーンショットから DRM 除去まで</title><link href="https://mext-analysis.com/articles/0011-kindle-ai-resistance/"/><id>https://mext-analysis.com/articles/0011-kindle-ai-resistance/</id>
