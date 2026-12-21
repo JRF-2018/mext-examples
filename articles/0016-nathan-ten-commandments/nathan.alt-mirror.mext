@@ -1,0 +1,590 @@
+@mext 1
+theory: nathan.alt-mirror.matcha
+options: norms-only   ; norms-only transcription (case facts are given in [scenario])
+source: nathan.alt-mirror.matcha sha256=82af3c7e0a38214b
+; MEXT: Matcha EXTension notation. See docs/mext.md of mext (references/mext.md in the skill).
+
+[ai]
+; judgments by the AI (Claude Sonnet 5.5). The reason is written after ; on each line.
+same 'm_final／"after Kennedy the Establishment Clause is read through historical practices and understandings"' 'd_final_coerce／"after Kennedy the Establishment Clause is read through historical practices and understandings"'  ; the same sentence, accepted by both opinions, used in both result claims (memo 3)
+connective "d_stoneown" reading  ; the note lists both grounds together
+connective "m_stone" reading  ; each is a step the majority takes; nothing says any one is enough
+connective "d_stonerule" reading  ; the rule needs direct application and no overruling
+connective "d_stoneown_binds" reading  ; the dissent gives the three together
+connective "m_nofeatures" explicit  ; 'S.B. 10 does none of those things'
+connective "m_nodenom" explicit  ; 'We reject this argument for several reasons', then 'To begin with', 'Second', 'Finally'
+connective "m_nocoerce" reading  ; the three are the majority's steps; no word says all are needed
+connective "d_coerce" reading  ; the three are the dissent's steps; no word says all are needed
+connective "m_final" reading  ; each part is a precondition of the result 'bears none of the hallmarks ... and therefore does not facially violate'
+connective "d_final_stone" reading  ; the dissent argues Stone binds as a controlling precedent, and also on its own grounds; either suffices for Stone to govern
+connective "d_final_coerce" reading  ; the dissent's steps
+connective "d_final_trad" explicit  ; note 22: 'in addition to being problematically coercive ... does not fit within a broader founding-era tradition'
+fact-kind 'm_final／"after Kennedy the Establishment Clause is read through historical practices and understandings"' description  ; a statement both opinions accept (a quotation from Kennedy, or the text of the statute)
+fact-kind 'd_stonerule／"no decision of the Supreme Court has overruled Stone by name"' description  ; a statement both opinions accept (a quotation from Kennedy, or the text of the statute)
+fact-kind 'd_final_coerce／"coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"' description  ; a statement both opinions accept (a quotation from Kennedy, or the text of the statute)
+fact-kind 'm_nofeatures／"S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"' description  ; a statement both opinions accept (a quotation from Kennedy, or the text of the statute)
+fact-kind 'm_nofeatures／"S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"' description  ; a statement both opinions accept (a quotation from Kennedy, or the text of the statute)
+fact-kind 'm_nofeatures／"S.B. 10 compels no one to pay for religious institutions"' description  ; a statement both opinions accept (a quotation from Kennedy, or the text of the statute)
+fact-kind 'd_stoneown_binds／"Kennedy treated Santa Fe and Lee as cases of problematic coercion"' description  ; a statement both opinions accept (a quotation from Kennedy, or the text of the statute)
+fact-kind "As Plaintiffs allege and the record evidence supports, there is no longstanding tradition of permanently displaying the Ten Commandments in public-school classrooms, and public education was virtually nonexistent at the founding" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Galloway asks whether history shows that the specific practice is permitted and could coexist with disestablishment" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy described Lee as a case of problematic coercion" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Rodriguez de Quijas and Mallory tell lower courts to follow a controlling precedent even if it is in tension with some other line of decisions, and not to treat the Supreme Court as having overruled it by implication" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "S.B. 10" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "S.B. 10 and the Kentucky statute in Stone both require permanent displays of the Ten Commandments of at least sixteen by twenty inches in every public elementary and secondary classroom, financed by private donations, and neither requires them to be integrated into the curriculum" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "S.B. 10 puts the Commandments, which command, in every classroom, visible from anywhere in it, every day, to children who must attend school" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Stone cites Schempp and Engel, decided before Lemon, and the dissent reads Schempp's secular-purpose requirement as binding apart from Lemon" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Stone said it was not significant that the verses were merely posted rather than read aloud, and Schempp and Lee found violations although students could be absent or silent" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Stone says that the posted Commandments, if they have any effect at all, will induce schoolchildren to read, meditate upon, perhaps to venerate and obey them, and that it is not significant that they are merely posted" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "Stone v. Graham" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "The Van Orden plurality called the monument a far more passive use of the text than in Stone and cited Stone as an example of the Court's vigilance in schools" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+fact-kind "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche" description  ; what the source or an opinion says about it, not a fact verified outside the opinions
+; reviews of the evaluations: both opinions are held to the same standard (ok only where the step is a plain reading of the text or of a quoted statement; doubtful where it is one reading of a precedent or a rule, or an inference that the other opinion denies)
+review "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action@Stone was Lemon all the way down" doubtful  ; M1 (m): reading of a precedent: Stone's own words tie its holding to the first part of Lemon, but 'nothing else' is stronger than the text, and the dissent points to Stone's sentence about inducing children to venerate and obey the Commandments and to Schempp and Engel
+review "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated@the abandonment reaches Stone as one of Lemon's progeny" doubtful  ; M2 (m): reading of a precedent: Kennedy names Lemon and the endorsement test but not Stone, and the dissent notes that the only direct mention of progeny in Kennedy is about what the school district had relied on; the step from 'Lemon abandoned' to 'Stone abandoned' is the majority's inference
+review "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy@a decision that predates Kennedy cannot keep Stone alive after it" ok  ; M3 (m): a direct answer to the argument that the 2005 cases reaffirmed Stone: both predate Kennedy and neither gave Stone a basis other than Lemon, as the majority describes them; whether Van Orden shows Stone's independence from Lemon is a separate point, which the dissent's own premise covers
+review "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned@Rodriguez de Quijas does not protect a decision that is itself part of the abandoned family" doubtful  ; M4 (m): definition of a rule: the majority distinguishes Rodriguez de Quijas by saying Stone is not merely resting on rejected reasons but is itself in the abandoned family; the dissent reads the same rule as covering exactly this situation; which reading is right depends on the earlier premise that Stone is in the family
+review "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them@a classroom poster is not a call to prayer" ok  ; M5 (m): plain reading of the statute under the majority's own standard of coercion; the dissent does not say the statute requires recitation, it says the standard is wider
+review "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise@Kennedy's coercion is compulsion to attend or to join a formal exercise" doubtful  ; M6 (m): definition of a rule: the quoted words support this reading, but Kennedy also calls Lee, with its subtle and indirect pressure, a case of problematic coercion, so whether coercion is limited to compulsion to attend or join is the choice of one reading
+review "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use@government use of religious language is not itself an establishment" doubtful  ; M7 (m): leap from general to particular: the evidence cited concerns government use of religious text and symbols in general, while the dissent's point is the classroom of compulsory attendance; whether the first shows anything about the second is the question
+review "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did@the argument has no support in Van Orden" doubtful  ; M8 (m): reading of a precedent: that a court did not discuss an argument is weaker than a ruling against it (the majority itself says 'dicta or not'); the claim is only that the argument gets no support from that case
+review "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche@the rule against denominational preference does not reach religious language or symbols" doubtful  ; M9 (m): definition of a rule: the scope of the preference doctrine in a school setting is not decided in the part of the dissent transcribed (note 21 points to another dissent); one reading among those available
+review "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions@a federal court has no competence to decide which version is correct" ok  ; M10 (m): a well-supported principle (courts do not decide questions of doctrine) applied to the parties' own competing scriptural arguments
+review "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains@these cases protect a longstanding practice and do not condemn a practice that has no tradition" doubtful  ; M11 (m): reading of a precedent: the cases are quoted as saying that a practice within the tradition is permitted; whether the converse (no tradition, no permission) follows is exactly what the dissent's note 22 denies
+review "Stone says that the posted Commandments, if they have any effect at all, will induce schoolchildren to read, meditate upon, perhaps to venerate and obey them, and that it is not significant that they are merely posted@Stone rested on a concern about coercion of schoolchildren, as Santa Fe and Lee did" doubtful  ; D1 (d): reading of a precedent: the quoted sentence is in Stone, but Stone's conclusion is stated as a violation of the first part of Lemon, and the sentence can be read as part of its purpose reasoning (the majority's reading), so 'rested on coercion' is a reading, not a quotation
+review "Stone cites Schempp and Engel, decided before Lemon, and the dissent reads Schempp's secular-purpose requirement as binding apart from Lemon@Stone relied on pre-Lemon cases for grounds of its own" doubtful  ; D2 (d): reading of a precedent: the citations exist, but the majority says Stone used Schempp only for its purpose holding and Engel only for state action, so they are not grounds independent of the purpose test; the dissent's reading needs Schempp's purpose rule to stand apart from Lemon
+review "S.B. 10 and the Kentucky statute in Stone both require permanent displays of the Ten Commandments of at least sixteen by twenty inches in every public elementary and secondary classroom, financed by private donations, and neither requires them to be integrated into the curriculum@the two statutes are substantively identical, so Stone is on all fours with this case" ok  ; D3 (d): a comparison of statutory texts that the majority does not dispute (it calls Stone's statute 'similar'); the one difference noted, a purpose notation, is said by the dissent not to have mattered in Stone
+review "Rodriguez de Quijas and Mallory tell lower courts to follow a controlling precedent even if it is in tension with some other line of decisions, and not to treat the Supreme Court as having overruled it by implication@that rule applies although Kennedy abandoned the test Stone applied" doubtful  ; D4 (d): definition of a rule: the majority states the same principle as one it honors scrupulously and denies that it applies to a decision that is itself part of the abandoned family; so the rule is agreed, and whether it covers Stone is the contested step
+review "The Van Orden plurality called the monument a far more passive use of the text than in Stone and cited Stone as an example of the Court's vigilance in schools@Van Orden shows the Court treats Stone as viable apart from Lemon" doubtful  ; D5 (d): reading of a precedent: the plurality and the controlling opinion distinguished Stone on the ground of the school setting, which is consistent with treating it as good law, but a plurality opinion that declined to apply Lemon is not a holding about Stone; and it predates Kennedy
+review "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy described Lee as a case of problematic coercion@Kennedy's coercion includes subtle pressure on school children" doubtful  ; D6 (d): definition of a rule: the quoted words support this reading, but Lee concerned prayer, a formal religious exercise, so whether the same pressure test reaches a silent display is the choice of one reading
+review "S.B. 10 puts the Commandments, which command, in every classroom, visible from anywhere in it, every day, to children who must attend school@children will feel subtle coercive pressure to venerate or obey them" doubtful  ; D7 (d): empirical inference: the opinion relies on Stone's and Lee's general statements about impressionable children and mandatory attendance, not on a finding about these classrooms; the majority says a poster is not a summons to prayer
+review "Stone said it was not significant that the verses were merely posted rather than read aloud, and Schempp and Lee found violations although students could be absent or silent@looking away is no cure" ok  ; D8 (d): follows directly from the quoted statement in Stone, taken as the dissent takes it (as good law); if Stone does not bind, the premise needs Lee and Schempp instead, which the quoted words also support
+review "Galloway asks whether history shows that the specific practice is permitted and could coexist with disestablishment@where history does not show that, the practice may be held unconstitutional" doubtful  ; D9 (d): reading of a precedent: the majority reads the same cases as protecting what is traditional without condemning what is not; the dissent states its reading in a footnote and does not argue it
+review "As Plaintiffs allege and the record evidence supports, there is no longstanding tradition of permanently displaying the Ten Commandments in public-school classrooms, and public education was virtually nonexistent at the founding@no tradition exists" doubtful  ; D10 (d): uncertainty of fact: the record evidence includes expert testimony on a historical question, which the majority says courts must decide for themselves, and the absence of a tradition shown by the plaintiffs is not the same as the absence of a tradition
+; answers to the issues: does the reason, rule and application given answer the question as the opinion asked it? (ok means the answer is on point, not that it is right: whether it is right is carried by the evaluations above)
+review "? Does a Supreme Court decision keep binding lower courts after the Supreme Court has abandoned the test it applied?" ok  ; the majority answers the question it asks directly, by placing Stone inside the abandoned family; whether Stone is inside is the evaluation reviewed above
+review "? May a court of appeals treat a Supreme Court decision as overruled when the Supreme Court has not overruled it?" ok  ; the dissent answers the question it asks directly, with the Supreme Court's own statements of the rule; whether the rule covers Stone is the evaluation reviewed above
+review "? What kind of coercion does the Establishment Clause forbid after Kennedy?" ok  ; the majority answers by quoting Kennedy; the answer is on point, and whether it is complete is the evaluation reviewed above
+review "? What kind of coercion does the Establishment Clause forbid in public schools?" ok  ; the dissent answers by quoting Lee and Kennedy on schools; on point, and whether it extends to a silent display is the evaluation reviewed above
+review "? Does the lack of a founding-era tradition of a practice make a law unconstitutional?" ok  ; the majority answers by reading the legislative prayer cases; on point, and the reading is the evaluation reviewed above
+review "? Does the lack of a founding-era tradition of a practice count against it?" ok  ; the dissent answers in a footnote by quoting Galloway; on point though brief, and the reading is the evaluation reviewed above
+
+[extra]
+;   nothing added
+
+[claimed]
+; prediction of the body theory (memo section 6, written before the first solve): norms only, so nothing is established without a scenario
+E1*: !"S.B. 10 violates the Establishment Clause", !-"S.B. 10 violates the Establishment Clause"  ; norms-only: no scenario, no conclusion
+
+[scenario both]  ; all premises of both opinions, no priority between them
+fact "after Kennedy the Establishment Clause is read through historical practices and understandings"
+fact "no decision of the Supreme Court has overruled Stone by name"
+fact "coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"
+fact "S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"
+fact "S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"
+fact "S.B. 10 compels no one to pay for religious institutions"
+fact "Kennedy treated Santa Fe and Lee as cases of problematic coercion"
+fact "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action@Stone was Lemon all the way down" -> "Stone's reasoning is Lemon's secular-purpose test and nothing else"  ; M1
+fact "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated@the abandonment reaches Stone as one of Lemon's progeny" -> "Kennedy's abandonment of Lemon reaches Stone as part of Lemon's progeny"  ; M2
+fact "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy@a decision that predates Kennedy cannot keep Stone alive after it" -> "McCreary and Van Orden did not keep Stone alive"  ; M3
+fact "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned@Rodriguez de Quijas does not protect a decision that is itself part of the abandoned family" -> "a decision that is itself part of the abandoned Lemon family no longer binds lower courts, even though the Supreme Court has not named it"  ; M4
+fact "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them@a classroom poster is not a call to prayer" -> "S.B. 10 compels no student to take part in a religious exercise"  ; M5
+fact "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise@Kennedy's coercion is compulsion to attend or to join a formal exercise" -> "the coercion that marks an establishment is government compulsion to attend church or to engage in a formal religious exercise"  ; M6
+fact "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use@government use of religious language is not itself an establishment" -> "government display of religious text is not itself an establishment of religion"  ; M7
+fact "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did@the argument has no support in Van Orden" -> "the Protestant-version argument made no headway in Van Orden"  ; M8
+fact "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche@the rule against denominational preference does not reach religious language or symbols" -> "the rule against denominational preference does not reach government use of religious language or symbols"  ; M9
+fact "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions@a federal court has no competence to decide which version is correct" -> "deciding which version of the Commandments is correct would require a federal court to decide a religious question"  ; M10
+fact "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains@these cases protect a longstanding practice and do not condemn a practice that has no tradition" -> "a practice is not unconstitutional merely because history shows no tradition of it"  ; M11
+fact "Stone says that the posted Commandments, if they have any effect at all, will induce schoolchildren to read, meditate upon, perhaps to venerate and obey them, and that it is not significant that they are merely posted@Stone rested on a concern about coercion of schoolchildren, as Santa Fe and Lee did" -> "Stone also rested on a concern about coercion of schoolchildren"  ; D1
+fact "Stone cites Schempp and Engel, decided before Lemon, and the dissent reads Schempp's secular-purpose requirement as binding apart from Lemon@Stone relied on pre-Lemon cases for grounds of its own" -> "Stone also relied on Schempp and Engel, which pre-date Lemon"  ; D2
+fact "S.B. 10 and the Kentucky statute in Stone both require permanent displays of the Ten Commandments of at least sixteen by twenty inches in every public elementary and secondary classroom, financed by private donations, and neither requires them to be integrated into the curriculum@the two statutes are substantively identical, so Stone is on all fours with this case" -> "Stone directly applies to S.B. 10"  ; D3
+fact "Rodriguez de Quijas and Mallory tell lower courts to follow a controlling precedent even if it is in tension with some other line of decisions, and not to treat the Supreme Court as having overruled it by implication@that rule applies although Kennedy abandoned the test Stone applied" -> "a court of appeals must follow a Supreme Court decision that directly controls until the Supreme Court overrules it, even if the decision appears to rest on reasons rejected in some other line of decisions"  ; D4
+fact "The Van Orden plurality called the monument a far more passive use of the text than in Stone and cited Stone as an example of the Court's vigilance in schools@Van Orden shows the Court treats Stone as viable apart from Lemon" -> "Van Orden recognized Stone's viability apart from Lemon"  ; D5
+fact "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy described Lee as a case of problematic coercion@Kennedy's coercion includes subtle pressure on school children" -> "the coercion that marks an establishment includes subtle coercive pressure on public-school children to support or take part in religion"  ; D6
+fact "S.B. 10 puts the Commandments, which command, in every classroom, visible from anywhere in it, every day, to children who must attend school@children will feel subtle coercive pressure to venerate or obey them" -> "schoolchildren in the classroom would feel pressure to venerate or obey the Commandments"  ; D7
+fact "Stone said it was not significant that the verses were merely posted rather than read aloud, and Schempp and Lee found violations although students could be absent or silent@looking away is no cure" -> "a silent display is no less coercive than a read-aloud one"  ; D8
+fact "Galloway asks whether history shows that the specific practice is permitted and could coexist with disestablishment@where history does not show that, the practice may be held unconstitutional" -> "a practice that history does not show to be permitted and compatible with disestablishment may be held unconstitutional"  ; D9
+fact "As Plaintiffs allege and the record evidence supports, there is no longstanding tradition of permanently displaying the Ten Commandments in public-school classrooms, and public education was virtually nonexistent at the founding@no tradition exists" -> "there is no longstanding tradition of permanent Ten Commandments displays in public-school classrooms"  ; D10
+expect "S.B. 10 violates the Establishment Clause"  ; trial: with the priority, one preferred Extension (memo section 6)
+
+[scenario majority]  ; only the majority's premises
+fact "after Kennedy the Establishment Clause is read through historical practices and understandings"
+fact "no decision of the Supreme Court has overruled Stone by name"
+fact "coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"
+fact "S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"
+fact "S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"
+fact "S.B. 10 compels no one to pay for religious institutions"
+fact "Kennedy treated Santa Fe and Lee as cases of problematic coercion"
+fact "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action@Stone was Lemon all the way down" -> "Stone's reasoning is Lemon's secular-purpose test and nothing else"  ; M1
+fact "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated@the abandonment reaches Stone as one of Lemon's progeny" -> "Kennedy's abandonment of Lemon reaches Stone as part of Lemon's progeny"  ; M2
+fact "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy@a decision that predates Kennedy cannot keep Stone alive after it" -> "McCreary and Van Orden did not keep Stone alive"  ; M3
+fact "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned@Rodriguez de Quijas does not protect a decision that is itself part of the abandoned family" -> "a decision that is itself part of the abandoned Lemon family no longer binds lower courts, even though the Supreme Court has not named it"  ; M4
+fact "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them@a classroom poster is not a call to prayer" -> "S.B. 10 compels no student to take part in a religious exercise"  ; M5
+fact "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise@Kennedy's coercion is compulsion to attend or to join a formal exercise" -> "the coercion that marks an establishment is government compulsion to attend church or to engage in a formal religious exercise"  ; M6
+fact "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use@government use of religious language is not itself an establishment" -> "government display of religious text is not itself an establishment of religion"  ; M7
+fact "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did@the argument has no support in Van Orden" -> "the Protestant-version argument made no headway in Van Orden"  ; M8
+fact "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche@the rule against denominational preference does not reach religious language or symbols" -> "the rule against denominational preference does not reach government use of religious language or symbols"  ; M9
+fact "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions@a federal court has no competence to decide which version is correct" -> "deciding which version of the Commandments is correct would require a federal court to decide a religious question"  ; M10
+fact "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains@these cases protect a longstanding practice and do not condemn a practice that has no tradition" -> "a practice is not unconstitutional merely because history shows no tradition of it"  ; M11
+expect -"S.B. 10 violates the Establishment Clause"
+
+[scenario dissent]  ; only the dissent's premises
+fact "after Kennedy the Establishment Clause is read through historical practices and understandings"
+fact "no decision of the Supreme Court has overruled Stone by name"
+fact "coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"
+fact "S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"
+fact "S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"
+fact "S.B. 10 compels no one to pay for religious institutions"
+fact "Kennedy treated Santa Fe and Lee as cases of problematic coercion"
+fact "Stone says that the posted Commandments, if they have any effect at all, will induce schoolchildren to read, meditate upon, perhaps to venerate and obey them, and that it is not significant that they are merely posted@Stone rested on a concern about coercion of schoolchildren, as Santa Fe and Lee did" -> "Stone also rested on a concern about coercion of schoolchildren"  ; D1
+fact "Stone cites Schempp and Engel, decided before Lemon, and the dissent reads Schempp's secular-purpose requirement as binding apart from Lemon@Stone relied on pre-Lemon cases for grounds of its own" -> "Stone also relied on Schempp and Engel, which pre-date Lemon"  ; D2
+fact "S.B. 10 and the Kentucky statute in Stone both require permanent displays of the Ten Commandments of at least sixteen by twenty inches in every public elementary and secondary classroom, financed by private donations, and neither requires them to be integrated into the curriculum@the two statutes are substantively identical, so Stone is on all fours with this case" -> "Stone directly applies to S.B. 10"  ; D3
+fact "Rodriguez de Quijas and Mallory tell lower courts to follow a controlling precedent even if it is in tension with some other line of decisions, and not to treat the Supreme Court as having overruled it by implication@that rule applies although Kennedy abandoned the test Stone applied" -> "a court of appeals must follow a Supreme Court decision that directly controls until the Supreme Court overrules it, even if the decision appears to rest on reasons rejected in some other line of decisions"  ; D4
+fact "The Van Orden plurality called the monument a far more passive use of the text than in Stone and cited Stone as an example of the Court's vigilance in schools@Van Orden shows the Court treats Stone as viable apart from Lemon" -> "Van Orden recognized Stone's viability apart from Lemon"  ; D5
+fact "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy described Lee as a case of problematic coercion@Kennedy's coercion includes subtle pressure on school children" -> "the coercion that marks an establishment includes subtle coercive pressure on public-school children to support or take part in religion"  ; D6
+fact "S.B. 10 puts the Commandments, which command, in every classroom, visible from anywhere in it, every day, to children who must attend school@children will feel subtle coercive pressure to venerate or obey them" -> "schoolchildren in the classroom would feel pressure to venerate or obey the Commandments"  ; D7
+fact "Stone said it was not significant that the verses were merely posted rather than read aloud, and Schempp and Lee found violations although students could be absent or silent@looking away is no cure" -> "a silent display is no less coercive than a read-aloud one"  ; D8
+fact "Galloway asks whether history shows that the specific practice is permitted and could coexist with disestablishment@where history does not show that, the practice may be held unconstitutional" -> "a practice that history does not show to be permitted and compatible with disestablishment may be held unconstitutional"  ; D9
+fact "As Plaintiffs allege and the record evidence supports, there is no longstanding tradition of permanently displaying the Ten Commandments in public-school classrooms, and public education was virtually nonexistent at the founding@no tradition exists" -> "there is no longstanding tradition of permanent Ten Commandments displays in public-school classrooms"  ; D10
+expect "S.B. 10 violates the Establishment Clause"
+
+[scenario stone-live]  ; Stone binds as the dissent says, and every other premise is the majority's
+fact "after Kennedy the Establishment Clause is read through historical practices and understandings"
+fact "no decision of the Supreme Court has overruled Stone by name"
+fact "coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"
+fact "S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"
+fact "S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"
+fact "S.B. 10 compels no one to pay for religious institutions"
+fact "Kennedy treated Santa Fe and Lee as cases of problematic coercion"
+fact "Stone says that the posted Commandments, if they have any effect at all, will induce schoolchildren to read, meditate upon, perhaps to venerate and obey them, and that it is not significant that they are merely posted@Stone rested on a concern about coercion of schoolchildren, as Santa Fe and Lee did" -> "Stone also rested on a concern about coercion of schoolchildren"  ; D1
+fact "Stone cites Schempp and Engel, decided before Lemon, and the dissent reads Schempp's secular-purpose requirement as binding apart from Lemon@Stone relied on pre-Lemon cases for grounds of its own" -> "Stone also relied on Schempp and Engel, which pre-date Lemon"  ; D2
+fact "S.B. 10 and the Kentucky statute in Stone both require permanent displays of the Ten Commandments of at least sixteen by twenty inches in every public elementary and secondary classroom, financed by private donations, and neither requires them to be integrated into the curriculum@the two statutes are substantively identical, so Stone is on all fours with this case" -> "Stone directly applies to S.B. 10"  ; D3
+fact "Rodriguez de Quijas and Mallory tell lower courts to follow a controlling precedent even if it is in tension with some other line of decisions, and not to treat the Supreme Court as having overruled it by implication@that rule applies although Kennedy abandoned the test Stone applied" -> "a court of appeals must follow a Supreme Court decision that directly controls until the Supreme Court overrules it, even if the decision appears to rest on reasons rejected in some other line of decisions"  ; D4
+fact "The Van Orden plurality called the monument a far more passive use of the text than in Stone and cited Stone as an example of the Court's vigilance in schools@Van Orden shows the Court treats Stone as viable apart from Lemon" -> "Van Orden recognized Stone's viability apart from Lemon"  ; D5
+fact "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them@a classroom poster is not a call to prayer" -> "S.B. 10 compels no student to take part in a religious exercise"  ; M5
+fact "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise@Kennedy's coercion is compulsion to attend or to join a formal exercise" -> "the coercion that marks an establishment is government compulsion to attend church or to engage in a formal religious exercise"  ; M6
+fact "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use@government use of religious language is not itself an establishment" -> "government display of religious text is not itself an establishment of religion"  ; M7
+fact "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did@the argument has no support in Van Orden" -> "the Protestant-version argument made no headway in Van Orden"  ; M8
+fact "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche@the rule against denominational preference does not reach religious language or symbols" -> "the rule against denominational preference does not reach government use of religious language or symbols"  ; M9
+fact "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions@a federal court has no competence to decide which version is correct" -> "deciding which version of the Commandments is correct would require a federal court to decide a religious question"  ; M10
+fact "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains@these cases protect a longstanding practice and do not condemn a practice that has no tradition" -> "a practice is not unconstitutional merely because history shows no tradition of it"  ; M11
+expect "S.B. 10 violates the Establishment Clause"
+
+[scenario stone-gone-coercion-d]  ; Stone is set aside as the majority says, but coercion is read as the dissent reads it
+fact "after Kennedy the Establishment Clause is read through historical practices and understandings"
+fact "no decision of the Supreme Court has overruled Stone by name"
+fact "coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"
+fact "S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"
+fact "S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"
+fact "S.B. 10 compels no one to pay for religious institutions"
+fact "Kennedy treated Santa Fe and Lee as cases of problematic coercion"
+fact "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action@Stone was Lemon all the way down" -> "Stone's reasoning is Lemon's secular-purpose test and nothing else"  ; M1
+fact "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated@the abandonment reaches Stone as one of Lemon's progeny" -> "Kennedy's abandonment of Lemon reaches Stone as part of Lemon's progeny"  ; M2
+fact "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy@a decision that predates Kennedy cannot keep Stone alive after it" -> "McCreary and Van Orden did not keep Stone alive"  ; M3
+fact "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned@Rodriguez de Quijas does not protect a decision that is itself part of the abandoned family" -> "a decision that is itself part of the abandoned Lemon family no longer binds lower courts, even though the Supreme Court has not named it"  ; M4
+fact "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy described Lee as a case of problematic coercion@Kennedy's coercion includes subtle pressure on school children" -> "the coercion that marks an establishment includes subtle coercive pressure on public-school children to support or take part in religion"  ; D6
+fact "S.B. 10 puts the Commandments, which command, in every classroom, visible from anywhere in it, every day, to children who must attend school@children will feel subtle coercive pressure to venerate or obey them" -> "schoolchildren in the classroom would feel pressure to venerate or obey the Commandments"  ; D7
+fact "Stone said it was not significant that the verses were merely posted rather than read aloud, and Schempp and Lee found violations although students could be absent or silent@looking away is no cure" -> "a silent display is no less coercive than a read-aloud one"  ; D8
+fact "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did@the argument has no support in Van Orden" -> "the Protestant-version argument made no headway in Van Orden"  ; M8
+fact "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche@the rule against denominational preference does not reach religious language or symbols" -> "the rule against denominational preference does not reach government use of religious language or symbols"  ; M9
+fact "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions@a federal court has no competence to decide which version is correct" -> "deciding which version of the Commandments is correct would require a federal court to decide a religious question"  ; M10
+fact "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains@these cases protect a longstanding practice and do not condemn a practice that has no tradition" -> "a practice is not unconstitutional merely because history shows no tradition of it"  ; M11
+expect "S.B. 10 violates the Establishment Clause"
+expect -"Stone v. Graham remains binding on this court"
+
+[scenario trad-open]  ; the majority's premises except the one that rejects the tradition argument
+fact "after Kennedy the Establishment Clause is read through historical practices and understandings"
+fact "no decision of the Supreme Court has overruled Stone by name"
+fact "coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"
+fact "S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"
+fact "S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"
+fact "S.B. 10 compels no one to pay for religious institutions"
+fact "Kennedy treated Santa Fe and Lee as cases of problematic coercion"
+fact "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action@Stone was Lemon all the way down" -> "Stone's reasoning is Lemon's secular-purpose test and nothing else"  ; M1
+fact "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated@the abandonment reaches Stone as one of Lemon's progeny" -> "Kennedy's abandonment of Lemon reaches Stone as part of Lemon's progeny"  ; M2
+fact "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy@a decision that predates Kennedy cannot keep Stone alive after it" -> "McCreary and Van Orden did not keep Stone alive"  ; M3
+fact "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned@Rodriguez de Quijas does not protect a decision that is itself part of the abandoned family" -> "a decision that is itself part of the abandoned Lemon family no longer binds lower courts, even though the Supreme Court has not named it"  ; M4
+fact "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them@a classroom poster is not a call to prayer" -> "S.B. 10 compels no student to take part in a religious exercise"  ; M5
+fact "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise@Kennedy's coercion is compulsion to attend or to join a formal exercise" -> "the coercion that marks an establishment is government compulsion to attend church or to engage in a formal religious exercise"  ; M6
+fact "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use@government use of religious language is not itself an establishment" -> "government display of religious text is not itself an establishment of religion"  ; M7
+fact "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did@the argument has no support in Van Orden" -> "the Protestant-version argument made no headway in Van Orden"  ; M8
+fact "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche@the rule against denominational preference does not reach religious language or symbols" -> "the rule against denominational preference does not reach government use of religious language or symbols"  ; M9
+fact "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions@a federal court has no competence to decide which version is correct" -> "deciding which version of the Commandments is correct would require a federal court to decide a religious question"  ; M10
+expect !"S.B. 10 violates the Establishment Clause"
+expect !-"S.B. 10 violates the Establishment Clause"
+
+; ===== generated by mext below this line (do not edit) =====
+[atoms]
+k1     claim  "#Stone rests on Lemon alone^majority opinion, Part IV.A.2 [m_stonelemon]"  ; L13
+f1     fact   "Stone v. Graham"  ; L13,L18,L24,L32,L39
+r1     req    "m_stonelemon／\"Stone's reasoning is Lemon's secular-purpose test and nothing else\""  ; L14
+c1     concl  "Stone has no reasoning apart from the Lemon test〔Stone v. Graham〕"  ; L15,L21
+k2     claim  "#Stone has grounds of its own^dissent, Part I.A.3 and note 6 [d_stoneown]"  ; L18
+r2     req    'd_stoneown／"Stone also rested on a concern about coercion of schoolchildren"'  ; L19
+r3     req    'd_stoneown／"Stone also relied on Schempp and Engel, which pre-date Lemon"'  ; L20
+x1     aux    "（L18 AND/2 #1）"  ; L18
+k3     claim  "#Stone no longer binds^majority opinion, Part IV.A [m_stone]"  ; L24
+r4     req    "m_stone／$m_stonelemon"  ; L25
+r5     req    "m_stone／\"Kennedy's abandonment of Lemon reaches Stone as part of Lemon's progeny\""  ; L26
+r6     req    'm_stone／"McCreary and Van Orden did not keep Stone alive"'  ; L27
+r7     req    'm_stone／"Stone does not survive the abandonment of the test it applied"'  ; L28
+q1     issue  "m_stone／? Does a Supreme Court decision keep binding lower courts after the Supreme Court has abandoned the test it applied?"  ; L28
+y1     reason "Stone is part of the Lemon family that the Supreme Court has affirmatively abandoned, not a decision that merely rests on reasons rejected in some other line of decisions"  ; L28
+r8     req    "m_stone／%a decision that is itself part of the abandoned Lemon family no longer binds lower courts, even though the Supreme Court has not named it"  ; L28
+s1     answer "m_stone／? Does a Supreme Court decision keep binding lower courts after the Supreme Court has abandoned the test it applied?@sufficient as an answer"  ; L28
+x2     aux    "（L24 AND/4 #1）"  ; L24
+c2     concl  "Stone v. Graham remains binding on this court〔Stone v. Graham〕"  ; L29,L36,L43
+k4     claim  "#Stone binds as a controlling precedent^dissent, Part I.A and I.A.1 [d_stonerule]"  ; L32
+r9     req    'd_stonerule／"Stone directly applies to S.B. 10"'  ; L33
+r10    req    'd_stonerule／"no decision of the Supreme Court has overruled Stone by name"'  ; L34
+r11    req    'd_stonerule／"this court may not treat Stone as overruled"'  ; L35
+q2     issue  "d_stonerule／? May a court of appeals treat a Supreme Court decision as overruled when the Supreme Court has not overruled it?"  ; L35
+y2     reason "it is the Supreme Court's prerogative alone to overrule its precedents, and it does not overrule them sub silentio"  ; L35
+r12    req    "d_stonerule／%a court of appeals must follow a Supreme Court decision that directly controls until the Supreme Court overrules it, even if the decision appears to rest on reasons rejected in some other line of decisions"  ; L35
+s2     answer "d_stonerule／? May a court of appeals treat a Supreme Court decision as overruled when the Supreme Court has not overruled it?@sufficient as an answer"  ; L35
+x3     aux    "（L32 AND/3 #1）"  ; L32
+k5     claim  "#Stone binds because it survives Kennedy^dissent, Part I.A.2-3 [d_stoneown_binds]"  ; L39
+r13    req    "d_stoneown_binds／$d_stoneown"  ; L40
+r14    req    'd_stoneown_binds／"Kennedy treated Santa Fe and Lee as cases of problematic coercion"'  ; L41
+r15    req    "d_stoneown_binds／\"Van Orden recognized Stone's viability apart from Lemon\""  ; L42
+x4     aux    "（L39 AND/3 #1）"  ; L39
+k6     claim  "#S.B. 10 lacks the other features^majority opinion, Part IV.C.1 [m_nofeatures]"  ; L48
+f2     fact   "S.B. 10"  ; L48,L57,L68,L75,L84,L89,L98,L108,L113,L120
+r16    req    'm_nofeatures／"S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"'  ; L49
+r17    req    'm_nofeatures／"S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"'  ; L50
+r18    req    'm_nofeatures／"S.B. 10 compels no one to pay for religious institutions"'  ; L51
+x5     aux    "（L48 AND/3 #1）"  ; L48
+c3     concl  "S.B. 10 has none of the penalty, doctrinal-control, or tax features of founding-era establishments〔S.B. 10〕"  ; L52
+k7     claim  "#no denominational discrimination^majority opinion, Part IV.C.3 [m_nodenom]"  ; L57
+r19    req    'm_nodenom／"the Protestant-version argument made no headway in Van Orden"'  ; L59
+r20    req    'm_nodenom／"the rule against denominational preference does not reach government use of religious language or symbols"'  ; L60
+r21    req    'm_nodenom／"deciding which version of the Commandments is correct would require a federal court to decide a religious question"'  ; L61
+x6     aux    "（L58 OR/3 #1）"  ; L58
+c4     concl  "S.B. 10 engages in denominational discrimination in violation of the Establishment Clause〔S.B. 10〕"  ; L63
+k8     claim  "#S.B. 10 is not coercive^majority opinion, Part IV.C.2 [m_nocoerce]"  ; L68
+r22    req    'm_nocoerce／"the Establishment Clause forbids compulsion to attend church or to join a formal religious exercise"'  ; L69
+q3     issue  "m_nocoerce／? What kind of coercion does the Establishment Clause forbid after Kennedy?"  ; L69
+y3     reason "Kennedy describes the coercion characteristic of establishments as forcing people to attend church or engage in a formal religious exercise"  ; L69
+r23    req    "m_nocoerce／%the coercion that marks an establishment is government compulsion to attend church or to engage in a formal religious exercise"  ; L69
+s3     answer "m_nocoerce／? What kind of coercion does the Establishment Clause forbid after Kennedy?@sufficient as an answer"  ; L69
+r24    req    'm_nocoerce／"S.B. 10 compels no student to take part in a religious exercise"'  ; L70
+r25    req    'm_nocoerce／"government display of religious text is not itself an establishment of religion"'  ; L71
+x7     aux    "（L68 AND/3 #1）"  ; L68
+c5     concl  "S.B. 10 is problematically coercive〔S.B. 10〕"  ; L72,L79
+k9     claim  "#S.B. 10 is coercive^dissent, Part I.B [d_coerce]"  ; L75
+r26    req    'd_coerce／"the Establishment Clause forbids subtle coercive pressure on schoolchildren"'  ; L76
+q4     issue  "d_coerce／? What kind of coercion does the Establishment Clause forbid in public schools?"  ; L76
+y4     reason "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy treated Lee as a problematically coercive case"  ; L76
+r27    req    "d_coerce／%the coercion that marks an establishment includes subtle coercive pressure on public-school children to support or take part in religion"  ; L76
+s4     answer "d_coerce／? What kind of coercion does the Establishment Clause forbid in public schools?@sufficient as an answer"  ; L76
+r28    req    'd_coerce／"schoolchildren in the classroom would feel pressure to venerate or obey the Commandments"'  ; L77
+r29    req    'd_coerce／"a silent display is no less coercive than a read-aloud one"'  ; L78
+x8     aux    "（L75 AND/3 #1）"  ; L75
+k10    claim  "#the tradition argument fails^majority opinion, Part IV.C.4 [m_notrad]"  ; L84
+r30    req    'm_notrad／"the legislative prayer cases do not make the lack of a tradition a ground of unconstitutionality"'  ; L85
+q5     issue  "m_notrad／? Does the lack of a founding-era tradition of a practice make a law unconstitutional?"  ; L85
+y5     reason "the legislative prayer cases teach only that the Clause cannot be read to sweep away a longstanding practice approved by those who wrote it"  ; L85
+r31    req    "m_notrad／%a practice is not unconstitutional merely because history shows no tradition of it"  ; L85
+s5     answer "m_notrad／? Does the lack of a founding-era tradition of a practice make a law unconstitutional?@sufficient as an answer"  ; L85
+c6     concl  "the lack of a founding-era tradition of classroom Ten Commandments displays counts against S.B. 10〔S.B. 10〕"  ; L86,L92
+k11    claim  "#no tradition supports S.B. 10^dissent, note 22 [d_trad]"  ; L89
+r32    req    'd_trad／"history does not show that classroom Ten Commandments displays are permitted"'  ; L90
+q6     issue  "d_trad／? Does the lack of a founding-era tradition of a practice count against it?"  ; L90
+y6     reason "Galloway asks whether history shows that the specific practice is permitted and could coexist with disestablishment"  ; L90
+r33    req    "d_trad／%a practice that history does not show to be permitted and compatible with disestablishment may be held unconstitutional"  ; L90
+s6     answer "d_trad／? Does the lack of a founding-era tradition of a practice count against it?@sufficient as an answer"  ; L90
+r34    req    'd_trad／"there is no longstanding tradition of permanent Ten Commandments displays in public-school classrooms"'  ; L91
+x9     aux    "（L89 AND/2 #1）"  ; L89
+k12    claim  "#S.B. 10 is valid^majority opinion, Part IV [m_final]"  ; L98
+r35    req    'm_final／"after Kennedy the Establishment Clause is read through historical practices and understandings"'  ; L99,L114
+r36    req    "m_final／$m_stone"  ; L100
+r37    req    "m_final／$m_nofeatures"  ; L101
+r38    req    "m_final／$m_nocoerce"  ; L102
+r39    req    "m_final／$m_nodenom"  ; L103
+r40    req    "m_final／$m_notrad"  ; L104
+x10    aux    "（L98 AND/6 #1）"  ; L98
+c7     concl  "S.B. 10 violates the Establishment Clause〔S.B. 10〕"  ; L105,L110,L117,L123
+k13    claim  "#S.B. 10 is invalid under Stone^dissent, Part I.A [d_final_stone]"  ; L108
+r41    req    "d_final_stone／$d_stonerule"  ; L109
+r42    req    "d_final_stone／$d_stoneown_binds"  ; L109
+x11    aux    "（L109 OR/2 #1）"  ; L109
+k14    claim  "#S.B. 10 is invalid under Kennedy^dissent, Part I.B [d_final_coerce]"  ; L113
+r43    req    'd_final_coerce／"coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"'  ; L115
+r44    req    "d_final_coerce／$d_coerce"  ; L116
+x12    aux    "（L113 AND/3 #1）"  ; L113
+k15    claim  "#S.B. 10 is invalid for want of tradition^dissent, note 22 [d_final_trad]"  ; L120
+r45    req    "d_final_trad／$d_coerce"  ; L121
+r46    req    "d_final_trad／$d_trad"  ; L122
+x13    aux    "（L120 AND/2 #1）"  ; L120
+f3     fact   "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action"
+v1     eval   "Stone quotes the three-part Lemon test, says a statute that violates any of the three must be struck down, and ends by finding a violation of the first part of Lemon. It cites Schempp only for its purpose holding and Engel only for state action@Stone was Lemon all the way down"
+f4     fact   "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated"
+v2     eval   "Kennedy says the Court long ago abandoned Lemon and its endorsement-test offshoot, and Groff calls Lemon abrogated@the abandonment reaches Stone as one of Lemon's progeny"
+f5     fact   "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy"
+v3     eval   "McCreary only rehearsed Stone's application of the purpose prong, the controlling opinion in Van Orden distinguished Stone because it involved a public school, and both cases predate Kennedy@a decision that predates Kennedy cannot keep Stone alive after it"
+f6     fact   "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned"
+v4     eval   "Rodriguez de Quijas speaks of a decision that merely rests on reasons rejected in some other line of decisions, and the Court has called Lemon and its progeny abandoned@Rodriguez de Quijas does not protect a decision that is itself part of the abandoned family"
+f7     fact   "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them"
+v5     eval   "S.B. 10 requires only that the Commandments be displayed, and no student must recite them, pray, adopt a faith, or affirm them@a classroom poster is not a call to prayer"
+f8     fact   "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise"
+v6     eval   "Kennedy quotes Zorach and Lee for the coercion characteristic of establishments, forcing people to attend church or engage in a formal religious exercise@Kennedy's coercion is compulsion to attend or to join a formal exercise"
+f9     fact   "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use"
+v7     eval   "The majority finds no founding-era evidence equating the government's use of religious text, displays or symbols with an establishment, and says it would be a shock if the Clause were implicated merely by such use@government use of religious language is not itself an establishment"
+f10    fact   "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did"
+v8     eval   "In Van Orden the challengers made the same Protestant-version argument, the plurality and the controlling opinion did not take it up, and only two dissenting Justices did@the argument has no support in Van Orden"
+f11    fact   "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche"
+v9     eval   "The preference cases concern burdens and benefits among denominations, and Lynch declined to apply them to a crèche@the rule against denominational preference does not reach religious language or symbols"
+f12    fact   "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions"
+v10    eval   "The parties and amici argue over whether the text matches Protestant, Catholic or Jewish traditions@a federal court has no competence to decide which version is correct"
+f13    fact   "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains"
+v11    eval   "Marsh and Town of Greece rest on the First Congress's own practice of appointing chaplains@these cases protect a longstanding practice and do not condemn a practice that has no tradition"
+f14    fact   "Stone says that the posted Commandments, if they have any effect at all, will induce schoolchildren to read, meditate upon, perhaps to venerate and obey them, and that it is not significant that they are merely posted"
+v12    eval   "Stone says that the posted Commandments, if they have any effect at all, will induce schoolchildren to read, meditate upon, perhaps to venerate and obey them, and that it is not significant that they are merely posted@Stone rested on a concern about coercion of schoolchildren, as Santa Fe and Lee did"
+f15    fact   "Stone cites Schempp and Engel, decided before Lemon, and the dissent reads Schempp's secular-purpose requirement as binding apart from Lemon"
+v13    eval   "Stone cites Schempp and Engel, decided before Lemon, and the dissent reads Schempp's secular-purpose requirement as binding apart from Lemon@Stone relied on pre-Lemon cases for grounds of its own"
+f16    fact   "S.B. 10 and the Kentucky statute in Stone both require permanent displays of the Ten Commandments of at least sixteen by twenty inches in every public elementary and secondary classroom, financed by private donations, and neither requires them to be integrated into the curriculum"
+v14    eval   "S.B. 10 and the Kentucky statute in Stone both require permanent displays of the Ten Commandments of at least sixteen by twenty inches in every public elementary and secondary classroom, financed by private donations, and neither requires them to be integrated into the curriculum@the two statutes are substantively identical, so Stone is on all fours with this case"
+f17    fact   "Rodriguez de Quijas and Mallory tell lower courts to follow a controlling precedent even if it is in tension with some other line of decisions, and not to treat the Supreme Court as having overruled it by implication"
+v15    eval   "Rodriguez de Quijas and Mallory tell lower courts to follow a controlling precedent even if it is in tension with some other line of decisions, and not to treat the Supreme Court as having overruled it by implication@that rule applies although Kennedy abandoned the test Stone applied"
+f18    fact   "The Van Orden plurality called the monument a far more passive use of the text than in Stone and cited Stone as an example of the Court's vigilance in schools"
+v16    eval   "The Van Orden plurality called the monument a far more passive use of the text than in Stone and cited Stone as an example of the Court's vigilance in schools@Van Orden shows the Court treats Stone as viable apart from Lemon"
+f19    fact   "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy described Lee as a case of problematic coercion"
+v17    eval   "Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy described Lee as a case of problematic coercion@Kennedy's coercion includes subtle pressure on school children"
+f20    fact   "S.B. 10 puts the Commandments, which command, in every classroom, visible from anywhere in it, every day, to children who must attend school"
+v18    eval   "S.B. 10 puts the Commandments, which command, in every classroom, visible from anywhere in it, every day, to children who must attend school@children will feel subtle coercive pressure to venerate or obey them"
+f21    fact   "Stone said it was not significant that the verses were merely posted rather than read aloud, and Schempp and Lee found violations although students could be absent or silent"
+v19    eval   "Stone said it was not significant that the verses were merely posted rather than read aloud, and Schempp and Lee found violations although students could be absent or silent@looking away is no cure"
+v20    eval   "Galloway asks whether history shows that the specific practice is permitted and could coexist with disestablishment@where history does not show that, the practice may be held unconstitutional"
+f22    fact   "As Plaintiffs allege and the record evidence supports, there is no longstanding tradition of permanently displaying the Ten Commandments in public-school classrooms, and public education was virtually nonexistent at the founding"
+v21    eval   "As Plaintiffs allege and the record evidence supports, there is no longstanding tradition of permanently displaying the Ten Commandments in public-school classrooms, and public education was virtually nonexistent at the founding@no tradition exists"
+
+[W]
+f1, f2
+
+[rules]
+r1: -r1 -> -k1  ; L13 claim m_stonelemon fails by the negation of its requirement
+r2: r2 & r3 -> x1  ; AND
+r3: -r2 -> -x1  ; AND (negation of a necessary condition)
+r4: -r3 -> -x1  ; AND (negation of a necessary condition)
+r5: -x1 -> -k2  ; L18 claim d_stoneown fails by the negation of its requirement
+r6: y1 & r8 -> q1  ; L28 issue “Does a Supreme Court decision keep binding lower courts after the Supreme Court has abandoned the test it applied?”
+r7: -y1 -> -q1  ; L28 issue “Does a Supreme Court decision keep binding lower courts after the Supreme Court has abandoned the test it applied?” (negation of a necessary condition)
+r8: -r8 -> -q1  ; L28 issue “Does a Supreme Court decision keep binding lower courts after the Supreme Court has abandoned the test it applied?” (negation of a necessary condition)
+r9: q1 -> r7  ; L28 "Stone does not survive the abandonment of the test it applied"
+r10: -q1 -> -r7  ; L28 "Stone does not survive the abandonment of the test it applied" (negation of a necessary condition)
+r11: r4 & r5 & r6 & r7 -> x2  ; AND
+r12: -r4 -> -x2  ; AND (negation of a necessary condition)
+r13: -r5 -> -x2  ; AND (negation of a necessary condition)
+r14: -r6 -> -x2  ; AND (negation of a necessary condition)
+r15: -r7 -> -x2  ; AND (negation of a necessary condition)
+r16: -x2 -> -k3  ; L24 claim m_stone fails by the negation of its requirement
+r17: y2 & r12 -> q2  ; L35 issue “May a court of appeals treat a Supreme Court decision as overruled when the Supreme Court has not overruled it?”
+r18: -y2 -> -q2  ; L35 issue “May a court of appeals treat a Supreme Court decision as overruled when the Supreme Court has not overruled it?” (negation of a necessary condition)
+r19: -r12 -> -q2  ; L35 issue “May a court of appeals treat a Supreme Court decision as overruled when the Supreme Court has not overruled it?” (negation of a necessary condition)
+r20: q2 -> r11  ; L35 "this court may not treat Stone as overruled"
+r21: -q2 -> -r11  ; L35 "this court may not treat Stone as overruled" (negation of a necessary condition)
+r22: r9 & r10 & r11 -> x3  ; AND
+r23: -r9 -> -x3  ; AND (negation of a necessary condition)
+r24: -r10 -> -x3  ; AND (negation of a necessary condition)
+r25: -r11 -> -x3  ; AND (negation of a necessary condition)
+r26: -x3 -> -k4  ; L32 claim d_stonerule fails by the negation of its requirement
+r27: r13 & r14 & r15 -> x4  ; AND
+r28: -r13 -> -x4  ; AND (negation of a necessary condition)
+r29: -r14 -> -x4  ; AND (negation of a necessary condition)
+r30: -r15 -> -x4  ; AND (negation of a necessary condition)
+r31: -x4 -> -k5  ; L39 claim d_stoneown_binds fails by the negation of its requirement
+r32: r16 & r17 & r18 -> x5  ; AND
+r33: -r16 -> -x5  ; AND (negation of a necessary condition)
+r34: -r17 -> -x5  ; AND (negation of a necessary condition)
+r35: -r18 -> -x5  ; AND (negation of a necessary condition)
+r36: -x5 -> -k6  ; L48 claim m_nofeatures fails by the negation of its requirement
+r37: r19 -> x6  ; OR
+r38: r20 -> x6  ; OR
+r39: r21 -> x6  ; OR
+r40: -r19 & -r20 & -r21 -> -x6  ; OR (negation of all alternatives)
+r41: -x6 -> -k7  ; L57 claim m_nodenom fails by the negation of its requirement
+r42: y3 & r23 -> q3  ; L69 issue “What kind of coercion does the Establishment Clause forbid after Kennedy?”
+r43: -y3 -> -q3  ; L69 issue “What kind of coercion does the Establishment Clause forbid after Kennedy?” (negation of a necessary condition)
+r44: -r23 -> -q3  ; L69 issue “What kind of coercion does the Establishment Clause forbid after Kennedy?” (negation of a necessary condition)
+r45: q3 -> r22  ; L69 "the Establishment Clause forbids compulsion to attend church or to join a formal religious exercise"
+r46: -q3 -> -r22  ; L69 "the Establishment Clause forbids compulsion to attend church or to join a formal religious exercise" (negation of a necessary condition)
+r47: r22 & r24 & r25 -> x7  ; AND
+r48: -r22 -> -x7  ; AND (negation of a necessary condition)
+r49: -r24 -> -x7  ; AND (negation of a necessary condition)
+r50: -r25 -> -x7  ; AND (negation of a necessary condition)
+r51: -x7 -> -k8  ; L68 claim m_nocoerce fails by the negation of its requirement
+r52: y4 & r27 -> q4  ; L76 issue “What kind of coercion does the Establishment Clause forbid in public schools?”
+r53: -y4 -> -q4  ; L76 issue “What kind of coercion does the Establishment Clause forbid in public schools?” (negation of a necessary condition)
+r54: -r27 -> -q4  ; L76 issue “What kind of coercion does the Establishment Clause forbid in public schools?” (negation of a necessary condition)
+r55: q4 -> r26  ; L76 "the Establishment Clause forbids subtle coercive pressure on schoolchildren"
+r56: -q4 -> -r26  ; L76 "the Establishment Clause forbids subtle coercive pressure on schoolchildren" (negation of a necessary condition)
+r57: r26 & r28 & r29 -> x8  ; AND
+r58: -r26 -> -x8  ; AND (negation of a necessary condition)
+r59: -r28 -> -x8  ; AND (negation of a necessary condition)
+r60: -r29 -> -x8  ; AND (negation of a necessary condition)
+r61: -x8 -> -k9  ; L75 claim d_coerce fails by the negation of its requirement
+r62: y5 & r31 -> q5  ; L85 issue “Does the lack of a founding-era tradition of a practice make a law unconstitutional?”
+r63: -y5 -> -q5  ; L85 issue “Does the lack of a founding-era tradition of a practice make a law unconstitutional?” (negation of a necessary condition)
+r64: -r31 -> -q5  ; L85 issue “Does the lack of a founding-era tradition of a practice make a law unconstitutional?” (negation of a necessary condition)
+r65: q5 -> r30  ; L85 "the legislative prayer cases do not make the lack of a tradition a ground of unconstitutionality"
+r66: -q5 -> -r30  ; L85 "the legislative prayer cases do not make the lack of a tradition a ground of unconstitutionality" (negation of a necessary condition)
+r67: -r30 -> -k10  ; L84 claim m_notrad fails by the negation of its requirement
+r68: y6 & r33 -> q6  ; L90 issue “Does the lack of a founding-era tradition of a practice count against it?”
+r69: -y6 -> -q6  ; L90 issue “Does the lack of a founding-era tradition of a practice count against it?” (negation of a necessary condition)
+r70: -r33 -> -q6  ; L90 issue “Does the lack of a founding-era tradition of a practice count against it?” (negation of a necessary condition)
+r71: q6 -> r32  ; L90 "history does not show that classroom Ten Commandments displays are permitted"
+r72: -q6 -> -r32  ; L90 "history does not show that classroom Ten Commandments displays are permitted" (negation of a necessary condition)
+r73: r32 & r34 -> x9  ; AND
+r74: -r32 -> -x9  ; AND (negation of a necessary condition)
+r75: -r34 -> -x9  ; AND (negation of a necessary condition)
+r76: -x9 -> -k11  ; L89 claim d_trad fails by the negation of its requirement
+r77: r35 & r36 & r37 & r38 & r39 & r40 -> x10  ; AND
+r78: -r35 -> -x10  ; AND (negation of a necessary condition)
+r79: -r36 -> -x10  ; AND (negation of a necessary condition)
+r80: -r37 -> -x10  ; AND (negation of a necessary condition)
+r81: -r38 -> -x10  ; AND (negation of a necessary condition)
+r82: -r39 -> -x10  ; AND (negation of a necessary condition)
+r83: -r40 -> -x10  ; AND (negation of a necessary condition)
+r84: -x10 -> -k12  ; L98 claim m_final fails by the negation of its requirement
+r85: r41 -> x11  ; OR
+r86: r42 -> x11  ; OR
+r87: -r41 & -r42 -> -x11  ; OR (negation of all alternatives)
+r88: -x11 -> -k13  ; L108 claim d_final_stone fails by the negation of its requirement
+r89: r35 & r43 & r44 -> x12  ; AND
+r90: -r35 -> -x12  ; AND (negation of a necessary condition)
+r91: -r43 -> -x12  ; AND (negation of a necessary condition)
+r92: -r44 -> -x12  ; AND (negation of a necessary condition)
+r93: -x12 -> -k14  ; L113 claim d_final_coerce fails by the negation of its requirement
+r94: r45 & r46 -> x13  ; AND
+r95: -r45 -> -x13  ; AND (negation of a necessary condition)
+r96: -r46 -> -x13  ; AND (negation of a necessary condition)
+r97: -x13 -> -k15  ; L120 claim d_final_trad fails by the negation of its requirement
+r98: k1 -> r4  ; L25 reference to $m_stonelemon
+r99: -k1 -> -r4  ; L25 reference to $m_stonelemon (negation of a necessary condition)
+r100: k2 -> r13  ; L40 reference to $d_stoneown
+r101: -k2 -> -r13  ; L40 reference to $d_stoneown (negation of a necessary condition)
+r102: k3 -> r36  ; L100 reference to $m_stone
+r103: -k3 -> -r36  ; L100 reference to $m_stone (negation of a necessary condition)
+r104: k6 -> r37  ; L101 reference to $m_nofeatures
+r105: -k6 -> -r37  ; L101 reference to $m_nofeatures (negation of a necessary condition)
+r106: k8 -> r38  ; L102 reference to $m_nocoerce
+r107: -k8 -> -r38  ; L102 reference to $m_nocoerce (negation of a necessary condition)
+r108: k7 -> r39  ; L103 reference to $m_nodenom
+r109: -k7 -> -r39  ; L103 reference to $m_nodenom (negation of a necessary condition)
+r110: k10 -> r40  ; L104 reference to $m_notrad
+r111: -k10 -> -r40  ; L104 reference to $m_notrad (negation of a necessary condition)
+r112: k4 -> r41  ; L109 reference to $d_stonerule
+r113: -k4 -> -r41  ; L109 reference to $d_stonerule (negation of a necessary condition)
+r114: k5 -> r42  ; L109 reference to $d_stoneown_binds
+r115: -k5 -> -r42  ; L109 reference to $d_stoneown_binds (negation of a necessary condition)
+r116: k9 -> r44  ; L116 reference to $d_coerce
+r117: -k9 -> -r44  ; L116 reference to $d_coerce (negation of a necessary condition)
+r118: k9 -> r45  ; L121 reference to $d_coerce
+r119: -k9 -> -r45  ; L121 reference to $d_coerce (negation of a necessary condition)
+r120: k11 -> r46  ; L122 reference to $d_trad
+r121: -k11 -> -r46  ; L122 reference to $d_trad (negation of a necessary condition)
+r122: v1 -> r1  ; [scenario both] line 97 of the .mext case evaluation → m_stonelemon／"Stone's reasoning is Lemon's secular-purpose test and nothing else"
+r123: v2 -> r5  ; [scenario both] line 98 of the .mext case evaluation → m_stone／"Kennedy's abandonment of Lemon reaches Stone as part of Lemon's progeny"
+r124: v3 -> r6  ; [scenario both] line 99 of the .mext case evaluation → m_stone／"McCreary and Van Orden did not keep Stone alive"
+r125: v4 -> r8  ; [scenario both] line 100 of the .mext case evaluation → m_stone／%a decision that is itself part of the abandoned Lemon family no longer binds lower courts, even though the Supreme Court has not named it
+r126: v5 -> r24  ; [scenario both] line 101 of the .mext case evaluation → m_nocoerce／"S.B. 10 compels no student to take part in a religious exercise"
+r127: v6 -> r23  ; [scenario both] line 102 of the .mext case evaluation → m_nocoerce／%the coercion that marks an establishment is government compulsion to attend church or to engage in a formal religious exercise
+r128: v7 -> r25  ; [scenario both] line 103 of the .mext case evaluation → m_nocoerce／"government display of religious text is not itself an establishment of religion"
+r129: v8 -> r19  ; [scenario both] line 104 of the .mext case evaluation → m_nodenom／"the Protestant-version argument made no headway in Van Orden"
+r130: v9 -> r20  ; [scenario both] line 105 of the .mext case evaluation → m_nodenom／"the rule against denominational preference does not reach government use of religious language or symbols"
+r131: v10 -> r21  ; [scenario both] line 106 of the .mext case evaluation → m_nodenom／"deciding which version of the Commandments is correct would require a federal court to decide a religious question"
+r132: v11 -> r31  ; [scenario both] line 107 of the .mext case evaluation → m_notrad／%a practice is not unconstitutional merely because history shows no tradition of it
+r133: v12 -> r2  ; [scenario both] line 108 of the .mext case evaluation → d_stoneown／"Stone also rested on a concern about coercion of schoolchildren"
+r134: v13 -> r3  ; [scenario both] line 109 of the .mext case evaluation → d_stoneown／"Stone also relied on Schempp and Engel, which pre-date Lemon"
+r135: v14 -> r9  ; [scenario both] line 110 of the .mext case evaluation → d_stonerule／"Stone directly applies to S.B. 10"
+r136: v15 -> r12  ; [scenario both] line 111 of the .mext case evaluation → d_stonerule／%a court of appeals must follow a Supreme Court decision that directly controls until the Supreme Court overrules it, even if the decision appears to rest on reasons rejected in some other line of decisions
+r137: v16 -> r15  ; [scenario both] line 112 of the .mext case evaluation → d_stoneown_binds／"Van Orden recognized Stone's viability apart from Lemon"
+r138: v17 -> r27  ; [scenario both] line 113 of the .mext case evaluation → d_coerce／%the coercion that marks an establishment includes subtle coercive pressure on public-school children to support or take part in religion
+r139: v18 -> r28  ; [scenario both] line 114 of the .mext case evaluation → d_coerce／"schoolchildren in the classroom would feel pressure to venerate or obey the Commandments"
+r140: v19 -> r29  ; [scenario both] line 115 of the .mext case evaluation → d_coerce／"a silent display is no less coercive than a read-aloud one"
+r141: v20 -> r33  ; [scenario both] line 116 of the .mext case evaluation → d_trad／%a practice that history does not show to be permitted and compatible with disestablishment may be held unconstitutional
+r142: v21 -> r34  ; [scenario both] line 117 of the .mext case evaluation → d_trad／"there is no longstanding tradition of permanent Ten Commandments displays in public-school classrooms"
+
+[defaults]
+m_stonelemon: f1, r1 : k1, c1 / k1, c1  ; claim L13 claim ^majority opinion, Part IV.A.2
+d_stoneown: f1, x1 : k2, -c1 / k2, -c1  ; claim L18 claim ^dissent, Part I.A.3 and note 6
+y1: ⊤ : y1 / y1  ; reason L28 reason (accepted as a premise of the argument)
+s1: q1 : s1 / s1  ; answer L28 evaluation of the answer to the issue @sufficient as an answer
+m_stone: f1, x2 : k3, -c2 / k3, -c2  ; claim L24 claim ^majority opinion, Part IV.A
+y2: ⊤ : y2 / y2  ; reason L35 reason (accepted as a premise of the argument)
+s2: q2 : s2 / s2  ; answer L35 evaluation of the answer to the issue @sufficient as an answer
+d_stonerule: f1, x3 : k4, c2 / k4, c2  ; claim L32 claim ^dissent, Part I.A and I.A.1
+d_stoneown_binds: f1, x4 : k5, c2 / k5, c2  ; claim L39 claim ^dissent, Part I.A.2-3
+m_nofeatures: f2, x5 : k6, c3 / k6, c3  ; claim L48 claim ^majority opinion, Part IV.C.1
+m_nodenom: f2, x6 : k7, -c4 / k7, -c4  ; claim L57 claim ^majority opinion, Part IV.C.3
+y3: ⊤ : y3 / y3  ; reason L69 reason (accepted as a premise of the argument)
+s3: q3 : s3 / s3  ; answer L69 evaluation of the answer to the issue @sufficient as an answer
+m_nocoerce: f2, x7 : k8, -c5 / k8, -c5  ; claim L68 claim ^majority opinion, Part IV.C.2
+y4: ⊤ : y4 / y4  ; reason L76 reason (accepted as a premise of the argument)
+s4: q4 : s4 / s4  ; answer L76 evaluation of the answer to the issue @sufficient as an answer
+d_coerce: f2, x8 : k9, c5 / k9, c5  ; claim L75 claim ^dissent, Part I.B
+y5: ⊤ : y5 / y5  ; reason L85 reason (accepted as a premise of the argument)
+s5: q5 : s5 / s5  ; answer L85 evaluation of the answer to the issue @sufficient as an answer
+m_notrad: f2, r30 : k10, -c6 / k10, -c6  ; claim L84 claim ^majority opinion, Part IV.C.4
+y6: ⊤ : y6 / y6  ; reason L90 reason (accepted as a premise of the argument)
+s6: q6 : s6 / s6  ; answer L90 evaluation of the answer to the issue @sufficient as an answer
+d_trad: f2, x9 : k11, c6 / k11, c6  ; claim L89 claim ^dissent, note 22
+m_final: f2, x10 : k12, -c7 / k12, -c7  ; claim L98 claim ^majority opinion, Part IV
+d_final_stone: f2, x11 : k13, c7 / k13, c7  ; claim L108 claim ^dissent, Part I.A
+d_final_coerce: f2, x12 : k14, c7 / k14, c7  ; claim L113 claim ^dissent, Part I.B
+d_final_trad: f2, x13 : k15, c7 / k15, c7  ; claim L120 claim ^dissent, note 22
+e1: f3 : v1, r1 / v1  ; eval [scenario both] line 97 of the .mext case evaluation @Stone was Lemon all the way down (AI: doubtful)
+e2: f4 : v2, r5 / v2  ; eval [scenario both] line 98 of the .mext case evaluation @the abandonment reaches Stone as one of Lemon's progeny (AI: doubtful)
+e3: f5 : v3, r6 / v3  ; eval [scenario both] line 99 of the .mext case evaluation @a decision that predates Kennedy cannot keep Stone alive after it
+e4: f6 : v4, r8 / v4  ; eval [scenario both] line 100 of the .mext case evaluation @Rodriguez de Quijas does not protect a decision that is itself part of the abandoned family (AI: doubtful)
+e5: f7 : v5, r24 / v5  ; eval [scenario both] line 101 of the .mext case evaluation @a classroom poster is not a call to prayer
+e6: f8 : v6, r23 / v6  ; eval [scenario both] line 102 of the .mext case evaluation @Kennedy's coercion is compulsion to attend or to join a formal exercise (AI: doubtful)
+e7: f9 : v7, r25 / v7  ; eval [scenario both] line 103 of the .mext case evaluation @government use of religious language is not itself an establishment (AI: doubtful)
+e8: f10 : v8, r19 / v8  ; eval [scenario both] line 104 of the .mext case evaluation @the argument has no support in Van Orden (AI: doubtful)
+e9: f11 : v9, r20 / v9  ; eval [scenario both] line 105 of the .mext case evaluation @the rule against denominational preference does not reach religious language or symbols (AI: doubtful)
+e10: f12 : v10, r21 / v10  ; eval [scenario both] line 106 of the .mext case evaluation @a federal court has no competence to decide which version is correct
+e11: f13 : v11, r31 / v11  ; eval [scenario both] line 107 of the .mext case evaluation @these cases protect a longstanding practice and do not condemn a practice that has no tradition (AI: doubtful)
+e12: f14 : v12, r2 / v12  ; eval [scenario both] line 108 of the .mext case evaluation @Stone rested on a concern about coercion of schoolchildren, as Santa Fe and Lee did (AI: doubtful)
+e13: f15 : v13, r3 / v13  ; eval [scenario both] line 109 of the .mext case evaluation @Stone relied on pre-Lemon cases for grounds of its own (AI: doubtful)
+e14: f16 : v14, r9 / v14  ; eval [scenario both] line 110 of the .mext case evaluation @the two statutes are substantively identical, so Stone is on all fours with this case
+e15: f17 : v15, r12 / v15  ; eval [scenario both] line 111 of the .mext case evaluation @that rule applies although Kennedy abandoned the test Stone applied (AI: doubtful)
+e16: f18 : v16, r15 / v16  ; eval [scenario both] line 112 of the .mext case evaluation @Van Orden shows the Court treats Stone as viable apart from Lemon (AI: doubtful)
+e17: f19 : v17, r27 / v17  ; eval [scenario both] line 113 of the .mext case evaluation @Kennedy's coercion includes subtle pressure on school children (AI: doubtful)
+e18: f20 : v18, r28 / v18  ; eval [scenario both] line 114 of the .mext case evaluation @children will feel subtle coercive pressure to venerate or obey them (AI: doubtful)
+e19: f21 : v19, r29 / v19  ; eval [scenario both] line 115 of the .mext case evaluation @looking away is no cure
+e20: y6 : v20, r33 / v20  ; eval [scenario both] line 116 of the .mext case evaluation @where history does not show that, the practice may be held unconstitutional (AI: doubtful)
+e21: f22 : v21, r34 / v21  ; eval [scenario both] line 117 of the .mext case evaluation @no tradition exists (AI: doubtful)
+
+[priority]
+d_coerce > m_nocoerce
+d_final_coerce > m_final
+d_final_stone > m_final
+d_final_trad > m_final
+d_stoneown > m_stonelemon
+d_stoneown_binds > m_stone
+d_stonerule > m_stone
+d_trad > m_notrad
+
+[extensions]
+; possibly conflicting defaults: none
+E1 preferred:
+  generating: y1, y2, y3, y4, y5, y6, s6, e20
+  literals: f1, y1, y2, f2, y3, y4, y5, r32, q6, y6, r33, s6, v20
+
+[marks]
+
+[summary]
+extensions: 1 (preferred: 1)
+skeptical: (no claims or conclusions)
+credulous: (no claims or conclusions)
+; scope of verification: 27 evaluations (unreviewed 0, ok 11, doubtful 16, reject 0; doubtful and unreviewed evaluations do not stop inference). Of these, 6 evaluate answers to issues (they do not affect conclusions). Of 2 final conclusions, 0 hold and 0 have no opposing proposition (negation) in the theory.

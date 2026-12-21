@@ -1,5 +1,84 @@
 [
  {
+  "number": 16,
+  "id": "0016-nathan-ten-commandments",
+  "lang": "en",
+  "title": "Ten Commandments in Texas classrooms: how the Fifth Circuit's majority and dissent are built",
+  "date": "2026-12-22",
+  "category": "law",
+  "tags": [
+   "Establishment Clause",
+   "Ten Commandments",
+   "Stone v. Graham",
+   "Kennedy v. Bremerton",
+   "Fifth Circuit",
+   "scenarios",
+   "Lean",
+   "default logic"
+  ],
+  "url": "https://mext-analysis.com/articles/0016-nathan-ten-commandments/",
+  "source": "https://storage.courtlistener.com/recap/gov.uscourts.ca5.226084/gov.uscourts.ca5.226084.507945887.1.pdf"
+ },
+ {
+  "number": 15,
+  "id": "0015-shokuhin-shohizei-1pct",
+  "lang": "ja",
+  "title": "食品の消費税、4月以降も8％が残る取引：通販の定期便で割れる条文の読み",
+  "date": "2026-12-22",
+  "category": "law",
+  "tags": [
+   "消費税",
+   "飲食料品",
+   "税率引下げ",
+   "経過措置",
+   "定期便",
+   "通信販売",
+   "国税庁Q&A",
+   "シナリオ",
+   "Lean",
+   "デフォルト論理"
+  ],
+  "url": "https://mext-analysis.com/articles/0015-shokuhin-shohizei-1pct/",
+  "source": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/HTML/gian/honbun/houan/g22209001.htm"
+ },
+ {
+  "number": 14,
+  "id": "0014-resistance-two-readings",
+  "lang": "en",
+  "title": "Two AI readings of one opinion: which results belong to the text, and which to the reader?",
+  "date": "2026-12-22",
+  "category": "opinion",
+  "tags": [
+   "comparison of readings",
+   "mext compare",
+   "e-books",
+   "fair use",
+   "logic of resistance",
+   "translation"
+  ],
+  "url": "https://mext-analysis.com/articles/0014-resistance-two-readings/",
+  "source": "https://x.com/jion_rockford/status/2131329766007459867"
+ },
+ {
+  "number": 13,
+  "id": "0013-fukugyo-two-ais",
+  "lang": "ja",
+  "title": "同じガイドラインを Claude と Gemini が読むと：副業・兼業ガイドラインの読みの比較",
+  "date": "2026-12-22",
+  "category": "policy",
+  "tags": [
+   "読みの比較",
+   "mext compare",
+   "厚生労働省",
+   "副業・兼業",
+   "裁判例",
+   "Gemini",
+   "ガイドライン"
+  ],
+  "url": "https://mext-analysis.com/articles/0013-fukugyo-two-ais/",
+  "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000192188.html"
+ },
+ {
   "number": 12,
   "id": "0012-kindle-ai-resistance-en",
   "lang": "en",

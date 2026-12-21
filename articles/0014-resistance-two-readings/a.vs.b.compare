@@ -1,0 +1,21 @@
+@mext-compare 1
+a: reading-a.alt-cases.mext
+b: reading-b.mext
+; Comparison of readings (mext compare). The [match] lines are judgments by an AI (Claude Opus 5.5; both readings are by Claude Sonnet 5.5). Reason after ;
+; A is in Japanese (No. 11, from the original). B is in English (No. 12, from an AI translation).
+; No [verdict]: no criteria document was given.
+
+[match]
+; ---- conclusions ----
+match "O1b" "c1" same ; Claim 1, "Shouldn't we call it fair use?" Both keep the hedge (A: "...may we not call it fair use"; B: "can be called fair use")
+match "O2" "c2a" target ; Claim 2. A keeps "fair use as it ought to be" and "a necessary resistance" in one conclusion; B splits them (c2a, c2b). c2b is an intermediate conclusion in B
+match "O3" "the publishers' leaving AI use unopened creates a risk of leakage" same ; Claim 3, leaving AI use unopened creates risk. A keeps the Japanese "kaette" (contrary to what one would expect); B follows the translation "itself"
+match "O5" "c5" same ; Claim 5, the logic of resistance reaches removing DRM
+; ---- premises (evaluations) ----
+match "@筆者の時代認識が要求の正当性を支える" "@wanting AI help with one's own purchased book is an ordinary and legitimate request today" ; the same judgment: "in this day and age" makes the request legitimate
+match "@不開放がリスクを生んでいるなら、利用者がスクリーンショットで AI に読ませるのは正当な抵抗である" "@a user facing a function the publisher has not opened is justified in working around it by the means at hand" ; the same bridge: from the publisher's side to the user's right to act
+match "@スクリーンショットの場合と同じ型の抵抗である" "@the same logic of resistance reaches removing DRM, since the book was bought and is read only by the user's AI" ; the same bridge from screenshots to DRM removal
+; ---- not matched ----
+; A's exception "not (the logic reaches removing DRM)" and B's c5limit "not (the logic justifies giving the material to others)": both come from the last sentence of Claim 5, but they deny different propositions
+; A's one conclusion "the act deserves blame" and B's four conclusions "the ... use meets the conditions": A asks whether an exception defeats blame, B asks whether conditions are met. Compared case by case in the report instead
+; B's "@the risk is attributable to the publishers' not opening AI use": A has no such evaluation (see the report, 3.3)

@@ -1,0 +1,122 @@
+// Source: nathan.md "Nathan v. Alamo Heights ISD, No. 25-50695 (5th Cir. Apr. 21, 2026) (en banc) - excerpts of the Establishment Clause parts"
+// Matcha analysis: transcribed by AI (Claude Sonnet 5.5). Matcha-D (as / !> / >> not / :: priority) is an unofficial extension.
+// Norms only: no facts are written in the requirements. What each opinion says, and the judgment it passes on it, is given as a [scenario] in nathan.mext (requirement texts as facts, contested judgments as "description@evaluation").
+// Scope: the Establishment Clause part of the majority opinion (Duncan, J., Part IV) and of the principal dissent (Ramirez, J., Part I). Free Exercise, justiciability, the concurrences and the other dissents are not transcribed.
+// Both opinions are written in ONE theory, in the same words where they speak of the same thing, so that opposite conclusions are negations of each other. m_ labels are the majority's claims, d_ labels the dissent's.
+// No priority between the two sides is written. The en banc judgment is the majority's, but that is a fact about the judgment, not about which argument is stronger; see the alt files for what a priority does.
+// The shared plain facts (quotes both sides accept) are in the scenarios; nothing contested is given as a plain fact.
+
+:: Stone v. Graham: does it still bind this court?
+
+// Source: majority Part IV.A.2 "Unmistakably, Stone depended entirely on Lemon and nothing but Lemon." and "Stone was Lemon all the way down."
+#Stone rests on Lemon alone^majority opinion, Part IV.A.2 <= Stone v. Graham: (
+    "Stone's reasoning is Lemon's secular-purpose test and nothing else"
+) >> Stone has no reasoning apart from the Lemon test as m_stonelemon
+
+// Source: dissent Part I.A.3 "Notably, Stone too rested on problematic coercion"; footnote 6 (Stone also relied on Schempp and Engel, which pre-date Lemon)
+#Stone has grounds of its own^dissent, Part I.A.3 and note 6 <= Stone v. Graham: (
+    "Stone also rested on a concern about coercion of schoolchildren"
+    "Stone also relied on Schempp and Engel, which pre-date Lemon"
+) >> not Stone has no reasoning apart from the Lemon test as d_stoneown
+
+// Source: majority Part IV.A.2-3 and IV.A.3 last paragraphs: Kennedy "abandoned" Lemon and its "progeny"; McCreary and Van Orden "were decided years before Kennedy"; "there is nothing left of Stone to apply"
+#Stone no longer binds^majority opinion, Part IV.A <= Stone v. Graham: (
+    $m_stonelemon
+    "Kennedy's abandonment of Lemon reaches Stone as part of Lemon's progeny"
+    "McCreary and Van Orden did not keep Stone alive"
+    "Stone does not survive the abandonment of the test it applied": ? Does a Supreme Court decision keep binding lower courts after the Supreme Court has abandoned the test it applied? ~> Stone is part of the Lemon family that the Supreme Court has affirmatively abandoned, not a decision that merely rests on reasons rejected in some other line of decisions => %a decision that is itself part of the abandoned Lemon family no longer binds lower courts, even though the Supreme Court has not named it
+) >> not Stone v. Graham remains binding on this court as m_stone
+
+// Source: dissent Part I.A.1 "No Supreme Court decision has overturned Stone."; "If a precedent of [the Supreme] Court has direct application in a case, yet appears to rest on reasons rejected in some other line of decisions, the Court of Appeals should follow the case which directly controls"
+#Stone binds as a controlling precedent^dissent, Part I.A and I.A.1 <= Stone v. Graham: (
+    "Stone directly applies to S.B. 10"
+    "no decision of the Supreme Court has overruled Stone by name"
+    "this court may not treat Stone as overruled": ? May a court of appeals treat a Supreme Court decision as overruled when the Supreme Court has not overruled it? ~> it is the Supreme Court's prerogative alone to overrule its precedents, and it does not overrule them sub silentio => %a court of appeals must follow a Supreme Court decision that directly controls until the Supreme Court overrules it, even if the decision appears to rest on reasons rejected in some other line of decisions
+) >> Stone v. Graham remains binding on this court as d_stonerule
+
+// Source: dissent Part I.A.2-3 (Van Orden "recognized Stone's viability, notwithstanding Lemon"; Kennedy treated Santa Fe and Lee, which applied Lemon, as coercion cases)
+#Stone binds because it survives Kennedy^dissent, Part I.A.2-3 <= Stone v. Graham: (
+    $d_stoneown
+    "Kennedy treated Santa Fe and Lee as cases of problematic coercion"
+    "Van Orden recognized Stone's viability apart from Lemon"
+) >> Stone v. Graham remains binding on this court as d_stoneown_binds
+
+:: Other features of a founding-era establishment, and denominational discrimination
+
+// Source: majority Part IV.C.1 "S.B. 10 does none of those things."
+#S.B. 10 lacks the other features^majority opinion, Part IV.C.1 <= S.B. 10: (
+    "S.B. 10 imposes no formal penalty on a student who disagrees with the Commandments"
+    "S.B. 10 does not regulate what a religious institution teaches, how it worships, or whom it employs"
+    "S.B. 10 compels no one to pay for religious institutions"
+) >> S.B. 10 has none of the penalty, doctrinal-control, or tax features of founding-era establishments as m_nofeatures
+
+// Source: majority Part IV.C.3, three separate reasons, each opening a paragraph ("To begin with", "Second", "Finally")
+// The reasons are separate in the text ("To begin with", "Second", "Finally"), so they are written as alternatives.
+// The principal dissent says it does not decide this question (note 21 and Part I.B.3); nothing opposes this claim in the part transcribed.
+#no denominational discrimination^majority opinion, Part IV.C.3 <= S.B. 10: (
+    (
+        "the Protestant-version argument made no headway in Van Orden"
+        | "the rule against denominational preference does not reach government use of religious language or symbols"
+        | "deciding which version of the Commandments is correct would require a federal court to decide a religious question"
+    )
+) >> not S.B. 10 engages in denominational discrimination in violation of the Establishment Clause as m_nodenom
+
+:: Coercion
+
+// Source: majority Part IV.C.2 "the 'coercion' characteristic of establishments consisted of forcing people to 'attend church' or 'engage in a formal religious exercise'"; "S.B. 10 does not compel any student to engage in formal religious exercise"
+#S.B. 10 is not coercive^majority opinion, Part IV.C.2 <= S.B. 10: (
+    "the Establishment Clause forbids compulsion to attend church or to join a formal religious exercise": ? What kind of coercion does the Establishment Clause forbid after Kennedy? ~> Kennedy describes the coercion characteristic of establishments as forcing people to attend church or engage in a formal religious exercise => %the coercion that marks an establishment is government compulsion to attend church or to engage in a formal religious exercise
+    "S.B. 10 compels no student to take part in a religious exercise"
+    "government display of religious text is not itself an establishment of religion"
+) >> not S.B. 10 is problematically coercive as m_nocoerce
+
+// Source: dissent Part I.B.1-3 "Kennedy reaffirmed that the Establishment Clause prohibits religious coercion"; "S.B. 10 is 'problematically coercive'"
+#S.B. 10 is coercive^dissent, Part I.B <= S.B. 10: (
+    "the Establishment Clause forbids subtle coercive pressure on schoolchildren": ? What kind of coercion does the Establishment Clause forbid in public schools? ~> Lee held that subtle and indirect pressure on school children can be as real as overt compulsion, and Kennedy treated Lee as a problematically coercive case => %the coercion that marks an establishment includes subtle coercive pressure on public-school children to support or take part in religion
+    "schoolchildren in the classroom would feel pressure to venerate or obey the Commandments"
+    "a silent display is no less coercive than a read-aloud one"
+) >> S.B. 10 is problematically coercive as d_coerce
+
+:: History and tradition
+
+// Source: majority Part IV.C.4 "No precedent supports that bizarre view."
+#the tradition argument fails^majority opinion, Part IV.C.4 <= S.B. 10: (
+    "the legislative prayer cases do not make the lack of a tradition a ground of unconstitutionality": ? Does the lack of a founding-era tradition of a practice make a law unconstitutional? ~> the legislative prayer cases teach only that the Clause cannot be read to sweep away a longstanding practice approved by those who wrote it => %a practice is not unconstitutional merely because history shows no tradition of it
+) >> not the lack of a founding-era tradition of classroom Ten Commandments displays counts against S.B. 10 as m_notrad
+
+// Source: dissent note 22 "does not fit within a broader founding-era tradition, S.B. 10 violates the Establishment Clause"
+#no tradition supports S.B. 10^dissent, note 22 <= S.B. 10: (
+    "history does not show that classroom Ten Commandments displays are permitted": ? Does the lack of a founding-era tradition of a practice count against it? ~> Galloway asks whether history shows that the specific practice is permitted and could coexist with disestablishment => %a practice that history does not show to be permitted and compatible with disestablishment may be held unconstitutional
+    "there is no longstanding tradition of permanent Ten Commandments displays in public-school classrooms"
+) >> the lack of a founding-era tradition of classroom Ten Commandments displays counts against S.B. 10 as d_trad
+
+:: The result: does S.B. 10 violate the Establishment Clause?
+
+// Source: majority Part IV, final paragraph "S.B. 10 bears none of the hallmarks of a founding-era establishment of religion and therefore does not facially violate the Establishment Clause."
+// The opinion rejects Stone, finds no other hallmark, finds no coercion, rejects the denominational argument, and rejects the tradition argument; all are needed for the result.
+#S.B. 10 is valid^majority opinion, Part IV <= S.B. 10: (
+    "after Kennedy the Establishment Clause is read through historical practices and understandings"
+    $m_stone
+    $m_nofeatures
+    $m_nocoerce
+    $m_nodenom
+    $m_notrad
+) >> not S.B. 10 violates the Establishment Clause as m_final
+
+// Source: dissent Part I.A "Stone is on all fours with this case, and under Stone, S.B. 10 violates the Establishment Clause."
+#S.B. 10 is invalid under Stone^dissent, Part I.A <= S.B. 10: (
+    ($d_stonerule | $d_stoneown_binds)
+) >> S.B. 10 violates the Establishment Clause as d_final_stone
+
+// Source: dissent Part I.B.3 "S.B. 10 facially violates the Establishment Clause" (the end of the part, p. 83-84)
+#S.B. 10 is invalid under Kennedy^dissent, Part I.B <= S.B. 10: (
+    "after Kennedy the Establishment Clause is read through historical practices and understandings"
+    "coercion of the kind Kennedy describes is among the foremost hallmarks of religious establishments"
+    $d_coerce
+) >> S.B. 10 violates the Establishment Clause as d_final_coerce
+
+// Source: dissent note 22 "Because—in addition to being problematically coercive under Kennedy—the permanent posting of the Ten Commandments in public-school classrooms does not fit within a broader founding-era tradition, S.B. 10 violates the Establishment Clause."
+#S.B. 10 is invalid for want of tradition^dissent, note 22 <= S.B. 10: (
+    $d_coerce
+    $d_trad
+) >> S.B. 10 violates the Establishment Clause as d_final_trad
