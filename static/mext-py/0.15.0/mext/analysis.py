@@ -36,12 +36,14 @@ def warn_mismatch(mf):
                  m=mf.path, r=rel, f=f), file=sys.stderr)
 
 
-def load(path, scenario=None):
+def load(path, scenario=None, frame=None):
     mf = core.MextFile(path).load()
     warn_mismatch(mf)
     th, diags = core.build(mf)
     if scenario:
         th = core.scenario_theory(mf, th, scenario)
+    if frame:
+        th = core.frames_module().frame_theory(th, frame)
     return mf, th, diags
 
 
@@ -54,11 +56,16 @@ def with_scenario(args, md):
     return head + '\n\n' + _t('（シナリオ「{n}」の事実の組をかけた理論についての結果）', '(results for the theory under the scenario “{n}”)', n=sc) + '\n' + rest
 
 
-def variant(th, drop_defaults=(), drop_facts=(), add_facts=()):
-    """前提を外した理論（規則と原子はそのまま）。add_facts は満たすとみなす要件（補った要件を外す試算）"""
+def variant(th, drop_defaults=(), drop_facts=(), add_facts=(), add_priority=()):
+    """前提を変えた理論の写し（規則と原子はそのまま。もとの th は変えない）。公開の関数（docs/mext.md「Python から使う」）。
+    drop_defaults はデフォルトの名前、drop_facts と add_facts はリテラル（add_facts は、満たすとみなす要件や、否定して試す結論にも使う）、
+    add_priority は (高, 低) の組で、デフォルトの名前（主張なら Matcha のラベルが名前になる）で書く"""
+    for x in [n for p in add_priority for n in p]:
+        if x not in th.defaults:
+            raise ValueError(_t('add_priority: デフォルト {x} は理論にありません', 'add_priority: the theory has no default {x}', x=x))
     t = copy.copy(th)
     t.defaults = {k: v for k, v in th.defaults.items() if k not in drop_defaults}
-    t.priority = {(a, b) for a, b in th.priority if a in t.defaults and b in t.defaults}
+    t.priority = {(a, b) for a, b in set(th.priority) | set(add_priority) if a in t.defaults and b in t.defaults}
     t.W = [l for l in th.W if l not in drop_facts] + [l for l in add_facts if l not in th.W]
     t.notes = []
     return t
@@ -69,6 +76,21 @@ def consequences(th):
     exts, pref, _ = core.solve(th)
     sk, cr = core.summarize(th, exts, pref)
     return (sk or set()), (cr or set()), len(exts), sum(1 for p in pref if p)
+
+
+def answers(th, lits):
+    """preferred Extension を、リテラルの列 lits に射影したものの集合。公開の関数。
+    一つの射影は lits と同じ長さの組で、l が入っていれば 1、¬l が入っていれば -1、どちらもなければ 0。
+    前提だけで矛盾していれば 'inconsistent'、preferred Extension がなければ 'nopref'"""
+    if core.w_conflicts(th):
+        return 'inconsistent'
+    exts, pref, _ = core.solve(th)
+    if core.INCONSISTENT in exts:
+        return 'inconsistent'
+    use = [E for E, p in zip(exts, pref) if p]
+    if not use:
+        return 'nopref'
+    return frozenset(tuple(1 if l in E else (-1 if -l in E else 0) for l in lits) for E in use)
 
 
 def status(l, sk, cr):
@@ -125,6 +147,7 @@ class Cand:
 KIND_JA = _L({'eval': ('評価', 'evaluation'), 'eval-all': ('評価（判断ごと。すべてのあてはめ）', 'evaluation (the whole judgment, all applications)'),
               'eval-one': ('評価（あてはめ一か所）', 'evaluation (one application)'), 'issue': ('論点', 'issue'), 'reason': ('理由', 'reason'),
               'extra': ('追加のデフォルト', 'added default'), 'claim': ('主張', 'claim'), 'fact': ('事実', 'fact'),
+              'exclusive': ('択一の宣言', 'exclusiveness declaration'),
               'extra-fact': ('追加の事実', 'added fact'), 'fact-仮定': ('事実（仮定）', 'fact (assumption)'),
               'fact-著者の主張': ('事実（著者の主張）', "fact (author's claim)"),
               'supplied-req': ('補った要件（外すと、満たすとみなす）', 'supplied requirement (removing it treats it as met)')})
@@ -140,7 +163,7 @@ def candidates(th, facts=False):
         if d.kind == 'eval':
             multi.setdefault(d.concl[0], []).append(d)
     for d in th.defaults.values():
-        if d.kind in ('eval', 'issue', 'reason', 'extra', 'claim'):
+        if d.kind in ('eval', 'issue', 'reason', 'extra', 'claim', 'exclusive'):
             if d.kind == 'eval':
                 text = th.lit_text(d.concl[0])
                 # 実際に効いた審査（"@評価" などの別名で書かれた review も含む）
@@ -209,6 +232,8 @@ def mark_supplied(th, cands):
             names |= {d.name}
         if c.kind == 'supplied-req':
             names |= req_names(th, c.key[1])
+        if c.kind == 'exclusive':
+            names |= {t for t in sup if th.aliases.get(t) == {th.defaults[c.key[1]].concl[0]}}      # 択一 / exclusive / :: のどの書き方でも
         for t in sup:
             if t in names:
                 c.supplied = True
@@ -229,6 +254,8 @@ def supplied_hint(th, t, where='supplied'):
     l = core.lit_from_text(th, t)
     if l is None:
         return _t('理論にない文言', 'text not in the theory')
+    if abs(l) in getattr(th, 'frame_out', {}):
+        return _t('このフレームでは採らない答えの主張（--frame を外せば、また効く）', 'a claim whose answer is not adopted in this frame (it counts again without --frame)')
     k = th.by_id[abs(l)].kind
     if k in ('concl', 'claim'):
         if sup:
@@ -367,6 +394,87 @@ def sensitivity(th, targets=None, size='auto', facts=False):
                 if l in sk and l not in sk0:
                     appear.append((c.id, l))
     out['appear'] = appear
+
+    # 組で外して初めて成り立つ結論（0.14.0）。調べた組（依存が見つからない結論のために広げた組も含む）から極小の組を取り出す
+    def new_sets(l):
+        found = []
+        for ids in sorted(results, key=lambda x: (len(x), sorted(int(y[1:]) for y in x))):
+            if l not in results[ids][0] or any(T <= ids for T in found):
+                continue
+            if ids not in grid:          # 部分の組を調べ終えていないので、外さなくてよいものを戻して極小にする
+                for x in idsort(ids):
+                    if len(ids) > 1 and l in run([by_id[y] for y in ids - {x}])[0]:
+                        ids = ids - {x}
+            found.append(ids)
+        found = {S for S in found if not any(T < S for T in found)}
+        return sorted((idsort(S) for S in found if len(S) > 1), key=lambda g: (len(g), [int(x[1:]) for x in g]))
+    out['appear_groups'] = [(l, gs) for a in concl_atoms for l in (a, -a) if l not in sk0 for gs in [new_sets(l)] if gs]
+    for l, p in out['per'].items():
+        if p:
+            p['flip_groups'] = new_sets(-l)
+    return out
+
+
+def priority_sensitivity(th):
+    """優先順位の感度（0.14.0）: preferred Extension が分かれている理論で、争うデフォルトの対に優先を一つずつ足して解き直す。
+    争う対は、別々の preferred Extension で働き、相手の側でも前提は満たされていて、一方の結論が他方の正当化を破るもの"""
+    exts, pref, _ = core.solve(th)
+    PE = [E for _, E in preferred_indexed(exts, pref)]
+    sk0, cr0 = core.summarize(th, exts, pref)
+    sk0, cr0 = sk0 or set(), cr0 or set()
+    split = [a.id for a in th.atoms.values() if a.kind == 'concl' and (a.id in cr0 or -a.id in cr0) and not {a.id, -a.id} & sk0]
+    gd = [set(core.generating(th, E)) for E in PE]
+    pairs = {}
+    for i, j in itertools.combinations(range(len(PE)), 2):
+        shared = PE[i] & PE[j]
+
+        def only(x, y):
+            return [d for d in th.defaults.values() if d.name in gd[x] - gd[y] and d.kind != 'answer' and all(p in PE[y] for p in d.pre)]
+
+        def breaks(a, b):
+            S_ = core.fast_closure(variant(th, add_facts=[*shared, *a.concl]), [])
+            return any(-k in S_ for k in b.just)
+        for a in only(i, j):
+            for b in only(j, i):
+                if (a.name, b.name) not in pairs and (b.name, a.name) not in pairs and not {(a.name, b.name), (b.name, a.name)} & set(th.priority) \
+                        and (breaks(a, b) or breaks(b, a)):
+                    pairs[(a.name, b.name)] = True
+    rows = []
+    for a, b in pairs:
+        for hi, lo in ((a, b), (b, a)):
+            sk, cr, _, np = consequences(variant(th, add_priority=[(hi, lo)]))
+            rows.append({'high': hi, 'low': lo, 'n_pref': np,
+                         'holds': [l for x in split for l in (x, -x) if l in sk],
+                         'split': [x for x in split if not {x, -x} & sk and {x, -x} & cr],
+                         'none': [x for x in split if not {x, -x} & cr],
+                         'lost': [l for l in sorted(sk0, key=abs) if th.by_id[abs(l)].kind == 'concl' and l not in sk]})
+    return {'n_pref': len(PE), 'split': split, 'rows': rows}
+
+
+def priority_md(th, res):
+    out = ['', _t('## 優先を一つ足したとき（--priority）', '## Adding one priority (--priority)'), '',
+           _t('preferred Extension を分けている、争うデフォルトの対ごとに、どちらかを優先するとして解き直した結果。一度に足す優先は一つで、組み合わせは調べない。'
+              'どちらを優先すべきかは示さない（原文が優先を言っていれば `:: 優先` で書く）。',
+              'For each pair of contending defaults that splits the preferred Extensions, the theory is solved again with one of them given priority. '
+              'One priority is added at a time; combinations are not tried. This does not show which should prevail (if the source says so, write :: priority).'), '']
+    if not res['rows']:
+        return out + [_t('（preferred Extension が分かれていない）', '(the preferred Extensions do not split)') if res['n_pref'] < 2 else
+                      _t('（争うデフォルトの対が見つからない）', '(no pair of contending defaults was found)')]
+    out += [_t('| 足す優先 | preferred の数 | 決着する結論 | なお分かれる結論 | 成り立たなくなる結論（否定も成り立たない） |',
+               '| priority added | preferred | conclusions settled | still split | no longer holds (nor its negation) |'), '|---|---|---|---|---|']
+
+    def js(ls):
+        return esc(join(q(th.lit_text(l)) for l in ls)) or '—'
+    for x in res['rows']:
+        pr = f'{esc(x["high"])} > {esc(x["low"])}'
+        if not x['n_pref']:
+            out.append(f'| {pr} | 0 | ' + _t('（preferred Extension がなくなる。ほかの優先と循環する）', '(no preferred Extension is left: the priority conflicts with others)') + ' | — | — |')
+            continue
+        out.append(f'| {pr} | {x["n_pref"]} | {js(x["holds"])} | {js(x["split"])} | {js(x["none"])} |')
+    lost = [x for x in res['rows'] if x['n_pref'] and x['lost']]
+    for x in lost:
+        out.append(_t('\n（{p} を足すと、もとは成り立っていた {c} が成り立たなくなる）', '\n(adding {p} defeats {c}, which held before)',
+                      p=f'{x["high"]} > {x["low"]}', c=join(q(th.lit_text(l)) for l in x['lost'])))
     return out
 
 
@@ -567,6 +675,17 @@ def sensitivity_md(th, res, path, full=False):
 
     def ids(xs, partial=()):
         return ', '.join(x + (PARTIAL_MARK[0] if x in partial else '') for x in xs) if xs else '—'
+
+    def sets(gs):
+        lim = len(gs) if full else 8
+        return '; '.join('{' + ', '.join(g) + '}' for g in gs[:lim]) \
+            + (_t('; ほか {n} 組（--full ですべて）', '; {n} more sets (all with --full)', n=len(gs) - lim) if len(gs) > lim else '')
+
+    def flips(p):
+        gs = p.get('flip_groups', [])
+        if gs and gs == sorted(p['groups'], key=lambda g: (len(g), [int(x[1:]) for x in g])):
+            return '; '.join(([ids(p['flips'])] if p['flips'] else []) + [_t('左の組のどれでも', 'any of the sets to the left')])
+        return '; '.join(x for x in (ids(p['flips']) if p['flips'] else '', sets(gs)) if x) or '—'
     for l in res['targets']:
         p = res['per'][l]
         if p is None:
@@ -576,7 +695,7 @@ def sensitivity_md(th, res, path, full=False):
         pn = path_note(p, res)
         if pn and is_product(p):
             groups += _t('。', '. ') + pn
-        out.append(f'| {esc(th.lit_text(l))} | {STATUS_JA[res["base"][l]]} | {ids(p["singles"], p.get("partial", ()))} | {groups} | {ids(p["flips"])} | {ids(p["support"])} | {p["explored"]} |')
+        out.append(f'| {esc(th.lit_text(l))} | {STATUS_JA[res["base"][l]]} | {ids(p["singles"], p.get("partial", ()))} | {groups} | {flips(p)} | {ids(p["support"])} | {p["explored"]} |')
     # 疑わしい評価への依存: 単独で必要なものと、組の一員にすぎないものを分ける
     dep1, depg = {}, {}
     for l in res['targets']:
@@ -632,7 +751,7 @@ def sensitivity_md(th, res, path, full=False):
                        '**Texts in [ai] supplied that match no candidate** (use the text of an evaluation, claim, fact or requirement): ')
                 + supplied_unresolved_text(th)]
     out += ['', _t('## 外すと新たに成り立つ結論（非単調性）', '## Conclusions that appear when a premise is removed (non-monotonicity)'), '']
-    if not res['appear']:
+    if not res['appear'] and not res.get('appear_groups'):
         out.append(_t('（なし）', '(none)'))
     for cid, l in res['appear']:
         if cands[cid].kind == 'supplied-req':
@@ -642,6 +761,11 @@ def sensitivity_md(th, res, path, full=False):
             continue
         out.append(_t('- {i} を外すと{c}が成り立つ（{x} が、それを打ち消していた）', '- removing {i} makes {c} hold ({x} was blocking it)',
                       i=cid, c=Q(th.lit_text(l)), x=cands[cid].text))
+    for l, gs in res.get('appear_groups', []):
+        out.append(_t('- 組で外すと{c}が成り立つ（極小の組。どれか一つを外すだけでは足りない）: {s}',
+                      '- removing a set makes {c} hold (minimal sets; removing only one member is not enough): {s}', c=Q(th.lit_text(l)), s=sets(gs)))
+    out.append(_t('\n（範囲: 上の「候補 …」の行に書いた大きさの組と、依存が見つからない結論のために広げた組。より大きな組で新たに成り立つ結論は、ここには出ない）',
+                  '\n(Scope: sets of the sizes stated under “Base theory” above, plus the sets tried for conclusions with no dependency found. Conclusions appearing only with larger sets are not listed)'))
     shared = [f'- {c.id}' + (' ' if _en() else '') + f'{Q(c.text)}'
               + _t('（あてはめ {n} か所: {s}）: あてはめを一か所ずつ外しても {k} は残るが、判断ごと外すと成り立たなくなる。この判断が複数の経路に共通する弱点である',
                    ' ({n} applications: {s}): removing the applications one at a time leaves {k} standing, but removing the whole judgment defeats it. '
@@ -679,7 +803,13 @@ def cmd_sensitivity(args):
         if errs:
             raise SystemExit(_t('対象を解決できません: ', 'cannot resolve the targets: ') + '; '.join(errs))
     res = sensitivity(th, targets, args.size, args.facts)
-    md = with_scenario(args, sensitivity_md(th, res, args.file, full=getattr(args, 'full', False)))
+    md = sensitivity_md(th, res, args.file, full=getattr(args, 'full', False))
+    if getattr(args, 'priority', False):
+        md += '\n' + '\n'.join(priority_md(th, priority_sensitivity(th)))
+    if getattr(args, 'additions', False):
+        ad = core.additions_module()
+        md += '\n' + '\n'.join(ad.additions_md(th, ad.additions(th, targets), full=getattr(args, 'full', False)))
+    md = with_scenario(args, md)
     if args.output:
         open(args.output, 'w', encoding='utf-8').write(md + '\n')
         print(_t('{o} を書き出しました', 'wrote {o}', o=args.output))
@@ -754,6 +884,8 @@ def connective_sensitivity(th, mf):
             th2 = core.build_from_docs(mf2, th.ai, th.files, th.docs)
             if getattr(th, 'scenario_sc', None):        # --scenario: 作り直した理論にも同じシナリオをかける
                 th2 = core.scenario_theory(mf2, th2, th.scenario_sc['name'])
+            if getattr(th, 'frame_ids', None):          # --frame も同じ
+                th2 = core.frames_module().frame_theory(th2, th.frame_ids)
             new, _, _ = concl_status(th2)
             dep2 = {t: v for t, v in dependency(th2).items() if t in finals}
         finally:
@@ -947,6 +1079,139 @@ def review_note(th, c):
     return ''
 
 
+def answer_state(th, x, E):
+    """論点の答えが、Extension E で採られたか: 論点を要件に持つ主張が成り立つかで決める。
+    adopted 採られた / defeated 中身も要件もそろうのに退けられた / unmet ほかの要件が足りない / fails 答えの中身が成り立たない
+    / outside フレーム（--frame）で採らないとした答え"""
+    if x['owner'] in getattr(th, 'frame_out', {}):
+        return 'outside'
+    if x['q'] not in E:
+        return 'fails'
+    if x['owner'] is None or x['owner'] in E:
+        return 'adopted'
+    d = next((d for d in th.defaults.values() if d.kind == 'claim' and d.concl[0] == x['owner']), None)
+    return 'defeated' if d is not None and all(p in E for p in d.pre) else 'unmet'
+
+
+ANSWER_JA = _L({'adopted': ('採られた', 'adopted'), 'defeated': ('退けられた', 'defeated'),
+                'unmet': ('ほかの要件が足りない', 'another requirement is missing'), 'fails': ('答えの中身が成り立たない', 'the answer itself fails'),
+                'outside': ('採らない（フレームの外）', 'not adopted (outside the frame)')})
+
+
+def owner_name(th, l):
+    """主張の短い名前（ラベル。なければ主張の文言）"""
+    return next((k for k, v in th.labels.items() if v == l), None) or th.lit_text(l)
+
+
+def preferred_indexed(exts, pref):
+    return [(i, E) for i, (E, p) in enumerate(zip(exts, pref), 1) if p and E != INCONSISTENT]
+
+
+def same_question_lines(th, exts, pref):
+    """同じ文言の論点（? …）に、複数の主張が答えているとき、問いごとに答えを並べ、preferred Extension ごとに採られたかを示す"""
+    groups = {}
+    for x in getattr(th, 'issue_status', []):
+        if x['owner'] is not None:
+            groups.setdefault(x['bare'], []).append(x)
+    PE = preferred_indexed(exts, pref)
+    out = []
+    for bare, xs in groups.items():
+        owners = list(dict.fromkeys(x['owner'] for x in xs))
+        if len(owners) < 2 or not PE:
+            continue
+        if not out:
+            out = ['', _t('## 同じ問いへの答え', '## Answers to the same question'), '',
+                   _t('同じ文言の論点（?）をまとめたもの。「採られた」は、その答えを要件に持つ主張が、その preferred Extension で成り立つこと。'
+                      '「退けられた」は、要件はそろっているが、対立する主張のために成り立たないこと。',
+                      'Issues (?) with the same wording are grouped. “Adopted” means that the claim requiring the answer holds in that preferred Extension; '
+                      '“defeated” means that its requirements are met but an opposing claim keeps it from holding.')]
+        states = {i: [answer_state(th, x, E) for x in xs] for i, E in PE}
+        wide = len(PE) <= 6
+        kinds = [k for k in ('adopted', 'defeated', 'unmet', 'fails', 'outside') if k in ('adopted', 'defeated') or any(k in v for v in states.values())]
+        cols = [f'E{i}' for i, _ in PE] if wide else [ANSWER_JA[k] for k in kinds]
+        out += ['', f'### {bare}', '',
+                '| ' + ' | '.join([_t('答え（主張）', 'answer (claim)'), _t('規範（=>）', 'norm (=>)'), _t('主張の結論', 'conclusion of the claim')] + cols) + ' |',
+                '|' + '---|' * (3 + len(cols))]
+        for n, x in enumerate(xs):
+            d = next((d for d in [*th.defaults.values(), *getattr(th, 'frame_dropped', {}).values()] if d.kind in ('claim', 'failure') and x['owner'] in map(abs, d.just) and len(d.concl) > (d.kind == 'claim')), None)
+            c = th.lit_text(d.concl[1] if d.kind == 'claim' else d.concl[0]) if d is not None else '—'
+            cells = [ANSWER_JA[states[i][n]] for i, _ in PE] if wide else \
+                [', '.join(f'E{i}' for i, _ in PE if states[i][n] == k) or '—' for k in kinds]
+            out.append('| ' + ' | '.join(esc(t) for t in [owner_name(th, x['owner']), x['norm'] or '—', c] + cells) + ' |')
+        ex = [e for e in th.exclusives if len(set(e['members']) & set(owners)) >= 2 and any(e['atom'] in d.concl for d in th.defaults.values())]
+        out.append('')
+        if ex:
+            def src(e):
+                at = '[extra]' if e['extra'] else where(th, e['line'], e['file'])
+                sup = e['extra'] or th.lit_text(e['atom']) in supplied_texts(th)
+                return _t('（{a}{s}）', ' ({a}{s})', a=at, s=_t('。補った前提', ', supplied') if sup else '')
+            out.append(_t('択一の宣言: ', 'Declared exclusive: ') + join(q(th.lit_text(e['atom'])) + src(e) for e in ex))
+        else:
+            out.append(_t('択一の宣言はない（答えどうしが両立すれば、一緒に採られる）', 'No exclusiveness is declared (compatible answers can be adopted together)'))
+    return out
+
+
+def scenario_opt(nm):
+    """このシナリオを指すコマンドの引数"""
+    if not nm:
+        return ''
+    return ' --scenario ' + (shlex.quote(nm) if re.search(r'["$`\\!\s]', nm) else nm)
+
+
+def issues_behind(th, exts, pref, l):
+    """結論 l の導出（l を含む preferred Extension での、すべての根拠）が通る論点のうち、答えの十分さが ok と審査されていないもの。
+    論点の答えの評価は結論を止めないので、足りないとした論点を通っていることを、結論のところで見えるようにする（0.11.0）"""
+    iss = {}
+    for x in getattr(th, 'issue_status', []):
+        iss.setdefault(x['q'], []).append(x)
+    if not iss:
+        return []
+    heads = {}
+    for r in th.rules:
+        heads.setdefault(r.head, []).append(r.body)
+    seen = set()
+    for _, E in preferred_indexed(exts, pref):
+        if l not in E:
+            continue
+        gd = set(core.generating(th, E))
+        by = {}
+        for d in th.defaults.values():
+            if d.name in gd:
+                for c in d.concl:
+                    by.setdefault(c, []).append(d.pre)
+        done, todo = set(), [l]
+        while todo:
+            a = todo.pop()
+            if a in done:
+                continue
+            done.add(a)
+            for body in heads.get(a, []) + by.get(a, []):
+                if all(b in E for b in body):
+                    todo += body
+        seen |= done
+    return [x for q_, xs in iss.items() if q_ in seen for x in xs if x['review'] != 'ok']
+
+
+def issues_note(th, exts, pref, l):
+    """結論の表の注意: 答えとして足りない・疑わしい・未審査の論点を通っていること"""
+    xs = issues_behind(th, exts, pref, l)
+    out = []
+    for st, ja, en in (('reject', '**答えとして足りない（reject）とした論点を通っている**: ', '**goes through an issue whose answer was judged insufficient (reject)**: '),
+                       ('doubtful', '答えとして足りるか疑わしい（doubtful）論点を通っている: ', 'goes through an issue whose answer is of doubtful sufficiency: ')):
+        ys = [x['key'] for x in xs if x['review'] == st]
+        if ys:
+            out.append(_t(ja, en) + join(q(y) for y in ys[:3]) + (_t(' ほか {n} 個', ' and {n} more', n=len(ys) - 3) if len(ys) > 3 else ''))
+    n = sum(1 for x in xs if x['review'] is None)
+    if n:
+        out.append(_t('答えとして足りるか未審査の論点 {n} 個を通っている', 'goes through {n} issue(s) whose sufficiency as an answer is unreviewed', n=n))
+    return out
+
+
+def supplied_texts(th):
+    """[ai] の supplied に書かれた文言が指す原子の文言"""
+    return {th.lit_text(l) for t in getattr(th, 'supplied', {}) for l in th.aliases.get(t, ())} | set(getattr(th, 'supplied', {}))
+
+
 def issue_answer_lines(th, exts, pref):
     """論点の答えの十分さ（論点ごとの「答えとして足りる」の評価。@ がなければ自動で作る）"""
     iss = getattr(th, 'issue_status', [])
@@ -964,7 +1229,14 @@ def issue_answer_lines(th, exts, pref):
         st = x['review'] or _t('未審査', 'unreviewed')
         ev = _t('@ なし（自動）', 'no @ (automatic)') if x.get('auto') else join('@' + e for _, e in x['evals'])
         miss = (_t('。書かれていないもの: ', '. Not written: ') + join(x['missing'])) if x['missing'] else ''
-        out.append(f'- {q(x["key"])} 〔{st}〕 {ev}: ' + _t('論点の中身は{h}', 'the issue itself {h}', h=hold) + miss
+        # 論点の中身が成り立っても、その答えを使う主張が退けられていれば、答えは採られていない
+        lost = [f'E{i}' for i, E in preferred_indexed(exts, pref) if answer_state(th, x, E) == 'defeated']
+        rej = (_t('。ただし、この答えを使う主張{k}は {e} で退けられる', '. However, the claim using this answer, {k}, is defeated in {e}',
+                  k=q(owner_name(th, x['owner'])), e=', '.join(lost)) if lost else '')
+        if x['owner'] in getattr(th, 'frame_out', {}):
+            rej = _t('。ただし、この答えを使う主張{k}は、このフレームでは採らない', '. However, the claim using this answer, {k}, is not adopted in this frame',
+                     k=q(owner_name(th, x['owner'])))
+        out.append(f'- {q(x["key"])} 〔{st}〕 {ev}: ' + _t('論点の中身は{h}', 'the issue itself {h}', h=hold) + rej + miss
                    + (_t('。AI の理由: {w}', '. AI’s reason: {w}', w=x['note']) if x['note'] else '')
                    + _t('（{l}）', ' ({l})', l=where(th, x['line'], x['file'])))
     rest = len(iss) - len(shown)
@@ -1014,6 +1286,12 @@ def summary_md(th, mf, path):
             _t('| 結論 | 成否 | 対立する命題 | 決め手になる争いうる前提（単独で外すと成り立たなくなる） | 注意 |',
                '| conclusion | status | opposing proposition | decisive contestable premises (removing alone defeats it) | notes |'),
             '|---|---|---|---|---|']
+    ad = core.additions_module()
+    adds = ad.additions(th, [l for l in shown[:12] if l in sk])
+    if adds['cands'] and adds['targets']:
+        out.insert(out.index(_t('## 最終的な結論', '## Final conclusions')) - 1,
+                   _t('- 足すと覆る事実の範囲: {s}。書かれていない事実は調べていない（詳しくは mext sensitivity --additions）。',
+                      '- Scope of facts whose addition overturns a conclusion: {s}. Facts not written in the theory are not considered (see mext sensitivity --additions).', s=ad.scope_text(adds)))
     contested = {}
     for l in shown[:12]:
         st0 = status(l, sk, cr)
@@ -1064,6 +1342,11 @@ def summary_md(th, mf, path):
                             'Check whether the source prefers one side (if so, write :: priority; if it leaves the question open, that is the state of its argument). '
                             'The decisive column lists premises whose removal leaves no preferred Extension containing it (dependencies within that reading)',
                             a=', '.join(ins), b=', '.join(outs)))
+            ex = [cid for cid, x in res.get('appear', []) if x == l and cands[cid].kind in ('exclusive', 'extra')
+                  and any(e['atom'] in th.defaults[cands[cid].key[1]].concl for e in th.exclusives)]
+            if ex:
+                notes.append(_t('**分かれるのは択一の宣言（{i}）のため**で、外すとすべての preferred Extension で成り立つ',
+                                '**it splits because of the exclusiveness declaration ({i})**; without it, it holds in every preferred Extension', i=', '.join(ex)))
         elif st0 != 'holds' and [cid for cid, x in res.get('appear', []) if x == l and cands[cid].kind == 'supplied-req']:
             sr = [cid for cid, x in res['appear'] if x == l and cands[cid].kind == 'supplied-req']
             notes.append(_t('**書き起こした者が補った要件（{i}）のために成り立たない**。それを満たすとみなすと成り立つ',
@@ -1071,6 +1354,10 @@ def summary_md(th, mf, path):
         elif st0 != 'holds':
             notes.append(_t('成り立たない理由（要件の不足、例外による阻却、対立する主張など）は mext explain でたどれる（下の「成り立たない理由をたどる」）',
                             'mext explain shows why it does not hold (missing requirements, defeat by an exception, an opposing claim, etc.; see “Tracing why conclusions do not hold” below)'))
+        if adds['per'].get(l):
+            notes.append(_t('**足すと覆る事実がある**（{n} 組。反対の事実が示されていないことに頼っている）', '**adding facts not stated so far overturns it** ({n} set(s); it relies on no contrary fact having been shown)',
+                            n=len(adds['per'][l])))
+        notes += issues_note(th, exts, pref, l)
         out.append(f'| {esc(th.lit_text(l))} | {st} | {opp} | {esc(keys)} | {esc(_t("。", ". ").join(notes))} |')
     if len(finals) > 12:
         out.append(_t('\n（ほか {n} 個。mext sensitivity で全部を見る）', '\n({n} more; see mext sensitivity for all)', n=len(finals) - 12))
@@ -1120,6 +1407,7 @@ def summary_md(th, mf, path):
                        + _t('（{l}{s}）', ' ({l}{s})', l=where(th, line, af), s=(' / ' + sn) if sn else ''))
         out.append(_t('（doubtful でも推論は止まらない。争うなら、あてはめを `事実@評価` の形に書き直すと、感度分析で外せる）',
                       '(doubtful does not stop inference. To contest it, rewrite the application as `fact@evaluation` so that the sensitivity analysis can remove it)'))
+    out += same_question_lines(th, exts, pref)
     out += issue_answer_lines(th, exts, pref)
     sj = shared_judgments(res)
     if sj:
@@ -1134,10 +1422,9 @@ def summary_md(th, mf, path):
     # 導出のたどり方（最終的な結論ごとに、それを含む preferred Extension で explain する）
     cmds, ncmds = [], []
     scn = getattr(th, 'scenario_sc', None)
-    opt = ''
-    if scn:
-        nm = scn['name']
-        opt = ' --scenario ' + (shlex.quote(nm) if re.search(r'["$`\\!\s]', nm) else nm)
+    opt = scenario_opt(scn['name'] if scn else None)
+    if getattr(th, 'frame_names', None):
+        opt += core.frames_module().frame_opt(th)
     prefs = [i for i, (E, p) in enumerate(zip(exts, pref), 1) if p and E != INCONSISTENT]
     for l in shown[:6]:
         idx = [i for i in prefs if l in exts[i - 1]]
@@ -1172,8 +1459,12 @@ def summary_md(th, mf, path):
 
 
 def cmd_summary(args):
-    mf, th, _ = load(args.file, getattr(args, 'scenario', None))
-    md = with_scenario(args, summary_md(th, mf, args.file))
+    mf, th, _ = load(args.file, getattr(args, 'scenario', None), getattr(args, 'frame', None))
+    md = summary_md(th, mf, args.file)
+    if getattr(th, 'frame_names', None):
+        head, _, rest = md.partition('\n')
+        md = head + '\n\n' + core.frames_module().frame_note(th) + '\n' + rest
+    md = with_scenario(args, md)
     if args.output:
         open(args.output, 'w', encoding='utf-8').write(md + '\n')
         print(_t('{o} を書き出しました', 'wrote {o}', o=args.output))
@@ -1315,7 +1606,7 @@ def lint(th, mf, exts=None, pref=None):
         for n in walk(doc):
             if n.kind == 'ref':
                 refs.add(n.head)
-            if n.kind == 'priority':
+            if n.kind in ('priority', 'exclusive'):
                 refs.update(n.head)
             for e in getattr(n, 'excepts', []) or []:
                 refs.add(e)
@@ -1665,6 +1956,9 @@ def diff_md(pa, pb, ta, tb, mfa, mfb, kinds, sens=True):
             out.append(f'- {q(x)}')
             out += [_t('  - 依存しなくなった: ', '  - no longer depends on: ') + y for y in gone]
             out += [_t('  - 新たに依存する: ', '  - newly depends on: ') + y for y in new_]
+    xa, xb = ({t.lit_text(e['atom']) for e in t.exclusives} for t in (ta, tb))
+    if xa != xb:
+        out += ['', _t('## 択一の宣言', '## Exclusiveness declarations'), ''] + [f'- ＋ {x}' for x in sorted(xb - xa)] + [f'- － {x}' for x in sorted(xa - xb)]
     if ta.priority != tb.priority:
         out += ['', _t('## 優先順位', '## Priorities'), ''] + [f'- ＋ {a} > {b}' for a, b in sorted(tb.priority - ta.priority)] \
             + [f'- － {a} > {b}' for a, b in sorted(ta.priority - tb.priority)]
@@ -1883,10 +2177,13 @@ def add_parsers(sub):
     p.add_argument('--target', action='append', help='対象の結論（何度でも指定できる。既定は懐疑的帰結と、一部の Extension でだけ成り立つ結論） / target conclusion (repeatable)')
     p.add_argument('--size', default='auto', help="同時に外す前提の数の上限（整数か auto） / max number of premises removed together (integer or auto)")
     p.add_argument('--facts', action='store_true', help='Matcha の事実（W）も候補にする / also use the facts in W as candidates')
+    p.add_argument('--additions', action='store_true', help='まだ言われていない事実を足すと覆る結論と、その極小の組も示す / also show which conclusions are overturned by adding facts not stated so far')
+    p.add_argument('--priority', action='store_true', help='分かれている結論について、争う対に優先を一つずつ足した結果も示す / also show the effect of adding one priority to each contending pair')
     p.add_argument('--full', action='store_true', help='組を省略せずにすべて示す / list every set without abbreviation')
     p.add_argument('-o', '--output')
     p = sub.add_parser('summary', help='一画面の要約 / one-screen summary of final conclusions, decisive premises and the scope of verification')
     p.add_argument('file')
+    p.add_argument('--frame', action='append', help='同じ問いへの答えの一つに立って調べる（mext frames の番号かラベル。何度でも） / analyze under one answer to a shared question (label or number from mext frames; repeatable)')
     p.add_argument('--scenario', help='[scenario 名前] の事実の組をかけた理論について調べる / analyze the theory under a scenario')
     p.add_argument('-o', '--output')
     p = sub.add_parser('connectives', help='結び方の感度 / sensitivity to AND / OR connectives')

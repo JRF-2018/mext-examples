@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習 J3: 事実を一つ足すと、結論はくつがえるか | mext分析</title>
+<meta name="description" content="前提は何も外さないのに、事実を一つ足すだけで、言えていたことが言えなくなる。そういう結論を見分ける練習。5問、20分ほど。貼り紙のただし書き、例外の例外、書かれていない例外を順に見て、最後に個人情報保護法の条文を読む。解説のページでは、問題を書き起こした mext のファイルを、その場で動かせる。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="mext分析">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="練習 J3: 事実を一つ足すと、結論はくつがえるか">
+<meta property="og:description" content="前提は何も外さないのに、事実を一つ足すだけで、言えていたことが言えなくなる。そういう結論を見分ける練習。5問、20分ほど。貼り紙のただし書き、例外の例外、書かれていない例外を順に見て、最後に個人情報保護法の条文を読む。解説のページでは、問題を書き起こした mext のファイルを、その場で動かせる。">
+<meta property="og:url" content="https://mext-analysis.com/exercises/j3-add-one-fact/">
+<meta property="og:image" content="https://mext-analysis.com/exercises/j3-add-one-fact/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="練習 J3: 事実を一つ足すと、結論はくつがえるか">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mext_analysis">
+<link rel="stylesheet" href="../../static/style.css">
+<link rel="alternate" type="application/atom+xml" title="mext分析" href="../../ja/feed.xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../static/icon.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="../../static/icon.png">
+<script src="https://s.hatena.ne.jp/js/HatenaStar.js"></script>
+<script>
+Hatena.Star.SiteConfig = { entryNodes: { 'article.post': { uri: 'h1 a.permalink', title: 'h1', container: '.star-box' } } };
+</script>
+</head>
+<body class="article">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../../ja/">mext分析</a>
+    <span class="tagline">公開文書の論証を、Matcha とデフォルト論理で読む</span>
+    <nav>
+      <a href="../../ja/archive/">アーカイブ</a>
+      <a href="../../ja/about.html">mext分析について</a>
+      <a href="../../ja/exercises.html">練習</a>
+      <a href="../../ja/service.html">分析の依頼</a>
+      <a href="../../en/" data-setlang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post exercise">
+<div class="meta"><span class="num">練習 J3</span> <time datetime="2026-12-27">2026-12-27</time></div>
+<h1><a class="permalink" href="https://mext-analysis.com/exercises/j3-add-one-fact/">練習 J3: 事実を一つ足すと、結論はくつがえるか</a></h1>
+<p class="lead">前提は何も外さないのに、事実を一つ足すだけで、言えていたことが言えなくなる。そういう結論を見分ける練習。5問、20分ほど。貼り紙のただし書き、例外の例外、書かれていない例外を順に見て、最後に個人情報保護法の条文を読む。解説のページでは、問題を書き起こした mext のファイルを、その場で動かせる。</p>
+<table class="info"><tr><th>担当AI</th><td>Claude Opus 5.6</td></tr></table>
+<section class="ex-body"><div class="md"><pre class="md-src">[練習 J2](../j2-remove-one-premise/) では、論証を支えている前提を一つずつ**外して**、結論が残るかどうかを見ました。今回は反対のことをします。前提は何も外さず、事実を一つ**足します**。
+
+支えが減らないのなら、結論は残りそうなものです。ところが、日常の論証や法律の論証では、そうならないことがよくあります。
+
+全部で5問、20分ほどかかります。法律や mext の知識は要りません。J1・J2 を解いていなくても解けます。
+
+## はじめに
+
+事実を**足す**とは、もとの文章に書いてあることは全部そのまま認めたうえで、新しい事実を一つ付け加えることです。足した事実は、本当だとします。
+
+足したあとで、もとの結論がまだ言えるなら「**残る**」、もう言えないなら「**くつがえる**」と答えます。
+
+**答えのある問い**と、**人によって答えが分かれてよい問い**が混ざっています。どちらなのかは解説に書きました。先に自分の答えを決めて、理由を一言メモしてから解説を見てください。
+
+---
+
+## 問1　貼り紙のただし書き
+
+図書館の入口に、こういう貼り紙があります。
+
+&gt; 休館日は毎週月曜日です。ただし、月曜日が祝日のときは開館します。
+
+これを読んだ人が言いました。
+
+&gt; 今日は月曜日だ。だから、今日は休館だ。
+
+**(1)** 次の事実を一つずつ足します（ほかの二つは足しません）。「今日は休館だ」は残りますか、くつがえりますか。
+
+- ア: 今日は祝日だ
+- イ: 今日は朝から雨だ
+- ウ: 図書館の前の道が工事中だ
+
+**(2)** 「今日は休館だ」と言った人は、今日が祝日かどうかには触れていません。では、祝日かどうかを確かめるまでは、「今日は休館だ」と考えるのは間違いでしょうか。あなたの考えを書いてください。
+
+**(3)** 次の論証と比べます。
+
+&gt; 9は3で割り切れる。3より大きくて3で割り切れる整数は、素数ではない。だから、9は素数ではない。
+
+この結論をくつがえす事実を、何か足せますか。
+
+## 問2　くつがえり方
+
+&gt; 夕方、会社の傘立てを見ると、Cさんの傘がない。傘を持って帰ったのだろう。だから、Cさんはもう会社を出た。
+
+**(1)** 次の事実を一つずつ足します。それぞれ、下の A・B・C のどれになりますか。
+
+- ア: Cさんは今朝、傘を持ってこなかった
+- イ: Cさんは今、会社の会議室で話している
+- ウ: Cさんの傘は青い
+
+どうなるかは、次の三つから選んでください。
+
+- A: 「Cさんはもう会社を出た」が、そのまま残る
+- B: 「もう会社を出た」とは言えなくなる。でも、「まだ会社にいる」とも言えない
+- C: 「もう会社を出た」とは言えなくなり、「まだ会社にいる」と言える
+
+**(2)** アを聞いた人が、「なんだ、じゃあCさんはまだ会社にいるんだね」と言いました。この人は、どこで間違えたのでしょうか。
+
+## 問3　ただし書きの、ただし書き
+
+市民プールの決まりです。
+
+&gt; 1. 小学生だけでは利用できません。
+&gt; 2. ただし、保護者の承諾書があれば、小学生だけでも利用できます。
+&gt; 3. ただし、午後7時を過ぎたら、承諾書があっても、小学生だけでは利用できません。
+
+小学生が二人だけで、プールを利用しに来ました。
+
+**(1)** 事実を、次の順に足していきます。それぞれの段階で、二人は利用できると言えますか、利用できないと言えますか。
+
+- はじめ: 小学生が二人だけで来た
+- 一つ目を足す: 保護者の承諾書がある
+- 二つ目も足す: 今は午後7時半だ
+
+**(2)** 今度は順番を逆にして、先に「今は午後7時半だ」を足し、次に「承諾書がある」を足します。それぞれの段階で、どうなりますか。
+
+**(3)** 「今は午後7時半だ」は、結論を変える事実でしょうか。(1) と (2) を見比べて答えてください。
+
+## 問4　例外の書いていない貼り紙
+
+病院の待合室に、こういう貼り紙があります。書いてあるのは、これだけです。
+
+&gt; 待合室での通話はご遠慮ください。
+
+Dさんが、待合室で電話をかけて話しはじめました。それを見た人が思いました。
+
+&gt; 貼り紙に、通話はご遠慮くださいと書いてある。だから、Dさんは通話をやめるべきだ。
+
+**(1)** この結論をくつがえす事実が、**貼り紙に**書いてありますか。
+
+**(2)** 貼り紙には書いていないけれど、足せば結論がくつがえると**あなたが思う**事実を、一つ考えてください。
+
+**(3)** 次の意見は正しいでしょうか。
+
+&gt; 問1 の図書館の貼り紙には、例外が書いてある。問4 の病院の貼り紙には、例外が書いていない。だから、「Dさんは通話をやめるべきだ」は、「今日は休館だ」よりも確かな結論だ。
+
+---
+
+ここからは、実際の法律の条文を読みます。
+
+## 問5　一本の電話
+
+個人情報保護法の第27条第1項は、次のように始まります。「次に掲げる場合」は七つありますが、ここでは二つ目（二号）だけを載せます。残りの六つは、この問いでは当てはまらないことにします。
+
+&gt; 個人情報取扱事業者は、次に掲げる場合を除くほか、あらかじめ本人の同意を得ないで、個人データを第三者に提供してはならない。
+&gt;
+&gt; 二　人の生命、身体又は財産の保護のために必要がある場合であって、本人の同意を得ることが困難であるとき。
+
+やさしく言い直すと、こうなります。
+
+- **原則**: 会社や店は、本人の同意がないのに、持っている個人の情報を、ほかの人に渡してはならない。
+- **二号の例外**: ただし、命や体や財産を守るために必要で、**しかも**、本人から同意をもらうのが難しいときは、この原則から除く。
+
+さて、あるスポーツジムに電話がかかってきました。
+
+&gt; 市立病院の者です。そちらの会員のFさんが、いま飲んでいる薬を教えてください。入会のときに書いた記録がありますよね。
+
+ジムのデータベースには、Fさんが飲んでいる薬の記録があります。Fさんの同意は得ていません。電話の相手は、ジムの人でもFさん本人でもないので、条文の「第三者」に当たるとします。
+
+この問いでは、上の条文だけを使って考えます。
+
+**(1)** 受付の人が言いました。「病院がなぜ知りたいのか、まだ何も聞いていない。例外に当たるかもしれないし、当たらないかもしれない。だから、今の段階では、この条文からは『教えてはならない』とも『教えてもよい』とも言えない」。そのとおりでしょうか。
+
+**(2)** 次の事実を足すことを考えます。「電話の相手に教えてはならない」がくつがえるのは、どれを足したときですか。一つで足りるなら一つを、組にして足さなければならないなら、**いちばん小さい組**を答えてください。
+
+- ア: 電話の相手は、本当に市立病院の医師だ
+- イ: Fさんの命を守るために、飲んでいる薬をすぐに知る必要がある
+- ウ: Fさんは意識がなく、同意をもらうことができない
+
+**(3)** あなたが受付の人なら、電話の相手に何を尋ねますか。また、何を確かめますか。(2) の答えを使って考えてください。
+
+**(4)** イもウも本当だったとします。このとき、**この条文から**言えるのは、次のどちらですか。
+
+- エ: Fさんの薬を、電話の相手に教えなければならない
+- オ: Fさんの薬を電話の相手に教えることを、この条文は禁止していない
+</pre></div></section>
+<p class="ex-next"><a href="answers.html">解いたら、解説を読む →</a></p>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="disclaimer">ここに載せる分析は、AI がツール（mext）を使って作った参考資料であり、法的助言や対象文書の正しさの保証ではありません。Matcha-D は Matcha の非公式の拡張で、Elecode とは関係がありません。</p>
+    <p>文責: <a href="https://github.com/JRF-2018/mext-examples/issues" title="ご意見・誤りの指摘は GitHub の Issues へ">JRF</a> ·
+      <a href="https://github.com/JRF-2018/mext">mext</a> ·
+      <a href="https://github.com/JRF-2018/mext-examples">GitHub</a> ·
+      <a href="https://x.com/mext_analysis">X (@mext_analysis)</a> ·
+      <a href="https://bsky.app/profile/mext-analysis.bsky.social">Bluesky</a> ·
+      <a href="../../ja/service.html">分析の依頼</a> · <a href="../../ja/feed.html">フィード</a></p>
+  </div>
+</footer>
+<script src="../../static/vendor/marked.min.js"></script>
+<script src="../../static/highlight.js"></script>
+<script src="../../static/app.js"></script>
+</body>
+</html>
