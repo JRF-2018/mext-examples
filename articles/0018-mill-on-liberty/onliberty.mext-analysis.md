@@ -35,7 +35,7 @@ These hold for the transcription (onliberty.core.matcha and the chapter files); 
 - The bridge: `onliberty.ch5.matcha` ("The unsafe bridge"), the scenario `bridge-unsafe`, and the alternative files.
 - The slave sale: `onliberty.ch5.matcha` ("Selling oneself as a slave" and "The wider application of the same reasons"), and the scenario `slave-sale`.
 - What the expansion changed: [the comparison with the skeleton](onliberty.vs-skeleton.md).
-- To run the cases yourself in the browser, use `python3 -m mext scenarios onliberty.mext`, which is quick. `summary` with `--scenario` works too, but can take a few minutes in the browser; its output for four of the cases is already among the files.
+- To run the cases yourself in the browser, use `python3 -m mext scenarios onliberty.mext` for all of them at once, or `python3 -m mext summary onliberty.mext --scenario slave-sale` for one; the output for four of the cases is already among the files.
 
 ## 1. The book's argument, in outline
 
@@ -146,4 +146,4 @@ The memo predicted that the ordinary case would stay "no"; that children and the
 
 ## Appendix: files and audit
 
-The main files are onliberty.mext with onliberty.core.matcha, onliberty.ch1.matcha, onliberty.ch4.matcha and onliberty.ch5.matcha; the [ledger](onliberty.outline.md), the [summary](onliberty.summary.md), the [sensitivity report](onliberty.sensitivity.md), the [scenarios](onliberty.scenarios.md), the [differences by stage](onliberty.diff.md), and the memo. The procedure audit shows no failures; it lists no transcription memo, because it looks for one named after each .matcha file, while this memo is named onliberty.matcha.md. An audit pass shows only that the steps were recorded, not that the transcription or the reviews are right. A Lean check of the listed set (onliberty.lean) passes; it confirms that the listed set is an Extension of the written theory, and nothing about whether the transcription is faithful.
+The main files are onliberty.mext with onliberty.core.matcha, onliberty.ch1.matcha, onliberty.ch4.matcha and onliberty.ch5.matcha; the [ledger](onliberty.outline.md), the [summary](onliberty.summary.md), the [sensitivity report](onliberty.sensitivity.md), the [scenarios](onliberty.scenarios.md), the [differences by stage](onliberty.diff.md), and the memo. The procedure audit shows no failures. An audit pass shows only that the steps were recorded, not that the transcription or the reviews are right. A Lean check of the listed set (onliberty.lean) passes; it confirms that the listed set is an Extension of the written theory, and nothing about whether the transcription is faithful.
