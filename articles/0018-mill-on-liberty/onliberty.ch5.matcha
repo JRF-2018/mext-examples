@@ -1,0 +1,75 @@
+// Source text: on-liberty.txt
+// matcha analysis: transcription by an AI (Claude Sonnet 5.6). Chapter V, applications.
+
+// Source: Ch. V "it is often necessary, even in things in which they alone are concerned, that they should enter into engagements with one another; and when they do, it is fit, as a general rule, that those engagements should be kept"
+#Keeping engagements^Chapter_V <= the person: (
+    %he voluntarily entered an engagement that concerns only those who agreed to it
+) >> law and opinion enforce his engagement as keep
+
+// Source: Ch. V "an engagement by which a person should sell himself, or allow himself to be sold, as a slave, would be null and void"
+// Source: Ch. V "The reason for not interfering, unless for the sake of others, with a person's voluntary acts, is consideration for his liberty."
+// Source: Ch. V "The principle of freedom cannot require that he should be free not to be free."
+#Selling oneself as a slave^Chapter_V <= the person: (
+    %the engagement sells him as a slave
+    %the engagement alienates the liberty that was the reason for not interfering
+) >> not law and opinion enforce his engagement as slavery !> $keep
+
+// Source: Ch. V "These reasons, the force of which is so conspicuous in this peculiar case, are evidently of far wider application"
+#The wider application of the same reasons^Chapter_V <= the person: (
+    %the engagement gives up some of his future freedom for the sake of no one else
+) >> not law and opinion enforce his engagement as wider !> $keep
+
+// Source: Ch. V "yet a limit is everywhere set to them by the necessities of life, which continually require, not indeed that we should resign our freedom, but that we should consent to this and the other limitation of it"
+// The limit is set to the wider reasons, not to the sale into slavery (Mill says the necessities do not require that we resign our freedom).
+#Necessities of life^Chapter_V <= the person: (
+    %the engagement only limits his freedom in a way the necessities of life continually require
+) >> law and opinion enforce his engagement as necessity !> $wider
+
+// The necessities of life require limitations of freedom, not that we resign it (Ch. V), so they do not rescue a sale into slavery.
+:: priority $slavery > $necessity
+
+// Source: Ch. V "If either a public officer or any one else saw a person attempting to cross a bridge which had been ascertained to be unsafe, and there were no time to warn him of his danger, they might seize him and turn him back, without any real infringement of his liberty"
+// Source: Ch. V "for liberty consists in doing what one desires, and he does not desire to fall into the river"
+#The unsafe bridge^Chapter_V <= the person: (
+    %the bridge has been ascertained to be unsafe and there is no time to warn him
+    %he does not desire to fall into the river
+) >> society may seize him and turn him back from the bridge as bridge !> $principle
+
+// Source: Ch. V "when there is not a certainty, but only a danger of mischief, no one but the person himself can judge of the sufficiency of the motive"
+#A mere danger^Chapter_V <= the person: (
+    %there is only a danger of mischief and he is able to reflect on it
+) >> not society may seize him and turn him back from the bridge as warnonly
+
+// Source: Ch. V "Such a precaution, for example, as that of labelling the drug with some word expressive of its dangerous character, may be enforced without violation of liberty"
+#Labelling poisons^Chapter_V <= the person: (
+    %the buyer cannot wish not to know that what he buys is poisonous
+) >> the seller may be required to label the drug as label
+
+// Source: Ch. V "To tax stimulants for the sole purpose of making them more difficult to be obtained, is a measure differing only in degree from their entire prohibition; and would be justifiable only if that were justifiable."
+#Tax only to hinder drinking^Chapter_V <= the person: (
+    %the tax is laid for the sole purpose of making stimulants harder to obtain
+) >> not the state may tax stimulants as taxhinder
+
+// Source: Ch. V "Taxation, therefore, of stimulants, up to the point which produces the largest amount of revenue"
+#Tax for revenue^Chapter_V <= the person: (
+    %taxes are needed for revenue and the tax is laid up to the point of greatest revenue
+    %the state may choose commodities that consumers can best spare and whose excess use it deems injurious
+) >> the state may tax stimulants as taxrevenue
+
+// Source: Ch. V "The limitation in number, for instance, of beer and spirit-houses, for the express purpose of rendering them more difficult of access"
+#Limiting the number of drinking houses^Chapter_V <= the person: (
+    %drinking houses are limited in number so as to remove temptation
+) >> not the state may limit the number of drinking houses as limit
+// Source: Ch. V "unless after all efforts have been exhausted to educate them for freedom and govern them as freemen, and it has been definitively proved that they can only be governed as children"
+#Proven unfit for freedom^Chapter_V <= the person: (
+    %every effort to educate them for freedom has been exhausted and it is definitively proved they can only be governed as children
+) >> the state may limit the number of drinking houses as proven !> $limit
+
+// Source: Ch. V "Whatever it is permitted to do, it must be permitted to advise to do."
+#Freedom to advise^Chapter_V <= the person: (
+    %one may persuade others to do what they are themselves permitted to do
+) >> not the state may forbid keeping a gambling house as advise
+// Source: Ch. V "they cannot be acting wrongly in endeavouring to exclude the influence of solicitations which are not disinterested"
+#Excluding interested instigators^Chapter_V <= the person: (
+    %the instigator has a pecuniary interest opposed to the public weal
+) >> the state may forbid keeping a gambling house as interested

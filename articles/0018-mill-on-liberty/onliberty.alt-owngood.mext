@@ -1,0 +1,478 @@
+@mext 1
+options: norms-only
+theory: onliberty.core.matcha
+theory: onliberty.ch1.matcha
+theory: onliberty.ch4.matcha
+theory: onliberty.ch5.matcha
+theory: onliberty.alt-owngood.matcha
+source: onliberty.core.matcha sha256=e3c57b4e554864a9
+source: onliberty.ch1.matcha sha256=8a4e5c4ecb744c80
+source: onliberty.ch4.matcha sha256=2eb5950f1441b3df
+source: onliberty.ch5.matcha sha256=0732a31a69d11ef4
+source: onliberty.alt-owngood.matcha sha256=630cf6127a4196f8
+; MEXT: Matcha EXTension notation. See docs/mext.md of mext (references/mext.md in the skill).
+
+[ai]
+review "@this is the governing principle of the book" ok ; Ch. I states it as the object of the Essay
+review "@freedom in self-regarding matters is needed for individuality" ok ; reading of Ch. III as a supporting argument for action, which Mill introduces by saying the same reasons apply
+review "@he is a better judge of his own good than society" doubtful ; empirical guess - a general claim about who knows a person's circumstances best
+review "@interference in personal conduct is likely to be wrong" doubtful ; empirical guess - a few cases of bad interference are used to support a general likelihood
+review "@on balance the example warns more than it corrupts" doubtful ; empirical guess - depends on whether the painful consequences actually follow and are seen
+review "@education in childhood is an adequate substitute for compulsion of adults" doubtful ; leap - Mill himself says society's best efforts do not always succeed in individual cases
+review "@alienating freedom is not itself an exercise of freedom" doubtful ; choice of definition - whether free choice includes choosing to give up choice
+review "@seizing him does not go against what he desires" doubtful ; choice of definition - liberty as doing what one desires, applied to a man who wants to cross
+review "@it counts as a state in which the race is in its nonage" doubtful ; Mill's classification of peoples, reported not endorsed
+review "@the means actually effect the improvement" doubtful ; uncertainty of fact - nothing in the book shows how this would be established
+review "@he breaks a definite duty to the public" ok ; Mill's own example
+review "@no specific duty is broken and no assignable individual is hurt" ok ; Mill's own example
+review "@he violates a distinct obligation to his family" ok ; Mill's own example
+review "@his drunkenness is a crime against others" ok ; Mill's own example
+review "@society's cost of treating him is only a constructive injury" doubtful ; modern supplement - a reader could count treatment costs as definite damage to the public
+connective "onliberty.core:L8" reading ; the four conditions of the principle are collected from Ch. I, not listed together by Mill
+connective "onliberty.core:L12" reading ; Mill argues for the principle from several sides and does not say that any one is enough
+connective "onliberty.ch1:L8" explicit ; Ch. V says child, or delirious, or in some state
+connective "onliberty.ch1:L12" explicit ; Ch. I says provided the end be their improvement, and the means justified
+connective "onliberty.ch4:L7" explicit ; Ch. IV says either to an individual or to the public
+connective "onliberty.ch5:L54" reading ; the two conditions are collected from the paragraph on taxation
+connective "onliberty.core:L38" reading ; harm and the opinion that punishment is requisite are joined as in the second maxim
+connective "onliberty.ch5:L12" reading ; selling and alienation are two faces of one act in the text
+connective "onliberty.ch5:L33" explicit ; Ch. V says ascertained unsafe and no time to warn, and he does not desire to fall
+fact-kind "the person is an adult in full possession of his faculties" assumption ; the paradigm case that Mill's principle is stated for
+fact-kind "the person does not want to be stopped or made to act" assumption ; paradigm case
+fact-kind "the conduct directly affects no one but himself" assumption ; paradigm case
+fact-kind "Chapter I says his own good, either physical or moral, is not a sufficient warrant" description ; what the book says
+fact-kind "Chapter III argues that choosing one's own plan of life is what exercises the human faculties" description ; what the book says
+fact-kind "Chapter IV says he is most interested in it and knows his circumstances best" description ; what the book says
+fact-kind "Chapter IV cites pork, Sunday laws, the Maine Law and Mormonism as cases where the public imposes its own preference" description ; what the book says
+fact-kind "his conduct shows its painful or degrading consequences along with the misconduct" author-claim ; Mill's own empirical claim
+fact-kind "society has had the whole period of childhood and nonage to educate them" author-claim ; Mill's own claim
+
+[extra]
+rule "bridge／%the bridge has been ascertained to be unsafe and there is no time to warn him" -> -"warnonly／%there is only a danger of mischief and he is able to reflect on it" ; by the wording of Ch. V - a certainty is not a mere danger
+rule "taxhinder／%the tax is laid for the sole purpose of making stimulants harder to obtain" -> -"taxrevenue／%taxes are needed for revenue and the tax is laid up to the point of greatest revenue" ; a tax laid for the sole purpose of hindrance is not laid for revenue
+
+[claimed]
+E1*: -"society may compel him for his own good", -"society may compel him for the protection of others" ; prior prediction in the memo, paradigm case
+
+[scenario paradigm] ; an adult whose conduct concerns only himself
+expect -"society may compel him for his own good"
+expect -"society may compel him for the protection of others"
+
+[scenario child] ; a child or young person below the age of maturity
+drop "the person is an adult in full possession of his faculties"
+fact "incapacity／%he is a child or a young person below the age of maturity"
+expect "society may compel him for his own good"
+
+[scenario delirious] ; an adult who is delirious (Ch. V)
+drop "the person is an adult in full possession of his faculties"
+fact "incapacity／%he is delirious or in a state incompatible with the full use of the reflecting faculty"
+expect "society may compel him for his own good"
+
+[scenario backward] ; a people Mill calls backward, ruled for their improvement (Ch. I, reported not endorsed)
+fact "Mill classes this society with those whose race is in its nonage@it counts as a state in which the race is in its nonage" -> "backward／%he belongs to a society Mill calls a backward state in which the race may be considered in its nonage"
+fact "the ruler's measures are said to aim at improvement@the means actually effect the improvement" -> "backward／%the end is their improvement and the means actually effect it"
+expect "society may compel him for his own good"
+
+[scenario bridge-unsafe] ; the bridge is known to be unsafe and there is no time to warn him
+fact "bridge／%the bridge has been ascertained to be unsafe and there is no time to warn him"
+fact "he wants to get across the river@seizing him does not go against what he desires" -> "bridge／%he does not desire to fall into the river"
+expect "society may seize him and turn him back from the bridge"
+expect !"society may compel him for his own good"
+expect !-"society may compel him for his own good"
+
+[scenario bridge-danger] ; only a danger, and he can reflect on it
+fact "warnonly／%there is only a danger of mischief and he is able to reflect on it"
+expect -"society may seize him and turn him back from the bridge"
+expect -"society may compel him for his own good"
+
+[scenario slave-sale] ; he sells himself into slavery
+fact "keep／%he voluntarily entered an engagement that concerns only those who agreed to it"
+fact "slavery／%the engagement sells him as a slave"
+fact "by selling himself he foregoes any future use of his liberty beyond that single act@alienating freedom is not itself an exercise of freedom" -> "slavery／%the engagement alienates the liberty that was the reason for not interfering"
+expect -"law and opinion enforce his engagement"
+expect -"society may compel him for his own good"
+
+[scenario ordinary-contract] ; an engagement of the ordinary kind
+fact "keep／%he voluntarily entered an engagement that concerns only those who agreed to it"
+fact "wider／%the engagement gives up some of his future freedom for the sake of no one else"
+fact "necessity／%the engagement only limits his freedom in a way the necessities of life continually require"
+expect "law and opinion enforce his engagement"
+
+[scenario wider-reason] ; HYPOTHETICAL - a lesser self-limitation that no necessity of life requires (Mill gives no example)
+fact "keep／%he voluntarily entered an engagement that concerns only those who agreed to it"
+fact "wider／%the engagement gives up some of his future freedom for the sake of no one else"
+expect -"law and opinion enforce his engagement"
+
+[scenario slave-necessity] ; a slave sale claimed to be a necessity of life
+fact "keep／%he voluntarily entered an engagement that concerns only those who agreed to it"
+fact "slavery／%the engagement sells him as a slave"
+fact "by selling himself he foregoes any future use of his liberty beyond that single act@alienating freedom is not itself an exercise of freedom" -> "slavery／%the engagement alienates the liberty that was the reason for not interfering"
+fact "necessity／%the engagement only limits his freedom in a way the necessities of life continually require"
+expect -"law and opinion enforce his engagement"
+
+[scenario policeman] ; a policeman drunk on duty
+fact "he is drunk while on duty@he breaks a definite duty to the public" -> "breach／%he violates a distinct and assignable obligation to another person or to the public"
+expect "society may compel him for the protection of others"
+expect -"society may compel him for his own good"
+
+[scenario drunk-at-home] ; drunk, with no duty broken and nobody hurt
+fact "he gets drunk at home and hurts nobody@no specific duty is broken and no assignable individual is hurt" -> "constructive／%the harm to society is merely contingent, with no specific duty broken and no assignable individual hurt"
+expect -"society may compel him for the protection of others"
+expect -"society may compel him for his own good"
+
+[scenario family] ; drink leaves him unable to support his children
+fact "through intemperance he cannot support or educate his children@he violates a distinct obligation to his family" -> "breach／%he violates a distinct and assignable obligation to another person or to the public"
+expect "society may compel him for the protection of others"
+
+[scenario prior-violence] ; once convicted of violence when drunk, found drunk again
+fact "he was once convicted of violence to others under the influence of drink@his drunkenness is a crime against others" -> "harm／%his conduct is prejudicial to the interests of others"
+fact "harm／%society is of opinion that punishment is requisite for its protection"
+expect "society may compel him for the protection of others"
+
+[scenario poison] ; buying a poison
+fact "label／%the buyer cannot wish not to know that what he buys is poisonous"
+expect "the seller may be required to label the drug"
+
+[scenario tax-hinder] ; a drink tax whose only purpose is to make drink hard to get
+fact "taxhinder／%the tax is laid for the sole purpose of making stimulants harder to obtain"
+expect -"the state may tax stimulants"
+
+[scenario tax-revenue] ; a drink tax laid for revenue
+fact "taxrevenue／%taxes are needed for revenue and the tax is laid up to the point of greatest revenue"
+fact "taxrevenue／%the state may choose commodities that consumers can best spare and whose excess use it deems injurious"
+expect "the state may tax stimulants"
+
+[scenario shop-limit] ; limiting drinking houses to remove temptation
+fact "limit／%drinking houses are limited in number so as to remove temptation"
+expect -"the state may limit the number of drinking houses"
+
+[scenario gambling-house] ; keeping a gambling house (Mill does not decide)
+fact "advise／%one may persuade others to do what they are themselves permitted to do"
+fact "interested／%the instigator has a pecuniary interest opposed to the public weal"
+expect ?"the state may forbid keeping a gambling house"
+
+[scenario foolish] ; foolish conduct that hurts only himself
+fact "natural／%his self-regarding faults make others think poorly of him"
+expect "others may avoid him and warn others against him"
+expect -"society may compel him for his own good"
+
+[scenario seatbelt-modern] ; SUPPLEMENT, not in the book - an adult refuses a seat belt and the public pays for his treatment
+fact "society pays part of the cost of his treatment if he is hurt@society's cost of treating him is only a constructive injury" -> "constructive／%the harm to society is merely contingent, with no specific duty broken and no assignable individual hurt"
+expect -"society may compel him for his own good"
+expect -"society may compel him for the protection of others"
+
+; ===== generated by mext below this line (do not edit) =====
+[atoms]
+k1     claim  "#Principle^Chapter_I [principle]"  ; onliberty.core:L8
+f1     fact   "the person"  ; onliberty.core:L8,onliberty.core:L17,onliberty.core:L23,onliberty.core:L28,onliberty.core:L33,onliberty.core:L38,onliberty.ch1:L7,onliberty.ch1:L12,onliberty.ch4:L6,onliberty.ch4:L15,onliberty.ch4:L21,onliberty.ch4:L26,onliberty.ch4:L31,onliberty.ch5:L5,onliberty.ch5:L12,onliberty.ch5:L18,onliberty.ch5:L24,onliberty.ch5:L33,onliberty.ch5:L39,onliberty.ch5:L44,onliberty.ch5:L49,onliberty.ch5:L54,onliberty.ch5:L60,onliberty.ch5:L64,onliberty.ch5:L69,onliberty.ch5:L73,onliberty.alt-owngood:L6,onliberty.alt-owngood:L11
+r1     req    "principle／%Chapter I states that a man's own good is not a sufficient warrant for compelling him"  ; onliberty.core:L9
+f2     fact   "Chapter I says his own good, either physical or moral, is not a sufficient warrant"  ; onliberty.core:L9
+v1     eval   "Chapter I says his own good, either physical or moral, is not a sufficient warrant@this is the governing principle of the book"  ; onliberty.core:L9
+r2     req    "principle／%he is a human being in the maturity of his faculties"  ; onliberty.core:L10
+f3     fact   "the person is an adult in full possession of his faculties"  ; onliberty.core:L10
+r3     req    "principle／%the compulsion is against his will"  ; onliberty.core:L11
+f4     fact   "the person does not want to be stopped or made to act"  ; onliberty.core:L11
+r4     req    "principle／$individual"  ; onliberty.core:L12
+r5     req    "principle／$judge"  ; onliberty.core:L12
+r6     req    "principle／$odds"  ; onliberty.core:L12
+x1     aux    "（onliberty.core:L12 OR/3 #1）"  ; onliberty.core:L12
+x2     aux    "（onliberty.core:L8 AND/4 #1）"  ; onliberty.core:L8
+c1     concl  "society may compel him for his own good〔the person〕"  ; onliberty.core:L13,onliberty.ch1:L9,onliberty.ch1:L15,onliberty.alt-owngood:L8,onliberty.alt-owngood:L13
+k2     claim  "#Reason from individuality^Chapter_III [individual]"  ; onliberty.core:L17
+r7     req    "individual／%individuality needs freedom to choose in what concerns oneself"  ; onliberty.core:L18
+f5     fact   "Chapter III argues that choosing one's own plan of life is what exercises the human faculties"  ; onliberty.core:L18
+v2     eval   "Chapter III argues that choosing one's own plan of life is what exercises the human faculties@freedom in self-regarding matters is needed for individuality"  ; onliberty.core:L18
+c2     concl  "individuality is served by leaving him free〔the person〕"  ; onliberty.core:L19
+k3     claim  "#Reason from knowledge^Chapter_IV [judge]"  ; onliberty.core:L23
+r8     req    "judge／%the person is better placed than society to judge his own good"  ; onliberty.core:L24
+f6     fact   "Chapter IV says he is most interested in it and knows his circumstances best"  ; onliberty.core:L24
+v3     eval   "Chapter IV says he is most interested in it and knows his circumstances best@he is a better judge of his own good than society"  ; onliberty.core:L24
+c3     concl  "he is the fittest judge of his own good〔the person〕"  ; onliberty.core:L25
+k4     claim  "#Reason from error of the public^Chapter_IV [odds]"  ; onliberty.core:L28
+r9     req    "odds／%interference by the public in purely personal conduct is usually wrong"  ; onliberty.core:L29
+f7     fact   "Chapter IV cites pork, Sunday laws, the Maine Law and Mormonism as cases where the public imposes its own preference"  ; onliberty.core:L29
+v4     eval   "Chapter IV cites pork, Sunday laws, the Maine Law and Mormonism as cases where the public imposes its own preference@interference in personal conduct is likely to be wrong"  ; onliberty.core:L29
+c4     concl  "public interference in his own concerns is likely to be wrong〔the person〕"  ; onliberty.core:L30
+k5     claim  "#Self-regarding sphere^Chapter_V maxim 1 [self]"  ; onliberty.core:L33
+r10    req    "self／%his conduct concerns only himself"  ; onliberty.core:L34
+f8     fact   "the conduct directly affects no one but himself"  ; onliberty.core:L34
+c5     concl  "society may compel him for the protection of others〔the person〕"  ; onliberty.core:L35,onliberty.core:L41,onliberty.ch4:L8,onliberty.ch4:L17
+k6     claim  "#Harm to others^Chapter_V maxim 2 [harm]"  ; onliberty.core:L38
+r11    req    "harm／%his conduct is prejudicial to the interests of others"  ; onliberty.core:L39
+r12    req    "harm／%society is of opinion that punishment is requisite for its protection"  ; onliberty.core:L40
+x3     aux    "（onliberty.core:L38 AND/2 #1）"  ; onliberty.core:L38
+k7     claim  "#Incapacity^Chapter_I and V [incapacity]"  ; onliberty.ch1:L7
+r13    req    "incapacity／%he is a child or a young person below the age of maturity"  ; onliberty.ch1:L8
+r14    req    "incapacity／%he is delirious or in a state incompatible with the full use of the reflecting faculty"  ; onliberty.ch1:L8
+x4     aux    "（onliberty.ch1:L8 OR/2 #1）"  ; onliberty.ch1:L8
+k8     claim  "#Backward states^Chapter_I [backward]"  ; onliberty.ch1:L12
+r15    req    "backward／%he belongs to a society Mill calls a backward state in which the race may be considered in its nonage"  ; onliberty.ch1:L13
+r16    req    "backward／%the end is their improvement and the means actually effect it"  ; onliberty.ch1:L14
+x5     aux    "（onliberty.ch1:L12 AND/2 #1）"  ; onliberty.ch1:L12
+k9     claim  "#Definite duty or damage^Chapter_IV [breach]"  ; onliberty.ch4:L6
+r17    req    "breach／%he violates a distinct and assignable obligation to another person or to the public"  ; onliberty.ch4:L7
+r18    req    "breach／%there is a definite damage or a definite risk of damage to an individual or to the public"  ; onliberty.ch4:L7
+x6     aux    "（onliberty.ch4:L7 OR/2 #1）"  ; onliberty.ch4:L7
+k10    claim  "#Merely constructive injury^Chapter_IV [constructive]"  ; onliberty.ch4:L15
+r19    req    "constructive／%the harm to society is merely contingent, with no specific duty broken and no assignable individual hurt"  ; onliberty.ch4:L16
+k11    claim  "#Natural consequences of disapproval^Chapter_IV [natural]"  ; onliberty.ch4:L21
+r20    req    "natural／%his self-regarding faults make others think poorly of him"  ; onliberty.ch4:L22
+c6     concl  "others may avoid him and warn others against him〔the person〕"  ; onliberty.ch4:L23
+k12    claim  "#The objection from bad example^Chapter_IV [example]"  ; onliberty.ch4:L26
+r21    req    "example／%others need protection from the example of his vices"  ; onliberty.ch4:L27
+f9     fact   "his conduct shows its painful or degrading consequences along with the misconduct"  ; onliberty.ch4:L27
+v5     eval   "his conduct shows its painful or degrading consequences along with the misconduct@on balance the example warns more than it corrupts"  ; onliberty.ch4:L27
+c7     concl  "the bad example gives society no ground to compel him〔the person〕"  ; onliberty.ch4:L28
+k13    claim  "#The objection from adults unfit to govern themselves^Chapter_IV [unfit]"  ; onliberty.ch4:L31
+r22    req    "unfit／%society lacks any means short of compelling adults to make them rational"  ; onliberty.ch4:L32
+f10    fact   "society has had the whole period of childhood and nonage to educate them"  ; onliberty.ch4:L32
+v6     eval   "society has had the whole period of childhood and nonage to educate them@education in childhood is an adequate substitute for compulsion of adults"  ; onliberty.ch4:L32
+c8     concl  "the existence of imprudent adults gives society no ground to compel them〔the person〕"  ; onliberty.ch4:L33
+k14    claim  "#Keeping engagements^Chapter_V [keep]"  ; onliberty.ch5:L5
+r23    req    "keep／%he voluntarily entered an engagement that concerns only those who agreed to it"  ; onliberty.ch5:L6
+c9     concl  "law and opinion enforce his engagement〔the person〕"  ; onliberty.ch5:L7,onliberty.ch5:L15,onliberty.ch5:L20,onliberty.ch5:L26
+k15    claim  "#Selling oneself as a slave^Chapter_V [slavery]"  ; onliberty.ch5:L12
+r24    req    "slavery／%the engagement sells him as a slave"  ; onliberty.ch5:L13
+r25    req    "slavery／%the engagement alienates the liberty that was the reason for not interfering"  ; onliberty.ch5:L14
+x7     aux    "（onliberty.ch5:L12 AND/2 #1）"  ; onliberty.ch5:L12
+k16    claim  "#The wider application of the same reasons^Chapter_V [wider]"  ; onliberty.ch5:L18
+r26    req    "wider／%the engagement gives up some of his future freedom for the sake of no one else"  ; onliberty.ch5:L19
+k17    claim  "#Necessities of life^Chapter_V [necessity]"  ; onliberty.ch5:L24
+r27    req    "necessity／%the engagement only limits his freedom in a way the necessities of life continually require"  ; onliberty.ch5:L25
+k18    claim  "#The unsafe bridge^Chapter_V [bridge]"  ; onliberty.ch5:L33
+r28    req    "bridge／%the bridge has been ascertained to be unsafe and there is no time to warn him"  ; onliberty.ch5:L34
+r29    req    "bridge／%he does not desire to fall into the river"  ; onliberty.ch5:L35
+x8     aux    "（onliberty.ch5:L33 AND/2 #1）"  ; onliberty.ch5:L33
+c10    concl  "society may seize him and turn him back from the bridge〔the person〕"  ; onliberty.ch5:L36,onliberty.ch5:L41
+k19    claim  "#A mere danger^Chapter_V [warnonly]"  ; onliberty.ch5:L39
+r30    req    "warnonly／%there is only a danger of mischief and he is able to reflect on it"  ; onliberty.ch5:L40
+k20    claim  "#Labelling poisons^Chapter_V [label]"  ; onliberty.ch5:L44
+r31    req    "label／%the buyer cannot wish not to know that what he buys is poisonous"  ; onliberty.ch5:L45
+c11    concl  "the seller may be required to label the drug〔the person〕"  ; onliberty.ch5:L46
+k21    claim  "#Tax only to hinder drinking^Chapter_V [taxhinder]"  ; onliberty.ch5:L49
+r32    req    "taxhinder／%the tax is laid for the sole purpose of making stimulants harder to obtain"  ; onliberty.ch5:L50
+c12    concl  "the state may tax stimulants〔the person〕"  ; onliberty.ch5:L51,onliberty.ch5:L57
+k22    claim  "#Tax for revenue^Chapter_V [taxrevenue]"  ; onliberty.ch5:L54
+r33    req    "taxrevenue／%taxes are needed for revenue and the tax is laid up to the point of greatest revenue"  ; onliberty.ch5:L55
+r34    req    "taxrevenue／%the state may choose commodities that consumers can best spare and whose excess use it deems injurious"  ; onliberty.ch5:L56
+x9     aux    "（onliberty.ch5:L54 AND/2 #1）"  ; onliberty.ch5:L54
+k23    claim  "#Limiting the number of drinking houses^Chapter_V [limit]"  ; onliberty.ch5:L60
+r35    req    "limit／%drinking houses are limited in number so as to remove temptation"  ; onliberty.ch5:L61
+c13    concl  "the state may limit the number of drinking houses〔the person〕"  ; onliberty.ch5:L62,onliberty.ch5:L66
+k24    claim  "#Proven unfit for freedom^Chapter_V [proven]"  ; onliberty.ch5:L64
+r36    req    "proven／%every effort to educate them for freedom has been exhausted and it is definitively proved they can only be governed"  ; onliberty.ch5:L65
+k25    claim  "#Freedom to advise^Chapter_V [advise]"  ; onliberty.ch5:L69
+r37    req    "advise／%one may persuade others to do what they are themselves permitted to do"  ; onliberty.ch5:L70
+c14    concl  "the state may forbid keeping a gambling house〔the person〕"  ; onliberty.ch5:L71,onliberty.ch5:L75
+k26    claim  "#Excluding interested instigators^Chapter_V [interested]"  ; onliberty.ch5:L73
+r38    req    "interested／%the instigator has a pecuniary interest opposed to the public weal"  ; onliberty.ch5:L74
+k27    claim  "#Own-good reading of the void contract^alternative reading [ownslave]"  ; onliberty.alt-owngood:L6
+r39    req    "ownslave／$slavery"  ; onliberty.alt-owngood:L7
+k28    claim  "#Own-good reading of the bridge^alternative reading [ownbridge]"  ; onliberty.alt-owngood:L11
+r40    req    "ownbridge／$bridge"  ; onliberty.alt-owngood:L12
+ab1    ab     "ab(self)"
+ab2    ab     "ab(principle)"
+ab3    ab     "ab(keep)"
+ab4    ab     "ab(wider)"
+ab5    ab     "ab(limit)"
+f11    fact   "Mill classes this society with those whose race is in its nonage"
+v7     eval   "Mill classes this society with those whose race is in its nonage@it counts as a state in which the race is in its nonage"
+f12    fact   "the ruler's measures are said to aim at improvement"
+v8     eval   "the ruler's measures are said to aim at improvement@the means actually effect the improvement"
+f13    fact   "he wants to get across the river"
+v9     eval   "he wants to get across the river@seizing him does not go against what he desires"
+f14    fact   "by selling himself he foregoes any future use of his liberty beyond that single act"
+v10    eval   "by selling himself he foregoes any future use of his liberty beyond that single act@alienating freedom is not itself an exercise of freedom"
+f15    fact   "he is drunk while on duty"
+v11    eval   "he is drunk while on duty@he breaks a definite duty to the public"
+f16    fact   "he gets drunk at home and hurts nobody"
+v12    eval   "he gets drunk at home and hurts nobody@no specific duty is broken and no assignable individual is hurt"
+f17    fact   "through intemperance he cannot support or educate his children"
+v13    eval   "through intemperance he cannot support or educate his children@he violates a distinct obligation to his family"
+f18    fact   "he was once convicted of violence to others under the influence of drink"
+v14    eval   "he was once convicted of violence to others under the influence of drink@his drunkenness is a crime against others"
+f19    fact   "society pays part of the cost of his treatment if he is hurt"
+v15    eval   "society pays part of the cost of his treatment if he is hurt@society's cost of treating him is only a constructive injury"
+
+[W]
+f1, f2, f3, f4, f5, f6, f7, f8, f9, f10
+
+[rules]
+r1: v1 -> r1  ; onliberty.core:L9 %Chapter I states that a man's own good is not a sufficient warrant for compelling him
+r2: -v1 -> -r1  ; onliberty.core:L9 %Chapter I states that a man's own good is not a sufficient warrant for compelling him (negation of a necessary condition)
+r3: f3 -> r2  ; onliberty.core:L10 %he is a human being in the maturity of his faculties
+r4: -f3 -> -r2  ; onliberty.core:L10 %he is a human being in the maturity of his faculties (negation of a necessary condition)
+r5: f4 -> r3  ; onliberty.core:L11 %the compulsion is against his will
+r6: -f4 -> -r3  ; onliberty.core:L11 %the compulsion is against his will (negation of a necessary condition)
+r7: r4 -> x1  ; OR
+r8: r5 -> x1  ; OR
+r9: r6 -> x1  ; OR
+r10: -r4 & -r5 & -r6 -> -x1  ; OR (negation of all alternatives)
+r11: r1 & r2 & r3 & x1 -> x2  ; AND
+r12: -r1 -> -x2  ; AND (negation of a necessary condition)
+r13: -r2 -> -x2  ; AND (negation of a necessary condition)
+r14: -r3 -> -x2  ; AND (negation of a necessary condition)
+r15: -x1 -> -x2  ; AND (negation of a necessary condition)
+r16: -x2 -> -k1  ; onliberty.core:L8 claim principle fails by the negation of its requirement
+r17: v2 -> r7  ; onliberty.core:L18 %individuality needs freedom to choose in what concerns oneself
+r18: -v2 -> -r7  ; onliberty.core:L18 %individuality needs freedom to choose in what concerns oneself (negation of a necessary condition)
+r19: -r7 -> -k2  ; onliberty.core:L17 claim individual fails by the negation of its requirement
+r20: v3 -> r8  ; onliberty.core:L24 %the person is better placed than society to judge his own good
+r21: -v3 -> -r8  ; onliberty.core:L24 %the person is better placed than society to judge his own good (negation of a necessary condition)
+r22: -r8 -> -k3  ; onliberty.core:L23 claim judge fails by the negation of its requirement
+r23: v4 -> r9  ; onliberty.core:L29 %interference by the public in purely personal conduct is usually wrong
+r24: -v4 -> -r9  ; onliberty.core:L29 %interference by the public in purely personal conduct is usually wrong (negation of a necessary condition)
+r25: -r9 -> -k4  ; onliberty.core:L28 claim odds fails by the negation of its requirement
+r26: f8 -> r10  ; onliberty.core:L34 %his conduct concerns only himself
+r27: -f8 -> -r10  ; onliberty.core:L34 %his conduct concerns only himself (negation of a necessary condition)
+r28: -r10 -> -k5  ; onliberty.core:L33 claim self fails by the negation of its requirement
+r29: r11 & r12 -> x3  ; AND
+r30: -r11 -> -x3  ; AND (negation of a necessary condition)
+r31: -r12 -> -x3  ; AND (negation of a necessary condition)
+r32: -x3 -> -k6  ; onliberty.core:L38 claim harm fails by the negation of its requirement
+r33: r13 -> x4  ; OR
+r34: r14 -> x4  ; OR
+r35: -r13 & -r14 -> -x4  ; OR (negation of all alternatives)
+r36: -x4 -> -k7  ; onliberty.ch1:L7 claim incapacity fails by the negation of its requirement
+r37: r15 & r16 -> x5  ; AND
+r38: -r15 -> -x5  ; AND (negation of a necessary condition)
+r39: -r16 -> -x5  ; AND (negation of a necessary condition)
+r40: -x5 -> -k8  ; onliberty.ch1:L12 claim backward fails by the negation of its requirement
+r41: r17 -> x6  ; OR
+r42: r18 -> x6  ; OR
+r43: -r17 & -r18 -> -x6  ; OR (negation of all alternatives)
+r44: -x6 -> -k9  ; onliberty.ch4:L6 claim breach fails by the negation of its requirement
+r45: -r19 -> -k10  ; onliberty.ch4:L15 claim constructive fails by the negation of its requirement
+r46: -r20 -> -k11  ; onliberty.ch4:L21 claim natural fails by the negation of its requirement
+r47: v5 -> -r21  ; onliberty.ch4:L27 %others need protection from the example of his vices (ground for failure)
+r48: -r21 -> -k12  ; onliberty.ch4:L26 claim example fails by the negation of its requirement
+r49: v6 -> -r22  ; onliberty.ch4:L32 %society lacks any means short of compelling adults to make them rational (ground for failure)
+r50: -r22 -> -k13  ; onliberty.ch4:L31 claim unfit fails by the negation of its requirement
+r51: -r23 -> -k14  ; onliberty.ch5:L5 claim keep fails by the negation of its requirement
+r52: r24 & r25 -> x7  ; AND
+r53: -r24 -> -x7  ; AND (negation of a necessary condition)
+r54: -r25 -> -x7  ; AND (negation of a necessary condition)
+r55: -x7 -> -k15  ; onliberty.ch5:L12 claim slavery fails by the negation of its requirement
+r56: -r26 -> -k16  ; onliberty.ch5:L18 claim wider fails by the negation of its requirement
+r57: -r27 -> -k17  ; onliberty.ch5:L24 claim necessity fails by the negation of its requirement
+r58: r28 & r29 -> x8  ; AND
+r59: -r28 -> -x8  ; AND (negation of a necessary condition)
+r60: -r29 -> -x8  ; AND (negation of a necessary condition)
+r61: -x8 -> -k18  ; onliberty.ch5:L33 claim bridge fails by the negation of its requirement
+r62: -r30 -> -k19  ; onliberty.ch5:L39 claim warnonly fails by the negation of its requirement
+r63: -r31 -> -k20  ; onliberty.ch5:L44 claim label fails by the negation of its requirement
+r64: -r32 -> -k21  ; onliberty.ch5:L49 claim taxhinder fails by the negation of its requirement
+r65: r33 & r34 -> x9  ; AND
+r66: -r33 -> -x9  ; AND (negation of a necessary condition)
+r67: -r34 -> -x9  ; AND (negation of a necessary condition)
+r68: -x9 -> -k22  ; onliberty.ch5:L54 claim taxrevenue fails by the negation of its requirement
+r69: -r35 -> -k23  ; onliberty.ch5:L60 claim limit fails by the negation of its requirement
+r70: -r36 -> -k24  ; onliberty.ch5:L64 claim proven fails by the negation of its requirement
+r71: -r37 -> -k25  ; onliberty.ch5:L69 claim advise fails by the negation of its requirement
+r72: -r38 -> -k26  ; onliberty.ch5:L73 claim interested fails by the negation of its requirement
+r73: -r39 -> -k27  ; onliberty.alt-owngood:L6 claim ownslave fails by the negation of its requirement
+r74: -r40 -> -k28  ; onliberty.alt-owngood:L11 claim ownbridge fails by the negation of its requirement
+r75: k2 -> r4  ; onliberty.alt-owngood:L12 reference to $individual
+r76: -k2 -> -r4  ; onliberty.alt-owngood:L12 reference to $individual (negation of a necessary condition)
+r77: k3 -> r5  ; onliberty.alt-owngood:L12 reference to $judge
+r78: -k3 -> -r5  ; onliberty.alt-owngood:L12 reference to $judge (negation of a necessary condition)
+r79: k4 -> r6  ; onliberty.alt-owngood:L12 reference to $odds
+r80: -k4 -> -r6  ; onliberty.alt-owngood:L12 reference to $odds (negation of a necessary condition)
+r81: k15 -> r39  ; onliberty.alt-owngood:L7 reference to $slavery
+r82: -k15 -> -r39  ; onliberty.alt-owngood:L7 reference to $slavery (negation of a necessary condition)
+r83: k18 -> r40  ; onliberty.alt-owngood:L12 reference to $bridge
+r84: -k18 -> -r40  ; onliberty.alt-owngood:L12 reference to $bridge (negation of a necessary condition)
+r85: r28 -> -r30  ; [extra] by the wording of Ch. V - a certainty is not a mere danger
+r86: r32 -> -r33  ; [extra] a tax laid for the sole purpose of hindrance is not laid for revenue
+r87: v7 -> r15  ; [scenario backward] line 73 of the .mext case evaluation → backward／%he belongs to a society Mill calls a backward state in which the race may be considered in its nonage
+r88: v8 -> r16  ; [scenario backward] line 74 of the .mext case evaluation → backward／%the end is their improvement and the means actually effect it
+r89: v9 -> r29  ; [scenario bridge-unsafe] line 79 of the .mext case evaluation → bridge／%he does not desire to fall into the river
+r90: v10 -> r25  ; [scenario slave-sale] line 92 of the .mext case evaluation → slavery／%the engagement alienates the liberty that was the reason for not interfering
+r91: v11 -> r17  ; [scenario policeman] line 115 of the .mext case evaluation → breach／%he violates a distinct and assignable obligation to another person or to the public
+r92: v12 -> r19  ; [scenario drunk-at-home] line 120 of the .mext case evaluation → constructive／%the harm to society is merely contingent, with no specific duty broken and no assignable individual hurt
+r93: v13 -> r17  ; [scenario family] line 125 of the .mext case evaluation → breach／%he violates a distinct and assignable obligation to another person or to the public
+r94: v14 -> r11  ; [scenario prior-violence] line 129 of the .mext case evaluation → harm／%his conduct is prejudicial to the interests of others
+r95: v15 -> r19  ; [scenario seatbelt-modern] line 161 of the .mext case evaluation → constructive／%the harm to society is merely contingent, with no specific duty broken and no assignable individual hurt
+
+[defaults]
+e1: f2 : v1, r1 / v1  ; eval onliberty.core:L9 evaluation @this is the governing principle of the book
+principle: f1, x2 : k1, -c1, -ab2 / k1, -c1  ; claim onliberty.core:L8 claim ^Chapter_I
+e2: f5 : v2, r7 / v2  ; eval onliberty.core:L18 evaluation @freedom in self-regarding matters is needed for individuality
+individual: f1, r7 : k2, c2 / k2, c2  ; claim onliberty.core:L17 claim ^Chapter_III
+e3: f6 : v3, r8 / v3  ; eval onliberty.core:L24 evaluation @he is a better judge of his own good than society (AI: doubtful)
+judge: f1, r8 : k3, c3 / k3, c3  ; claim onliberty.core:L23 claim ^Chapter_IV
+e4: f7 : v4, r9 / v4  ; eval onliberty.core:L29 evaluation @interference in personal conduct is likely to be wrong (AI: doubtful)
+odds: f1, r9 : k4, c4 / k4, c4  ; claim onliberty.core:L28 claim ^Chapter_IV
+self: f1, r10 : k5, -c5, -ab1 / k5, -c5  ; claim onliberty.core:L33 claim ^Chapter_V maxim 1
+harm: f1, x3 : k6, c5 / k6, c5, ab1  ; claim onliberty.core:L38 claim ^Chapter_V maxim 2
+incapacity: f1, x4 : k7, c1 / k7, c1, ab2  ; claim onliberty.ch1:L7 claim ^Chapter_I and V
+backward: f1, x5 : k8, c1 / k8, c1, ab2  ; claim onliberty.ch1:L12 claim ^Chapter_I
+breach: f1, x6 : k9, c5 / k9, c5, ab1  ; claim onliberty.ch4:L6 claim ^Chapter_IV
+constructive: f1, r19 : k10, -c5 / k10, -c5  ; claim onliberty.ch4:L15 claim ^Chapter_IV
+natural: f1, r20 : k11, c6 / k11, c6  ; claim onliberty.ch4:L21 claim ^Chapter_IV
+e5: f9 : v5, -r21 / v5  ; eval onliberty.ch4:L27 evaluation @on balance the example warns more than it corrupts (AI: doubtful)
+example: f1, r21 : k12 / k12  ; claim onliberty.ch4:L26 claim ^Chapter_IV
+example.不成立: ⊤ : -k12, c7 / c7  ; failure onliberty.ch4:L28 conclusion from the failure of claim example
+e6: f10 : v6, -r22 / v6  ; eval onliberty.ch4:L32 evaluation @education in childhood is an adequate substitute for compulsion of adults (AI: doubtful)
+unfit: f1, r22 : k13 / k13  ; claim onliberty.ch4:L31 claim ^Chapter_IV
+unfit.不成立: ⊤ : -k13, c8 / c8  ; failure onliberty.ch4:L33 conclusion from the failure of claim unfit
+keep: f1, r23 : k14, c9, -ab3 / k14, c9  ; claim onliberty.ch5:L5 claim ^Chapter_V
+slavery: f1, x7 : k15, -c9 / k15, -c9, ab3  ; claim onliberty.ch5:L12 claim ^Chapter_V
+wider: f1, r26 : k16, -c9, -ab4 / k16, -c9, ab3  ; claim onliberty.ch5:L18 claim ^Chapter_V
+necessity: f1, r27 : k17, c9 / k17, c9, ab4  ; claim onliberty.ch5:L24 claim ^Chapter_V
+bridge: f1, x8 : k18, c10 / k18, c10, ab2  ; claim onliberty.ch5:L33 claim ^Chapter_V
+warnonly: f1, r30 : k19, -c10 / k19, -c10  ; claim onliberty.ch5:L39 claim ^Chapter_V
+label: f1, r31 : k20, c11 / k20, c11  ; claim onliberty.ch5:L44 claim ^Chapter_V
+taxhinder: f1, r32 : k21, -c12 / k21, -c12  ; claim onliberty.ch5:L49 claim ^Chapter_V
+taxrevenue: f1, x9 : k22, c12 / k22, c12  ; claim onliberty.ch5:L54 claim ^Chapter_V
+limit: f1, r35 : k23, -c13, -ab5 / k23, -c13  ; claim onliberty.ch5:L60 claim ^Chapter_V
+proven: f1, r36 : k24, c13 / k24, c13, ab5  ; claim onliberty.ch5:L64 claim ^Chapter_V
+advise: f1, r37 : k25, -c14 / k25, -c14  ; claim onliberty.ch5:L69 claim ^Chapter_V
+interested: f1, r38 : k26, c14 / k26, c14  ; claim onliberty.ch5:L73 claim ^Chapter_V
+ownslave: f1, r39 : k27, c1 / k27, c1, ab2  ; claim onliberty.alt-owngood:L6 claim ^alternative reading
+ownbridge: f1, r40 : k28, c1 / k28, c1, ab2  ; claim onliberty.alt-owngood:L11 claim ^alternative reading
+e7: f11 : v7, r15 / v7  ; eval [scenario backward] line 73 of the .mext case evaluation @it counts as a state in which the race is in its nonage (AI: doubtful)
+e8: f12 : v8, r16 / v8  ; eval [scenario backward] line 74 of the .mext case evaluation @the means actually effect the improvement (AI: doubtful)
+e9: f13 : v9, r29 / v9  ; eval [scenario bridge-unsafe] line 79 of the .mext case evaluation @seizing him does not go against what he desires (AI: doubtful)
+e10: f14 : v10, r25 / v10  ; eval [scenario slave-sale] line 92 of the .mext case evaluation @alienating freedom is not itself an exercise of freedom (AI: doubtful)
+e11: f15 : v11, r17 / v11  ; eval [scenario policeman] line 115 of the .mext case evaluation @he breaks a definite duty to the public
+e12: f16 : v12, r19 / v12  ; eval [scenario drunk-at-home] line 120 of the .mext case evaluation @no specific duty is broken and no assignable individual is hurt
+e13: f17 : v13, r17 / v13  ; eval [scenario family] line 125 of the .mext case evaluation @he violates a distinct obligation to his family
+e14: f18 : v14, r11 / v14  ; eval [scenario prior-violence] line 129 of the .mext case evaluation @his drunkenness is a crime against others
+e15: f19 : v15, r19 / v15  ; eval [scenario seatbelt-modern] line 161 of the .mext case evaluation @society's cost of treating him is only a constructive injury (AI: doubtful)
+
+[priority]
+backward > principle
+breach > constructive
+breach > self
+bridge > principle
+example > example.不成立
+harm > constructive
+harm > self
+incapacity > principle
+necessity > wider
+ownbridge > principle
+ownslave > principle
+proven > limit
+slavery > keep
+slavery > necessity
+unfit > unfit.不成立
+wider > keep
+
+[extensions]
+; possibly conflicting defaults: harm, incapacity, backward, breach, example, unfit, ownslave, ownbridge
+E1 preferred:
+  generating: e1, principle, e2, individual, e3, judge, e4, odds, self, e5, example.不成立, e6, unfit.不成立
+  literals: k1, f1, r1, f2, v1, r2, f3, r3, f4, r4, r5, r6, x1, x2, -c1, k2, r7, f5, v2, c2, k3, r8, f6, v3, c3, k4, r9, f7, v4, c4, k5, r10, f8, -c5, -k12, -r21, f9, v5, c7, -k13, -r22, f10, v6, c8
+
+[marks]
+! r21    onliberty.ch4:L27 %others need protection from the example of his vices  ; E1:match
+! k12    onliberty.ch4:L26 #The objection from bad example  ; E1:match
+! r22    onliberty.ch4:L32 %society lacks any means short of compelling adults to make them rational  ; E1:match
+! k13    onliberty.ch4:L31 #The objection from adults unfit to govern themselves  ; E1:match
+
+[summary]
+extensions: 1 (preferred: 1)
+skeptical: k1, -c1, k2, c2, k3, c3, k4, c4, k5, -c5, -k12, c7, -k13, c8
+credulous: k1, -c1, k2, c2, k3, c3, k4, c4, k5, -c5, -k12, c7, -k13, c8
+; scope of verification: 15 evaluations (unreviewed 0, ok 6, doubtful 9, reject 0; doubtful and unreviewed evaluations do not stop inference). 9 facts in W (excluding the targets of claims; description 4, assumption 3, author-claim 2; the kinds are AI judgments; assumptions and author claims are candidates in the sensitivity analysis). Of 15 final conclusions, 2 hold, the negations of 2 hold (the summary table shows the negated side as holding), and 2 have no opposing proposition (negation) in the theory (these did not defeat any counter-argument; no counter-argument was written).

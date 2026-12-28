@@ -1,0 +1,16 @@
+{
+ "version": "0.15.2",
+ "files": [
+  "mext/__init__.py",
+  "mext/__main__.py",
+  "mext/additions.py",
+  "mext/analysis.py",
+  "mext/compare.py",
+  "mext/core.py",
+  "mext/frames.py",
+  "mext/i18n.py",
+  "mext/matcha_check.py",
+  "mext/points.py",
+  "mext/scenarios.py"
+ ]
+}

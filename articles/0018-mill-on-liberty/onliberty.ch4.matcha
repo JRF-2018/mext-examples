@@ -1,0 +1,33 @@
+// Source text: on-liberty.txt
+// matcha analysis: transcription by an AI (Claude Sonnet 5.6). Chapter IV, the line between self-regarding conduct and conduct that concerns others.
+
+// Source: Ch. IV "When, by conduct of this sort, a person is led to violate a distinct and assignable obligation to any other person or persons, the case is taken out of the self-regarding class"
+// Source: Ch. IV "Whenever, in short, there is a definite damage, or a definite risk of damage, either to an individual or to the public, the case is taken out of the province of liberty"
+#Definite duty or damage^Chapter_IV <= the person: (
+    (%he violates a distinct and assignable obligation to another person or to the public | %there is a definite damage or a definite risk of damage to an individual or to the public)
+) >> society may compel him for the protection of others as breach !> $self
+
+// Ch. IV defines constructive injury as conduct that breaks no specific duty and hurts no assignable individual, so a breach or definite damage outranks it.
+:: priority $breach > $constructive
+:: priority $harm > $constructive
+
+// Source: Ch. IV "the inconvenience is one which society can afford to bear, for the sake of the greater good of human freedom"
+#Merely constructive injury^Chapter_IV <= the person: (
+    %the harm to society is merely contingent, with no specific duty broken and no assignable individual hurt
+) >> not society may compel him for the protection of others as constructive
+
+// Source: Ch. IV "A person who shows rashness, obstinacy, self-conceit"
+// Source: Ch. IV "but he suffers these penalties only in so far as they are the natural, and, as it were, the spontaneous consequences of the faults themselves, not because they are purposely inflicted on him for the sake of punishment"
+#Natural consequences of disapproval^Chapter_IV <= the person: (
+    %his self-regarding faults make others think poorly of him
+) >> others may avoid him and warn others against him as natural
+
+// Source: Ch. IV "I do not see how those who believe this, can think otherwise than that the example, on the whole, must be more salutary than hurtful"
+!#The objection from bad example^Chapter_IV <= the person: (
+    !%others need protection from the example of his vices <= his conduct shows its painful or degrading consequences along with the misconduct@on balance the example warns more than it corrupts
+) >> the bad example gives society no ground to compel him as example
+
+// Source: Ch. IV "If society lets any considerable number of its members grow up mere children, incapable of being acted on by rational consideration of distant motives, society has itself to blame for the consequences."
+!#The objection from adults unfit to govern themselves^Chapter_IV <= the person: (
+    !%society lacks any means short of compelling adults to make them rational <= society has had the whole period of childhood and nonage to educate them@education in childhood is an adequate substitute for compulsion of adults
+) >> the existence of imprudent adults gives society no ground to compel them as unfit

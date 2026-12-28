@@ -1,5 +1,47 @@
 [
  {
+  "number": 18,
+  "id": "0018-mill-on-liberty",
+  "lang": "en",
+  "title": "Mill's On Liberty: when may you be compelled for your own good?",
+  "date": "2026-12-29",
+  "category": "academic",
+  "tags": [
+   "John Stuart Mill",
+   "On Liberty",
+   "paternalism",
+   "liberty",
+   "harm principle",
+   "whole book",
+   "scenarios",
+   "Lean",
+   "default logic"
+  ],
+  "url": "https://mext-analysis.com/articles/0018-mill-on-liberty/",
+  "source": "https://www.gutenberg.org/ebooks/34901"
+ },
+ {
+  "number": 17,
+  "id": "0017-shikei-tojitsu-kokuchi",
+  "lang": "ja",
+  "title": "死刑の当日告知をめぐる二つの判決は何で分かれたか",
+  "date": "2026-12-29",
+  "category": "law",
+  "tags": [
+   "死刑",
+   "当日告知",
+   "確認の訴え",
+   "昭和36年判決",
+   "行政事件訴訟",
+   "刑訴法502条",
+   "判決の比較",
+   "Lean",
+   "デフォルト論理"
+  ],
+  "url": "https://mext-analysis.com/articles/0017-shikei-tojitsu-kokuchi/",
+  "source": "https://www.courts.go.jp/hanrei/94020/detail4/index.html"
+ },
+ {
   "number": 16,
   "id": "0016-nathan-ten-commandments",
   "lang": "en",

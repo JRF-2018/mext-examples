@@ -1,0 +1,19 @@
+# Candidate key points: onliberty.mext
+
+(output of mext points: candidate findings specific to mext for the “Key points” at the top of a report, collected mechanically and sorted by impact. Which to adopt and how to word them is for the report writer. Do not call them “holes” or “bugs”; say “not settled by the norms alone”, “overturned if this evaluation goes”, “this requirement applies in no case”.)
+
+- 1 Extension(s) (1 preferred); 14 final conclusion(s).
+- sensitivity: all candidates up to size 2 (same scope as mext summary / sensitivity)
+- conflict search: sets of facts up to size 6; 29 sets computed
+- other reading onliberty.alt-owngood.mext: run on 21 case(s); final conclusions change in 3 case(s) (“hinges on the reading”; matched by label (as) or text)
+- This is a norms-only transcription (options: norms-only), so conclusions not derivable from the written facts are not candidates. For points per case, use `mext scenarios` and `mext points --scenario NAME`.
+
+| # | impact | kind | where | what | where to attack | details |
+|---|---|---|---|---|---|---|
+| 1 | high (a conclusion changes) | hinges on the reading | incapacity onliberty.ch1:L7 (Source: Ch. V "unless he is a child, or delirious, or in so…) and 2 more | in the case “bridge-unsafe”, final conclusions differ from the other reading (onliberty.alt-owngood.mext): “society may compel him for his own good〔the person〕” (does not hold on this reading, holds on the other) | which reading fits the source (literal vs. intended, a shifted reference, …); that the readings diverge may itself be a key point | `mext scenarios onliberty.mext --against onliberty.alt-owngood.mext` |
+| 2 | high (a conclusion changes) | hinges on the reading | incapacity onliberty.ch1:L7 (Source: Ch. V "unless he is a child, or delirious, or in so…) and 2 more | in the case “slave-sale”, final conclusions differ from the other reading (onliberty.alt-owngood.mext): “society may compel him for his own good〔the person〕” (negation holds on this reading, holds on the other) | which reading fits the source (literal vs. intended, a shifted reference, …); that the readings diverge may itself be a key point | `mext scenarios onliberty.mext --against onliberty.alt-owngood.mext` |
+| 3 | high (a conclusion changes) | hinges on the reading | incapacity onliberty.ch1:L7 (Source: Ch. V "unless he is a child, or delirious, or in so…) and 2 more | in the case “slave-necessity”, final conclusions differ from the other reading (onliberty.alt-owngood.mext): “society may compel him for his own good〔the person〕” (negation holds on this reading, holds on the other) | which reading fits the source (literal vs. intended, a shifted reference, …); that the readings diverge may itself be a key point | `mext scenarios onliberty.mext --against onliberty.alt-owngood.mext` |
+| 4 | high (a conclusion changes) | hinges on an evaluation | onliberty.core:L9 (Source: Ch. I "over any member of a civilised community, ag…) | rejecting p1 “this is the governing principle of the …” defeats “¬society may compel him for his own good〔the person〕” | contest this evaluation. AI’s reason: Ch. I states it as the object of the Essay | `mext sensitivity onliberty.mext` |
+| 5 | medium (only some cases / Extensions) | conflict | advise onliberty.ch5:L69 (Source: Ch. V "Whatever it is permitted to do, it must be p…), interested onliberty.ch5:L73 (Source: Ch. V "they cannot be acting wrongly in endeavourin…) | “the state may forbid keeping a gambling house〔the person〕” is not settled by the norms under some sets of facts (e.g. “advise／%one may persuade others to do w…”, “interested／%the instigator has a pecuni…”; 1 minimal sets) | whether the source decides which side prevails | `mext conflicts onliberty.mext` |
+
+Right after the key points, add one line: “These hold for the transcription (X.matcha); a different reading of the source may change them.”

@@ -1,0 +1,41 @@
+// Source text: on-liberty.txt
+// matcha analysis: transcription by an AI (Claude Sonnet 5.6). Matcha-D is an unofficial extension.
+// J. S. Mill, On Liberty (1859). Core file. Central question: May society or the law compel a person solely for that person's own good?
+
+// Source: Ch. I "the sole end for which mankind are warranted, individually or collectively, in interfering with the liberty of action of any of their number, is self-protection"
+// Source: Ch. I "His own good, either physical or moral, is not a sufficient warrant."
+// Source: Ch. I "over any member of a civilised community, against his will"
+#Principle^Chapter_I <= the person: (
+    %Chapter I states that a man's own good is not a sufficient warrant for compelling him <= Chapter I says his own good, either physical or moral, is not a sufficient warrant@this is the governing principle of the book
+    %he is a human being in the maturity of his faculties <= the person is an adult in full possession of his faculties
+    %the compulsion is against his will <= the person does not want to be stopped or made to act
+    ($individual | $judge | $odds)
+) >> not society may compel him for his own good as principle
+
+// Source: Ch. III "the same reasons which show that opinion should be free, prove also that he should be allowed, without molestation, to carry his opinions into practice at his own cost"
+// Source: Ch. III "He who chooses his plan for himself, employs all his faculties."
+#Reason from individuality^Chapter_III <= the person: (
+    %individuality needs freedom to choose in what concerns oneself <= Chapter III argues that choosing one's own plan of life is what exercises the human faculties@freedom in self-regarding matters is needed for individuality
+) >> individuality is served by leaving him free as individual
+
+// Source: Ch. IV "He is the person most interested in his own well-being"
+// Source: Ch. IV "the most ordinary man or woman has means of knowledge immeasurably surpassing those that can be possessed by any one else"
+#Reason from knowledge^Chapter_IV <= the person: (
+    %the person is better placed than society to judge his own good <= Chapter IV says he is most interested in it and knows his circumstances best@he is a better judge of his own good than society
+) >> he is the fittest judge of his own good as judge
+
+// Source: Ch. IV "when it does interfere, the odds are that it interferes wrongly, and in the wrong place"
+#Reason from error of the public^Chapter_IV <= the person: (
+    %interference by the public in purely personal conduct is usually wrong <= Chapter IV cites pork, Sunday laws, the Maine Law and Mormonism as cases where the public imposes its own preference@interference in personal conduct is likely to be wrong
+) >> public interference in his own concerns is likely to be wrong as odds
+
+// Source: Ch. V "the individual is not accountable to society for his actions, in so far as these concern the interests of no person but himself"
+#Self-regarding sphere^Chapter_V maxim 1 <= the person: (
+    %his conduct concerns only himself <= the conduct directly affects no one but himself
+) >> not society may compel him for the protection of others as self
+
+// Source: Ch. V "for such actions as are prejudicial to the interests of others, the individual is accountable"
+#Harm to others^Chapter_V maxim 2 <= the person: (
+    %his conduct is prejudicial to the interests of others
+    %society is of opinion that punishment is requisite for its protection
+) >> society may compel him for the protection of others as harm !> $self

@@ -2,7 +2,11 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
 <title>mext分析</title><subtitle>公開文書の論証を、Matcha とデフォルト論理で読む</subtitle>
 <link href="https://mext-analysis.com/ja/"/><link rel="self" href="https://mext-analysis.com/ja/feed.xml"/><id>https://mext-analysis.com/ja/</id>
-<updated>2026-12-27T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<updated>2026-12-29T00:00:00+09:00</updated><icon>https://mext-analysis.com/static/icon.png</icon><logo>https://mext-analysis.com/static/icon.png</logo><author><name>JRF</name></author>
+<entry><title>Mill&#x27;s On Liberty: when may you be compelled for your own good?</title><link href="https://mext-analysis.com/articles/0018-mill-on-liberty/"/><id>https://mext-analysis.com/articles/0018-mill-on-liberty/</id>
+<updated>2026-12-29T00:00:00+09:00</updated><summary>Mill says a person&#x27;s own good is not a sufficient warrant for compelling him. This article reads On Liberty through, writes Chapter I&#x27;s limits and Chapters IV and V out as rules and exceptions, and summarizes Chapter III (Chapter II is read but not written). The hard cases are the unsafe bridge and the sale of oneself into slavery, where the answer turns on what Mill means by liberty.</summary><category term="学術・思想"/></entry>
+<entry><title>死刑の当日告知をめぐる二つの判決は何で分かれたか</title><link href="https://mext-analysis.com/articles/0017-shikei-tojitsu-kokuchi/"/><id>https://mext-analysis.com/articles/0017-shikei-tojitsu-kokuchi/</id>
+<updated>2026-12-29T00:00:00+09:00</updated><summary>死刑の執行を当日に告げられ、その日のうちに執行される。それを受け入れる義務はないと確かめる訴えを、大阪地裁は不適法、大阪高裁は適法とした。昭和36年の最高裁判決の読み方はほぼ同じなのに、当日告知が違法なら死刑判決まで違法になるのか、というところで道が分かれる。当日告知が違憲か、死刑の是非は判定しない。</summary><category term="法令・判例"/></entry>
 <entry><title>練習 J3: 事実を一つ足すと、結論はくつがえるか</title><link href="https://mext-analysis.com/exercises/j3-add-one-fact/"/><id>https://mext-analysis.com/exercises/j3-add-one-fact/</id>
 <updated>2026-12-27T00:00:00+09:00</updated><summary>前提は何も外さないのに、事実を一つ足すだけで、言えていたことが言えなくなる。そういう結論を見分ける練習。5問、20分ほど。貼り紙のただし書き、例外の例外、書かれていない例外を順に見て、最後に個人情報保護法の条文を読む。解説のページでは、問題を書き起こした mext のファイルを、その場で動かせる。</summary><category term="練習"/></entry>
 <entry><title>Ten Commandments in Texas classrooms: how the Fifth Circuit&#x27;s majority and dissent are built</title><link href="https://mext-analysis.com/articles/0016-nathan-ten-commandments/"/><id>https://mext-analysis.com/articles/0016-nathan-ten-commandments/</id>

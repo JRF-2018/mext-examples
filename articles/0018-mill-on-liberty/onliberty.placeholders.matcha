@@ -1,0 +1,17 @@
+// Source text: on-liberty.txt
+// matcha analysis: transcription by an AI (Claude Sonnet 5.6). SKELETON placeholders for chapters not yet expanded.
+
+// Source: Ch. I limits (children, young persons, backward states of society). Placeholder, not expanded.
+#Chapter I limits <= the person: (
+    %Not expanded: the limits that Chapter I puts on the principle apply to this person
+) >> society may compel him for his own good as ch1lim !> $principle
+
+// Source: Ch. IV answers to the objection that no conduct is purely self-regarding. Placeholder, not expanded.
+#Chapter IV objections <= the person: (
+    %Not expanded: an objection answered in Chapter IV brings this conduct out of the self-regarding class
+) >> society may compel him for his own good as ch4 !> $principle
+
+// Source: Ch. V applications. Placeholder, not expanded.
+#Chapter V applications <= the person: (
+    %Not expanded: one of the applications in Chapter V lets society compel him for his own good
+) >> society may compel him for his own good as ch5 !> $principle

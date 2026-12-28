@@ -1,0 +1,15 @@
+// Source text: on-liberty.txt
+// matcha analysis: transcription by an AI (Claude Sonnet 5.6). Chapter I, the limits of the principle.
+
+// Source: Ch. I "We are not speaking of children, or of young persons below the age which the law may fix as that of manhood or womanhood."
+// Source: Ch. I "Those who are still in a state to require being taken care of by others, must be protected against their own actions as well as against external injury."
+// Source: Ch. V "unless he is a child, or delirious, or in some state of excitement or absorption incompatible with the full use of the reflecting faculty"
+#Incapacity^Chapter_I and V <= the person: (
+    (%he is a child or a young person below the age of maturity | %he is delirious or in a state incompatible with the full use of the reflecting faculty)
+) >> society may compel him for his own good as incapacity !> $principle
+
+// Source: Ch. I "Despotism is a legitimate mode of government in dealing with barbarians, provided the end be their improvement, and the means justified by actually effecting that end."
+#Backward states^Chapter_I <= the person: (
+    %he belongs to a society Mill calls a backward state in which the race may be considered in its nonage
+    %the end is their improvement and the means actually effect it
+) >> society may compel him for his own good as backward !> $principle
