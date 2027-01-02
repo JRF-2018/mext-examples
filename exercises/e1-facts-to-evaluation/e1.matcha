@@ -1,0 +1,33 @@
+// Exercise E1 "From facts to an evaluation: is the step supported?" The problems, transcribed in Matcha.
+// Problems 1 and 3 are short texts written for the exercise. Problems 4 and 5 use a few sentences of Tinker v. Des Moines, 393 U.S. 503 (1969).
+// This is cut down for the exercise. Analysis No.3 on this site transcribes the whole Opinion of the Court.
+// The footnote facts of Problems 4(3) and 5(3) are left out here on purpose (see the answers page).
+
+:: Problem 1
+#who should lead <= Sam: (
+    "not committed to the project" <= Sam left three project meetings early last month@leaving meetings early shows a lack of commitment
+) >> Sam should not lead the project as lead
+
+:: Problem 3
+#cancelling the music <= Friday evening at the cafe: (
+    "good reason to expect trouble with the neighbors" <= the same band played on the last two Fridays and several neighbors complained both times@trouble on the last two Fridays is good reason to expect trouble this Friday
+) >> the owner may cancel the music as cancel
+
+:: Problem 4
+// Source: para. 18 "the action of the school authorities appears to have been based upon an urgent wish to avoid the controversy which might result from the expression"
+#the reason for the ban <= the armband ban: (
+    "appears to have been based upon an urgent wish to avoid the controversy" <= (
+        the meeting was called after a student said he wanted to write an article on Vietnam for the school paper
+        the official memorandum listing the reasons for the ban did not mention expecting substantial interference
+    )@these facts point to a wish to avoid controversy
+) >> the ban appears to have been based on a wish to avoid controversy as motive
+
+:: Problem 5
+// Source: para. 16 "where there is no finding and no showing that engaging in the forbidden conduct would 'materially and substantially interfere with the requirements of appropriate discipline in the operation of the school,' the prohibition cannot be sustained"
+// Source: para. 17 "our independent examination of the record fails to yield evidence that the school authorities had reason to anticipate ..."
+#no finding and no showing <= the armband ban: (
+    "no finding and no showing of substantial interference" <= (
+        the trial court made no finding that the armbands would cause substantial interference
+        the official memorandum listing the reasons for the ban did not mention expecting substantial interference
+    )@the record contains no evidence that the officials had reason to anticipate substantial interference
+) >> the prohibition of the armbands cannot be sustained as notsustained
